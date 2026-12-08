@@ -1,0 +1,23 @@
+{
+  "id": "RMF2026:3.13.28.",
+  "level": 0,
+  "scope": "PM/otro",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.28.",
+  "title": "Actualización de obligaciones por no cumplir con los requisitos para seguir tributando en el Régimen Simplificado de Confianza de Personas Morales",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 214 de la Ley del ISR, los contribuyentes personas morales que no cumplan con los requisitos para continuar tributando en el Régimen Simplificado de Confianza de Personas Morales, deberán presentar el aviso de actualización de actividades económicas y obligaciones, conforme a lo señalado en la ficha de trámite 28/CFF “Aviso de actualización de actividades económicas y obligaciones”, contenida en el Anexo 2."
+    }
+  ],
+  "footer_refs_raw": "LISR 214",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "214"
+    }
+  ]
+}

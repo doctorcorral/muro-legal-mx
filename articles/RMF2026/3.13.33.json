@@ -1,0 +1,40 @@
+{
+  "id": "RMF2026:3.13.33.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.33.",
+  "title": "Plazo para generar o renovar la e.firma en el Régimen Simplificado de Confianza",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 113-G, fracción II de la Ley del ISR, las personas físicas que opten por tributar en el Régimen Simplificado de Confianza, deberán contar con e.firma a más tardar dentro de los dos meses siguientes a aquel en que presenten su respectivo aviso en el RFC."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Para efectos del párrafo anterior, los contribuyentes obtendrán la e.firma cumpliendo con los requisitos y condiciones establecidos en las fichas de trámite 14/CFF “Solicitud de generación del Certificado de e.firma para personas físicas” y 15/CFF “Solicitud de renovación del Certificado de e.firma para personas físicas”, contenidas en el Anexo 2."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-E, 113-G, CFF 17-D, RMF 2.2.14.",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-E"
+    },
+    {
+      "law": "LISR",
+      "article": "113-G"
+    },
+    {
+      "law": "CFF",
+      "article": "17-D"
+    },
+    {
+      "law": "RMF",
+      "article": "2.2.14."
+    }
+  ]
+}

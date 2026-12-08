@@ -1,0 +1,47 @@
+{
+  "id": "LISR:33",
+  "law": "LISR",
+  "article": "33",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 1150",
+  "paragraph_count": 2,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Los por cientos máximos autorizados tratándose de gastos y cargos diferidos, así como para las erogaciones realizadas en periodos preoperativos, son los siguientes:",
+      "line": 1150
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "5% para cargos diferidos.",
+      "line": 1152
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "10% para erogaciones realizadas en periodos preoperativos.",
+      "line": 1154
+    },
+    {
+      "id": "fIII",
+      "kind": "fraccion",
+      "text": "15% para regalías, para asistencia técnica, así como para otros gastos diferidos, a excepción de los señalados en la fracción IV del presente artículo.",
+      "line": 1156
+    },
+    {
+      "id": "fIV",
+      "kind": "fraccion",
+      "text": "En el caso de activos intangibles que permitan la explotación de bienes del dominio público o la prestación de un servicio público concesionado, el por ciento máximo se calculará dividiendo la unidad entre el número de años por los cuales se otorgó la concesión, el cociente así obtenido se multiplicará por cien y el producto se expresará en por ciento.",
+      "line": 1158
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "En el caso de que el beneficio de las inversiones a que se refieren las fracciones II y III de este artículo se concrete en el mismo ejercicio en el que se realizó la erogación, la deducción podrá efectuarse en su totalidad en dicho ejercicio.",
+      "line": 1160
+    }
+  ]
+}

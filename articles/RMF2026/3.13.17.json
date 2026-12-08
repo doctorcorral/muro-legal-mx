@@ -1,0 +1,37 @@
+{
+  "id": "RMF2026:3.13.17.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.17.",
+  "title": "Facilidades para personas físicas y morales que tributen conforme a la Sección IV, del",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Las personas físicas y morales que tributen conforme al Título IV, Capítulo II, Sección IV y Título VII, Capítulo XII de la Ley del ISR, quedarán relevados de cumplir con las siguientes obligaciones:"
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "Enviar la contabilidad electrónica e ingresar de forma mensual su información contable en términos de lo señalado en el artículo 28, fracción IV del CFF, y"
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "Presentar la DIOT a que se refiere el artículo 32, fracción VIII de la Ley del IVA."
+    }
+  ],
+  "footer_refs_raw": "LIVA 32, CFF 28",
+  "footer_refs": [
+    {
+      "law": "LIVA",
+      "article": "32"
+    },
+    {
+      "law": "CFF",
+      "article": "28"
+    }
+  ]
+}

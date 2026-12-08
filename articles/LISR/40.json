@@ -1,0 +1,17 @@
+{
+  "id": "LISR:40",
+  "law": "LISR",
+  "article": "40",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 1348",
+  "paragraph_count": 1,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Los contribuyentes que celebren contratos de arrendamiento financiero y opten por acumular como ingreso del ejercicio, la parte del precio exigible durante el mismo, deberán deducir el costo de lo vendido en la proporción que represente el ingreso percibido en dicho ejercicio, respecto del total de los pagos pactados en el plazo inicial forzoso, en lugar de deducir el monto total del costo de lo vendido al momento en el que se enajenen las mercancías.",
+      "line": 1348
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "CFF:28",
+  "law": "CFF",
+  "article": "28",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/CFF.txt (de corpus/CFF.doc), línea 1245",
+  "paragraph_count": 4,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Las personas que de acuerdo con las disposiciones fiscales estén obligadas a llevar contabilidad, estarán a lo siguiente:",
+      "line": 1245
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "Para efectos fiscales, la contabilidad se integra por:",
+      "line": 1247
+    },
+    {
+      "id": "apA",
+      "kind": "apartado",
+      "text": "Los libros, sistemas y registros contables, papeles de trabajo, estados de cuenta, cuentas especiales, libros y registros sociales, control de inventarios y método de valuación, discos y cintas o cualquier otro medio procesable de almacenamiento de datos, los equipos o sistemas electrónicos de registro fiscal y sus respectivos registros, además de la documentación comprobatoria de los asientos respectivos, así como toda la documentación e información relacionada con el cumplimiento de las disposiciones fiscales, la que acredite sus ingresos y deducciones, y la que obliguen otras leyes; en el Reglamento de este Código se establecerá la documentación e información con la que se deberá dar cumplimiento a esta fracción, y los elementos adicionales que integran la contabilidad.",
+      "line": 1249
+    },
+    {
+      "id": "apB",
+      "kind": "apartado",
+      "text": "Tratándose de personas que fabriquen, produzcan, procesen, transporten, almacenen, incluyendo almacenamiento para usos propios, distribuyan o enajenen cualquier tipo de hidrocarburo o petrolífero, además de lo señalado en el apartado anterior, deberán contar con los equipos y programas informáticos para llevar controles volumétricos y los certificados que acrediten su correcta operación y funcionamiento, así como con dictámenes emitidos por un laboratorio de prueba o ensayo, que determinen el tipo de hidrocarburo o petrolífero de que se trate, el poder calorífico del gas natural y el octanaje en el caso de gasolina. Se entiende por controles volumétricos de los productos a que se refiere este párrafo, los registros de volumen, objeto de sus operaciones, incluyendo sus existencias, mismos que formarán parte de la contabilidad del contribuyente.",
+      "line": 1251
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Los contribuyentes a que se refiere este apartado están obligados a asegurarse de que los equipos y programas informáticos para llevar controles volumétricos operen correctamente en todo momento.",
+      "line": 1253
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "Los contribuyentes a que se refiere este apartado deberán generar de forma diaria y mensual los reportes de información de controles volumétricos que deberán contener: los registros de volumen provenientes de las operaciones de recepción, entrega y de control de existencias obtenidos de los equipos instalados en los puntos donde se reciban, se entreguen y se encuentren almacenados hidrocarburos o petrolíferos; los datos de los comprobantes fiscales o pedimentos asociados a la adquisición y enajenación de los hidrocarburos o petrolíferos o, en su caso, a los servicios que tuvieron por objeto tales productos; la información contenida en los dictámenes que determinen el tipo de hidrocarburo o petrolífero, así como en los certificados que acrediten la correcta operación y funcionamiento de los equipos y programas informáticos para llevar controles volumétricos, de conformidad con las reglas de carácter general y las especificaciones técnicas que para tal efecto emita el Servicio de Administración Tributaria.",
+      "line": 1255
+    },
+    {
+      "id": "p4",
+      "kind": "parrafo",
+      "text": "Los equipos y programas informáticos para llevar controles volumétricos, los certificados que acrediten su correcta operación y funcionamiento, así como los dictámenes de laboratorio a que se refiere este apartado, deberán cumplir las características técnicas que establezca el Servicio de Administración Tributaria, mediante reglas de carácter general, tomando en consideración las Normas Oficiales Mexicanas y demás normatividad relacionada con hidrocarburos o petrolíferos expedida por las autoridades competentes.",
+      "line": 1257,
+      "notes": [
+        "Apartado reformado DOF 12-11-2021"
+      ]
+    },
+    {
+      "id": "apB.fII",
+      "kind": "fraccion",
+      "text": "Los registros o asientos contables a que se refiere la fracción anterior deberán cumplir con los requisitos que establezca el Reglamento de este Código y las disposiciones de carácter general que emita el Servicio de Administración Tributaria.",
+      "line": 1260
+    },
+    {
+      "id": "apB.fIII",
+      "kind": "fraccion",
+      "text": "Los registros o asientos que integran la contabilidad se llevarán en medios electrónicos conforme lo establezcan el Reglamento de este Código y las disposiciones de carácter general que emita el Servicio de Administración Tributaria. La documentación comprobatoria de dichos registros o asientos deberá estar disponible en el domicilio fiscal del contribuyente.",
+      "line": 1262
+    },
+    {
+      "id": "apB.fIV",
+      "kind": "fraccion",
+      "text": "Ingresarán de forma mensual su información contable a través de la página de Internet del Servicio de Administración Tributaria, de conformidad con reglas de carácter general que se emitan para tal efecto.",
+      "line": 1264
+    }
+  ]
+}

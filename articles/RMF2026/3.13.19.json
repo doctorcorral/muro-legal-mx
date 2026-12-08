@@ -1,0 +1,50 @@
+{
+  "id": "RMF2026:3.13.19.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.19.",
+  "title": "Pago de IVA del Régimen Simplificado de Confianza",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 5o.-D de la Ley del IVA, las personas físicas y morales que tributen en términos del Título IV, Capítulo II, Sección IV y del Título VII, Capitulo XII de la Ley del ISR, respectivamente, podrán presentar el pago definitivo del IVA a través de la presentación de la declaración “IVA simplificado de confianza” a más tardar el día 17 del mes inmediato siguiente al que corresponda el pago, conforme a lo establecido en la regla 2.8.3.1."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Dicha declaración estará prellenada con la información de los comprobantes fiscales de tipo ingreso, egreso y pago emitidos y recibidos por las personas físicas y morales en el periodo de pago."
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "Las personas morales realizarán el envío de la declaración utilizando la e.firma."
+    },
+    {
+      "id": "p4",
+      "kind": "parrafo",
+      "text": "Las personas morales que se ubiquen en los supuestos señalados en el artículo 17-D, sexto párrafo del CFF, podrán realizar el envío de su declaración, en cualquier ADSC, previa cita registrada en el Portal del SAT."
+    }
+  ],
+  "footer_refs_raw": "LIVA 5o.-D, 32, CFF 17-D, RMF 2.8.3.1.",
+  "footer_refs": [
+    {
+      "law": "LIVA",
+      "article": "5-D"
+    },
+    {
+      "law": "LIVA",
+      "article": "32"
+    },
+    {
+      "law": "CFF",
+      "article": "17-D"
+    },
+    {
+      "law": "RMF",
+      "article": "2.8.3.1."
+    }
+  ]
+}

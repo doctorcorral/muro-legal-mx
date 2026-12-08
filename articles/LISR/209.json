@@ -1,0 +1,455 @@
+{
+  "id": "LISR:209",
+  "law": "LISR",
+  "article": "209",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 5285",
+  "paragraph_count": 3,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Los contribuyentes a que se refiere este Capítulo determinarán la deducción por inversiones conforme a lo dispuesto en la Sección II, del Capítulo II del Título II de esta Ley, aplicando los porcientos máximos autorizados en este artículo en lugar de los señalados en la Sección II del Capítulo II del Título II de esta Ley, siempre que el monto total de las inversiones en el ejercicio no hubiera excedido de tres millones de pesos. Cuando el monto de las inversiones en el ejercicio exceda de la cantidad señalada, se deberán aplicar los porcientos máximos establecidos en la Sección II, del Capítulo II, del Título II de esta Ley. Para estos efectos, se consideran inversiones las señaladas en el artículo 32 de esta Ley.",
+      "line": 5285
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Los porcientos máximos autorizados a que se refiere este artículo serán los siguientes:",
+      "line": 5287
+    },
+    {
+      "id": "apA",
+      "kind": "apartado",
+      "text": "Tratándose de gastos y cargos diferidos, así como para las erogaciones realizadas en periodos preoperativos, son los siguientes:",
+      "line": 5289
+    },
+    {
+      "id": "apA.fI",
+      "kind": "fraccion",
+      "text": "10% para cargos diferidos.",
+      "line": 5291,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apA.fII",
+      "kind": "fraccion",
+      "text": "20% para erogaciones realizadas en periodos preoperativos.",
+      "line": 5294,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apA.fIII",
+      "kind": "fraccion",
+      "text": "30% para regalías, para asistencia técnica, así como para otros gastos diferidos, a excepción de los señalados en la fracción IV del presente artículo.",
+      "line": 5297,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apA.fIV",
+      "kind": "fraccion",
+      "text": "En el caso de activos intangibles que permitan la explotación de bienes del dominio público o la prestación de un servicio público concesionado, el porciento máximo se calculará dividiendo la unidad entre el número de años por los cuales se otorgó la concesión, el cociente así obtenido se multiplicará por cien y el producto se expresará en porciento.",
+      "line": 5300
+    },
+    {
+      "id": "apB",
+      "kind": "apartado",
+      "text": "Tratándose de activos fijos por tipo de bien son los siguientes:",
+      "line": 5302
+    },
+    {
+      "id": "apB.fI",
+      "kind": "fraccion",
+      "text": "Tratándose de construcciones:",
+      "line": 5304
+    },
+    {
+      "id": "apB.fI.ia",
+      "kind": "inciso",
+      "text": "40% para inmuebles declarados como monumentos arqueológicos, artísticos, históricos o patrimoniales, conforme a la Ley Federal sobre Monumentos y Zonas Arqueológicos, Artísticos e Históricos, que cuenten con el certificado de restauración expedido por el Instituto Nacional de Antropología e Historia o el Instituto Nacional de Bellas Artes.",
+      "line": 5306,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fI.ib",
+      "kind": "inciso",
+      "text": "26% en los demás casos.",
+      "line": 5309,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fII",
+      "kind": "fraccion",
+      "text": "Tratándose de ferrocarriles:",
+      "line": 5312
+    },
+    {
+      "id": "apB.fII.ia",
+      "kind": "inciso",
+      "text": "20% para bombas de suministro de combustible a trenes.",
+      "line": 5314,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fII.ib",
+      "kind": "inciso",
+      "text": "20% para vías férreas.",
+      "line": 5317,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fII.ic",
+      "kind": "inciso",
+      "text": "20% para carros de ferrocarril, locomotoras, armones y autoarmones.",
+      "line": 5320,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fII.id",
+      "kind": "inciso",
+      "text": "40% para maquinaria niveladora de vías, desclavadoras, esmeriles para vías, gatos de motor para levantar la vía, removedora, insertadora y taladradora de durmientes.",
+      "line": 5323,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fII.ie",
+      "kind": "inciso",
+      "text": "40% para el equipo de comunicación, señalización y telemando.",
+      "line": 5326,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fIII",
+      "kind": "fraccion",
+      "text": "50% para mobiliario y equipo de oficina.",
+      "line": 5329,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fIV",
+      "kind": "fraccion",
+      "text": "40% para embarcaciones.",
+      "line": 5332,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fV",
+      "kind": "fraccion",
+      "text": "Tratándose de aviones:",
+      "line": 5335
+    },
+    {
+      "id": "apB.fV.ia",
+      "kind": "inciso",
+      "text": "50% para los dedicados a la aerofumigación agrícola.",
+      "line": 5337,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fV.ib",
+      "kind": "inciso",
+      "text": "40% para los demás.",
+      "line": 5340,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fVI",
+      "kind": "fraccion",
+      "text": "50% para automóviles, autobuses, camiones de carga, tractocamiones, montacargas y remolques.",
+      "line": 5343,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fVII",
+      "kind": "fraccion",
+      "text": "100% para computadoras personales de escritorio y portátiles; servidores; impresoras, lectores ópticos, graficadores, lectores de código de barras, digitalizadores, unidades de almacenamiento externo y concentradores de redes de cómputo.",
+      "line": 5346,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fVIII",
+      "kind": "fraccion",
+      "text": "100% para dados, troqueles, moldes, matrices y herramienta.",
+      "line": 5349,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fIX",
+      "kind": "fraccion",
+      "text": "100% para semovientes y vegetales.",
+      "line": 5352
+    },
+    {
+      "id": "apB.fX",
+      "kind": "fraccion",
+      "text": "Tratándose de comunicaciones telefónicas:",
+      "line": 5354
+    },
+    {
+      "id": "apB.fX.ia",
+      "kind": "inciso",
+      "text": "20% para torres de transmisión y cables, excepto los de fibra óptica.",
+      "line": 5356,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fX.ib",
+      "kind": "inciso",
+      "text": "40% para sistemas de radio, incluyendo equipo de transmisión y manejo que utiliza el espectro radioeléctrico, tales como el de radiotransmisión de microonda digital o analógica, torres de microondas y guías de onda.",
+      "line": 5359,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fX.ic",
+      "kind": "inciso",
+      "text": "40% para equipo utilizado en la transmisión, tales como circuitos de la planta interna que no forman parte de la conmutación y cuyas funciones se enfocan hacia las troncales que llegan a la central telefónica, incluye multiplexores, equipos concentradores y ruteadores.",
+      "line": 5362,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fX.id",
+      "kind": "inciso",
+      "text": "50% para equipo de la central telefónica destinado a la conmutación de llamadas de tecnología distinta a la electromecánica.",
+      "line": 5365,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fX.ie",
+      "kind": "inciso",
+      "text": "40% para los demás.",
+      "line": 5368,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fXI",
+      "kind": "fraccion",
+      "text": "Tratándose de comunicaciones satelitales:",
+      "line": 5371
+    },
+    {
+      "id": "apB.fXI.ia",
+      "kind": "inciso",
+      "text": "40% para el segmento satelital en el espacio, incluyendo el cuerpo principal del satélite, los transpondedores, las antenas para la transmisión y recepción de comunicaciones digitales y análogas, y el equipo de monitoreo en el satélite.",
+      "line": 5373,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fXI.ib",
+      "kind": "inciso",
+      "text": "40% para el equipo satelital en tierra, incluyendo las antenas para la transmisión y recepción de comunicaciones digitales y análogas y el equipo para el monitoreo del satélite.",
+      "line": 5376,
+      "notes": [
+        "Inciso reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apB.fXII",
+      "kind": "fraccion",
+      "text": "100% para adaptaciones que se realicen a instalaciones que impliquen adiciones o mejoras al activo fijo, siempre que dichas adaptaciones tengan como finalidad facilitar a las personas con discapacidad a que se refiere el artículo 186 de esta Ley, el acceso y uso de las instalaciones del contribuyente.",
+      "line": 5379
+    },
+    {
+      "id": "apB.fXIII",
+      "kind": "fraccion",
+      "text": "100% para maquinaria y equipo para la generación de energía proveniente de fuentes renovables o de sistemas de cogeneración de electricidad eficiente.",
+      "line": 5381
+    },
+    {
+      "id": "apB.fXIV",
+      "kind": "fraccion",
+      "text": "100% para bicicletas convencionales, bicicletas y motocicletas cuya propulsión sea a través de baterías eléctricas recargables.",
+      "line": 5383,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC",
+      "kind": "apartado",
+      "text": "Para la maquinaria y equipo distintos de los señalados, se aplicarán, de acuerdo a la actividad en que sean utilizados, los porcientos siguientes:",
+      "line": 5386
+    },
+    {
+      "id": "apC.fI",
+      "kind": "fraccion",
+      "text": "40% en la generación, conducción, transformación y distribución de electricidad; en la molienda de granos; en la producción de azúcar y sus derivados; en la fabricación de aceites comestibles; en el transporte marítimo, fluvial y lacustre.",
+      "line": 5388,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fII",
+      "kind": "fraccion",
+      "text": "20% en la producción de metal obtenido en primer proceso; en la fabricación de productos de tabaco y derivados del carbón natural.",
+      "line": 5391,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fIII",
+      "kind": "fraccion",
+      "text": "26% en la fabricación de pulpa, papel y productos similares.",
+      "line": 5394,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fIV",
+      "kind": "fraccion",
+      "text": "26% en la fabricación de vehículos de motor y sus partes; en la construcción de ferrocarriles y navíos; en la fabricación de productos de metal, de maquinaria y de instrumentos profesionales y científicos; en la elaboración de productos alimenticios y de bebidas, excepto granos, azúcar, aceites comestibles y derivados.",
+      "line": 5397,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fV",
+      "kind": "fraccion",
+      "text": "40% en el curtido de piel y la fabricación de artículos de piel; en la elaboración de productos químicos, petroquímicos y farmacobiológicos; en la fabricación de productos de caucho y de plástico; en la impresión y publicación gráfica.",
+      "line": 5400,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fVI",
+      "kind": "fraccion",
+      "text": "40% en el transporte eléctrico; en infraestructura fija para el transporte, almacenamiento y procesamiento de hidrocarburos.",
+      "line": 5403,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fVII",
+      "kind": "fraccion",
+      "text": "50% en la fabricación, acabado, teñido y estampado de productos textiles, así como de prendas para el vestido.",
+      "line": 5406,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fVIII",
+      "kind": "fraccion",
+      "text": "50% en la industria minera; en la construcción de aeronaves y en el transporte terrestre de carga y pasajeros.",
+      "line": 5409,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fIX",
+      "kind": "fraccion",
+      "text": "50% en el transporte aéreo; en la transmisión de los servicios de comunicación proporcionados por telégrafos y por las estaciones de radio y televisión.",
+      "line": 5412,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fX",
+      "kind": "fraccion",
+      "text": "66% en restaurantes.",
+      "line": 5415,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fXI",
+      "kind": "fraccion",
+      "text": "50% en la industria de la construcción; en actividades de agricultura, ganadería, silvicultura y pesca.",
+      "line": 5418,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fXII",
+      "kind": "fraccion",
+      "text": "70% para los destinados directamente a la investigación de nuevos productos o desarrollo de tecnología en el país.",
+      "line": 5421,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fXIII",
+      "kind": "fraccion",
+      "text": "100% en la manufactura, ensamble y transformación de componentes magnéticos para discos duros y tarjetas electrónicas para la industria de la computación.",
+      "line": 5424,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "apC.fXIV",
+      "kind": "fraccion",
+      "text": "40% en otras actividades no especificadas en este artículo.",
+      "line": 5427,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "Los porcientos de deducción se aplicarán sobre el monto original de la inversión, aun cuando ésta no se haya pagado en su totalidad en el ejercicio en que proceda su deducción.",
+      "line": 5430,
+      "notes": [
+        "Artículo adicionado DOF 12-11-2021"
+      ]
+    }
+  ]
+}

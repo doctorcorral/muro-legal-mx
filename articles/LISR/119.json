@@ -1,0 +1,35 @@
+{
+  "id": "LISR:119",
+  "law": "LISR",
+  "article": "119",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 3284",
+  "paragraph_count": 4,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Se consideran ingresos por enajenación de bienes, los que deriven de los casos previstos en el Código Fiscal de la Federación.",
+      "line": 3284
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "En los casos de permuta se considerará que hay dos enajenaciones.",
+      "line": 3286
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "Se considerará como ingreso el monto de la contraprestación obtenida, inclusive en crédito, con motivo de la enajenación; cuando por la naturaleza de la transmisión no haya contraprestación, se atenderá al valor de avalúo practicado por persona autorizada por las autoridades fiscales.",
+      "line": 3288
+    },
+    {
+      "id": "p4",
+      "kind": "parrafo",
+      "text": "No se considerarán ingresos por enajenación, los que deriven de la transmisión de propiedad de bienes por causa de muerte, donación o fusión de sociedades ni los que deriven de la enajenación de bonos, de valores y de otros títulos de crédito, siempre que el ingreso por la enajenación se considere interés en los términos del artículo 8 de esta Ley.",
+      "line": 3290
+    }
+  ]
+}

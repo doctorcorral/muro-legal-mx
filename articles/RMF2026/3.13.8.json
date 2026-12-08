@@ -1,0 +1,27 @@
+{
+  "id": "RMF2026:3.13.8.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.8.",
+  "title": "Cumplimiento de obligaciones para contribuyentes del Régimen Simplificado de Confianza que además obtienen ingresos de los señalados en los Capítulos I y VI del Título IV de la Ley del ISR",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 113-E, sexto párrafo de la Ley del ISR, los contribuyentes que opten por tributar en el Régimen Simplificado de Confianza y que además obtengan ingresos de los señalados en el Título IV, Capítulos I y VI de la Ley del ISR, deberán determinar de forma independiente el impuesto anual correspondiente a los citados Capítulos."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-E, 152",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-E"
+    },
+    {
+      "law": "LISR",
+      "article": "152"
+    }
+  ]
+}

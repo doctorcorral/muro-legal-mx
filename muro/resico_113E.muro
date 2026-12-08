@@ -1,0 +1,231 @@
+-- resico_113E.muro — LISR art. 113-E (RESICO personas físicas), texto vigente en 2026
+-- (incorporado por el decreto DOF 12-11-2021; límite 3,500,000 pesos).
+--
+-- spec     : elegibilidad (113-E párrafos 1, 2, 6 y 8) y causas de salida (párrafo 3).
+-- run      : tabla mensual (113-E párrafo 5) en centavos y puntos base, con el
+--            ajuste de pago del CFF art. 20, párrafo 7.
+-- coinducción: ν Historia con forma de flujo (índice Stream HechosMes) y
+--            ν CumplimientoMensual, la obligación mensual del 113-E párrafos 4 y 5.
+--
+-- Los hechos del contribuyente (¿es persona física?, ingresos, etc.) no los
+-- decide la norma: son `param` que suministra otro libro (hechos.muro).
+
+import "std:bool.muro"
+
+ν Stream (A : Type) : Type where
+  uncons : Stream A → A × Stream A
+
+-- ------------------------------------------------------------------ parámetros
+param Persona : spec Type          -- contribuyente
+param Periodo : spec Type          -- mes al que corresponde el pago
+
+param es-persona-fisica : run Π (+ c : Persona) → Bool
+param realiza-unicamente-actividades-113E-p1 : run Π (+ c : Persona) → Bool
+-- "la totalidad de sus ingresos propios de la actividad ... obtenidos en el ejercicio inmediato anterior"
+param ingresos-propios-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64
+param inicia-actividades : run Π (+ c : Persona) → Bool
+-- p2: estimación anualizada (ingresos manifestados / días del periodo × 365)
+param ingresos-estimados-anualizados-centavos : run Π (+ c : Persona) → U64
+-- p6: ingresos de los Capítulos I y VI del Título IV en el ejercicio inmediato anterior
+param ingresos-capitulos-I-VI-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64
+-- p8 fracciones I a IV
+param es-socio-accionista-integrante-o-parte-relacionada : run Π (+ c : Persona) → Bool
+param residente-extranjero-con-establecimiento-permanente : run Π (+ c : Persona) → Bool
+param ingresos-regimenes-fiscales-preferentes : run Π (+ c : Persona) → Bool
+param percibe-ingresos-art-94-fr-III-VI : run Π (+ c : Persona) → Bool
+-- p3: ingresos RESICO del ejercicio en curso, acumulados
+param ingresos-resico-ejercicio-centavos : run Π (+ c : Persona) → U64
+param incumple-obligaciones-113G : run Π (+ c : Persona) → Bool
+param supuesto-113I : run Π (+ c : Persona) → Bool
+
+-- ------------------------------------------------------------------ resultados numéricos
+data Resultado : Type where
+  valor    : Π (+ x : U64) → Resultado   -- cantidad en centavos
+  fuera    : Resultado                   -- ingresos por encima del tope de la tabla
+  desborde : Resultado                   -- la aritmética U64 no cupo
+
+data Suma : Type where
+  suma     : Π (+ x : U64) → Suma
+  desborde-suma : Suma
+
+def sumar : run Π (+ a : U64) → Π (b : U64) → Suma :=
+  λ (+ a : U64) → λ (b : U64) →
+    match (addc a b) motive (λ _ → Suma)
+      | wsome s => suma s
+      | wnone => desborde-suma
+
+def caber : run Π (+ a : U64) → Π (b : U64) → Bool :=
+  λ (+ a : U64) → λ (b : U64) →
+    match (lei a b) motive (λ _ → Bool)
+      | wtrue => true
+      | wfalse => false
+
+-- ------------------------------------------------------------------ límites (texto 2026)
+-- p1: "no hubieran excedido de la cantidad de tres millones quinientos mil pesos"
+def limite-ingresos-centavos : run U64 := toU64 350000000
+
+-- ------------------------------------------------------------------ elegibilidad: run (evaluable) y spec (significado)
+def no-excluido-113E-p8 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (not (es-socio-accionista-integrante-o-parte-relacionada c))
+      (and (not (residente-extranjero-con-establecimiento-permanente c))
+        (and (not (ingresos-regimenes-fiscales-preferentes c))
+             (not (percibe-ingresos-art-94-fr-III-VI c))))
+
+def cumple-limite-113E-p1 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match (inicia-actividades c) motive (λ _ → Bool)
+      | true => caber (ingresos-estimados-anualizados-centavos c) limite-ingresos-centavos
+      | false => caber (ingresos-propios-ejercicio-anterior-centavos c) limite-ingresos-centavos
+
+def puede-optar-113E : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (es-persona-fisica c)
+      (and (realiza-unicamente-actividades-113E-p1 c)
+        (and (cumple-limite-113E-p1 c)
+             (no-excluido-113E-p8 c)))
+
+-- p6: "también podrán aplicar lo dispuesto en esta Sección cuando además obtengan
+--      ingresos de los señalados en los Capítulos I y VI del Título IV ..., siempre que
+--      el total de los ingresos obtenidos en el ejercicio inmediato anterior ... en su
+--      conjunto, no excedan de la cantidad a que se refiere el primer párrafo"
+def puede-optar-113E-p6 : run Π (+ c : Persona) → Suma :=
+  λ (+ c : Persona) →
+    sumar (ingresos-propios-ejercicio-anterior-centavos c)
+          (ingresos-capitulos-I-VI-ejercicio-anterior-centavos c)
+
+-- La especificación: qué significa "puede optar" según el 113-E. Es un tipo;
+-- una prueba de él es evidencia de que el contribuyente es elegible.
+def Elegible-113E : spec Π (c : Persona) → Type :=
+  λ (c : Persona) →
+    {puede-optar-113E c ≡ true : Bool}
+
+-- p3: "en caso de que los ingresos a que se refiere este artículo excedan de tres
+--      millones quinientos mil pesos en cualquier momento del año de tributación, o se
+--      incumpla con alguna de las obligaciones a que se refiere el artículo 113-G ...,
+--      o se actualice el supuesto previsto en el artículo 113-I ..."
+def sale-de-resico-113E-p3 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    or (not (caber (ingresos-resico-ejercicio-centavos c) limite-ingresos-centavos))
+      (or (incumple-obligaciones-113G c) (supuesto-113I c))
+
+-- ------------------------------------------------------------------ tabla mensual (113-E p5, texto 2026)
+-- Tasas en puntos base: 1.00% = 100 pb; 10000 pb = 100%.
+def tasa-pb : run Π (+ ingresos : U64) → Opt U64 :=
+  λ (+ ingresos : U64) →
+    match (lei ingresos (toU64 2500000)) motive (λ _ → Opt U64)      -- Hasta 25,000.00
+      | wtrue => wsome (toU64 100)
+      | wfalse =>
+        (match (lei ingresos (toU64 5000000)) motive (λ _ → Opt U64)  -- Hasta 50,000.00
+          | wtrue => wsome (toU64 110)
+          | wfalse =>
+            (match (lei ingresos (toU64 8333333)) motive (λ _ → Opt U64)  -- Hasta 83,333.33
+              | wtrue => wsome (toU64 150)
+              | wfalse =>
+                (match (lei ingresos (toU64 20833333)) motive (λ _ → Opt U64)  -- Hasta 208,333.33
+                  | wtrue => wsome (toU64 200)
+                  | wfalse =>
+                    (match (lei ingresos (toU64 350000000)) motive (λ _ → Opt U64)  -- Hasta 3,500,000.00
+                      | wtrue => wsome (toU64 250)
+                      | wfalse => wnone))))
+
+-- impuesto en centavos = ingresos × pb / 10000 (truncado al centavo: interpretación, ver DESIGN.md)
+def aplicar : run Π (+ pb : U64) → Π (+ ingresos : U64) → Resultado :=
+  λ (+ pb : U64) → λ (+ ingresos : U64) →
+    match (mulc ingresos pb) motive (λ _ → Resultado)
+      | wsome p =>
+        (match (divi p (toU64 10000)) motive (λ _ → Resultado)
+          | wsome q => valor q
+          | wnone => desborde)
+      | wnone => desborde
+
+def isr-mensual-sin-ajustar : run Π (+ ingresos : U64) → Resultado :=
+  λ (+ ingresos : U64) →
+    match (tasa-pb ingresos) motive (λ _ → Resultado)
+      | wsome pb => aplicar pb ingresos
+      | wnone => fuera
+
+-- CFF art. 20, párrafo 7: "las que contengan cantidades que incluyan de 1 hasta 50
+-- centavos se ajusten a la unidad inmediata anterior y las que contengan cantidades
+-- de 51 a 99 centavos, se ajusten a la unidad inmediata superior."
+def ajustar-por-resto : run Π (+ pesos : U64) → Π (centavos : U64) → Resultado :=
+  λ (+ pesos : U64) → λ (centavos : U64) →
+    match (lei centavos (toU64 50)) motive (λ _ → Resultado)
+      | wtrue =>
+        (match (mulc pesos (toU64 100)) motive (λ _ → Resultado)
+          | wsome c => valor c
+          | wnone => desborde)
+      | wfalse =>
+        (match (mulc (addi pesos (toU64 1)) (toU64 100)) motive (λ _ → Resultado)
+          | wsome d => valor d
+          | wnone => desborde)
+
+def ajustar-cff-20 : run Π (+ centavos : U64) → Resultado :=
+  λ (+ centavos : U64) →
+    match (divi centavos (toU64 100)) motive (λ _ → Resultado)
+      | wsome pesos =>
+        (match (remi centavos (toU64 100)) motive (λ _ → Resultado)
+          | wsome r => ajustar-por-resto pesos r
+          | wnone => desborde)
+      | wnone => desborde
+
+def isr-mensual-a-pagar : run Π (+ ingresos : U64) → Resultado :=
+  λ (+ ingresos : U64) →
+    match (isr-mensual-sin-ajustar ingresos) motive (λ _ → Resultado)
+      | valor x => ajustar-cff-20 x
+      | fuera => fuera
+      | desborde => desborde
+
+-- ------------------------------------------------------------------ mes y obligación mensual
+data Estatus : Type where
+  pagado  : Estatus
+  omitido : Estatus
+
+data HechosMes : Type where
+  hechos-mes : Π (+ periodo : Periodo)
+             → Π (+ ingresos : U64)        -- ingresos amparados por CFDI efectivamente cobrados, sin IVA
+             → Π (+ declarado : Resultado) -- impuesto determinado en el pago mensual presentado
+             → Π (+ estatus : Estatus)     -- si el pago mensual se presentó
+             → HechosMes
+
+def ingresos-mes : run Π (+ h : HechosMes) → U64 :=
+  λ (+ h : HechosMes) →
+    match h motive (λ _ → U64)
+      | hechos-mes p i d e => i
+
+def declarado-mes : run Π (+ h : HechosMes) → Resultado :=
+  λ (+ h : HechosMes) →
+    match h motive (λ _ → Resultado)
+      | hechos-mes p i d e => d
+
+def estatus-mes : run Π (+ h : HechosMes) → Estatus :=
+  λ (+ h : HechosMes) →
+    match h motive (λ _ → Estatus)
+      | hechos-mes p i d e => e
+
+-- p4: "calcularán y pagarán el impuesto en forma mensual a más tardar el día 17 del mes
+--      inmediato posterior a aquél al que corresponda el pago"
+-- p5: "determinarán los pagos mensuales considerando el total de los ingresos ...
+--      considerando la siguiente tabla"
+-- Obligación de cada mes: el pago se presentó (pagado) y lo declarado coincide con la tabla.
+def PagoMensualConforme : spec Π (h : HechosMes) → Type :=
+  λ (h : HechosMes) →
+    {estatus-mes h ≡ pagado : Estatus} × {declarado-mes h ≡ isr-mensual-a-pagar (ingresos-mes h) : Resultado}
+
+-- Coinducción: una historia de meses es un flujo (el siguiente mes siempre llega).
+ν Historia (s : Stream HechosMes) : Type where
+  uncons : Historia s → HechosMes × Historia (tail s)
+
+-- La obligación persiste: se cumple en el mes actual y sigue en los meses siguientes.
+ν CumplimientoMensual (s : Stream HechosMes) : Type where
+  uncons : CumplimientoMensual s → PagoMensualConforme (head s) × CumplimientoMensual (tail s)
+
+def historia : evidence Π (s : Stream HechosMes) → Historia s :=
+  λ (s : Stream HechosMes) →
+    unfold tt (λ (_ : Unit) → (head s, historia (tail s)))
+
+-- Variante sobre la historia de periodos (Stream Periodo): cada periodo aporta sus hechos.
+param hechos-del-periodo : run Π (+ p : Periodo) → HechosMes
+
+ν CumplimientoPeriodos (ps : Stream Periodo) : Type where
+  uncons : CumplimientoPeriodos ps → PagoMensualConforme (hechos-del-periodo (head ps)) × CumplimientoPeriodos (tail ps)

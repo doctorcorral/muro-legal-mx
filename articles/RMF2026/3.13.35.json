@@ -1,0 +1,51 @@
+{
+  "id": "RMF2026:3.13.35.",
+  "level": 0,
+  "scope": "PM/otro",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.35.",
+  "title": "Inventario de mercancías, materias primas, productos semiterminados o terminados pendientes de deducir",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del Título VII, Capítulo XII de la Ley del ISR, los contribuyentes que dejen de tributar conforme al Título II para tributar en el Régimen Simplificado de Confianza de personas morales, que al cierre del ejercicio de que se trate, tengan inventario de mercancías, materias primas, productos semiterminados o terminados pendientes de deducir, podrán deducirlo aplicando lo dispuesto en el Título II, Capítulo II, Sección III de la Ley citada en la declaración anual del ejercicio hasta que se agote."
+    }
+  ],
+  "footer_refs_raw": "LISR 39, 40, 41, 42, 43, 206, 208, 210",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "39"
+    },
+    {
+      "law": "LISR",
+      "article": "40"
+    },
+    {
+      "law": "LISR",
+      "article": "41"
+    },
+    {
+      "law": "LISR",
+      "article": "42"
+    },
+    {
+      "law": "LISR",
+      "article": "43"
+    },
+    {
+      "law": "LISR",
+      "article": "206"
+    },
+    {
+      "law": "LISR",
+      "article": "208"
+    },
+    {
+      "law": "LISR",
+      "article": "210"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "RMF2026:3.13.29.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.29.",
+  "title": "Cancelación de CFDI global del Régimen Simplificado de Confianza",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos de los artículos 29-A, cuarto párrafo del CFF y 113-G, fracción V, segundo párrafo de la Ley del ISR, los contribuyentes que tributan en el Régimen Simplificado de Confianza podrán cancelar los CFDI globales que emitan, a más tardar el último día del mes de abril correspondiente al ejercicio fiscal siguiente, en el cual se expidió el citado comprobante."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-G, CFF 29-A",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-G"
+    },
+    {
+      "law": "CFF",
+      "article": "29-A"
+    }
+  ]
+}

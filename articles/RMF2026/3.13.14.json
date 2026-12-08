@@ -1,0 +1,31 @@
+{
+  "id": "RMF2026:3.13.14.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.14.",
+  "title": "Entero de retenciones realizadas a las personas físicas del Régimen Simplificado de Confianza",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 113-J de la Ley del ISR, las personas morales deberán realizar el entero del ISR retenido a través de la presentación de la declaración R14 “Retenciones por servicios profesionales/Régimen Simplificado de Confianza”, a más tardar el día 17 del mes inmediato posterior al que corresponda el pago, conforme a lo establecido en la regla 2.8.3.1."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-J, CFF 31, RMF 2.8.3.1.",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-J"
+    },
+    {
+      "law": "CFF",
+      "article": "31"
+    },
+    {
+      "law": "RMF",
+      "article": "2.8.3.1."
+    }
+  ]
+}

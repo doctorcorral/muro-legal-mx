@@ -1,0 +1,86 @@
+{
+  "id": "LISR:210",
+  "law": "LISR",
+  "article": "210",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 5433",
+  "paragraph_count": 2,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Las deducciones autorizadas en este Capítulo, además de cumplir con los requisitos establecidos en otras disposiciones fiscales, deberán reunir los siguientes:",
+      "line": 5433
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "Que hayan sido efectivamente erogadas en el ejercicio de que se trate. Se consideran efectivamente erogadas cuando el pago haya sido realizado en efectivo, mediante traspasos de cuentas en instituciones de crédito o casas de bolsa, en servicios o en otros bienes que no sean títulos de crédito. Tratándose de pagos con cheque, se considerará efectivamente erogado en la fecha en la que el mismo haya sido cobrado o cuando los contribuyentes transmitan los cheques a un tercero, excepto cuando dicha transmisión sea en procuración. Igualmente, se consideran efectivamente erogadas cuando el contribuyente entregue títulos de crédito suscritos por una persona distinta. También se entiende que es efectivamente erogado cuando el interés del acreedor queda satisfecho mediante cualquier forma de extinción de las obligaciones.",
+      "line": 5435
+    },
+    {
+      "id": "fI.p2",
+      "kind": "parrafo_fraccion",
+      "text": "Cuando los pagos a que se refiere el párrafo anterior se efectúen con cheque, la deducción se efectuará en el ejercicio en que éste se cobre, siempre que entre la fecha consignada en el comprobante fiscal que se haya expedido y la fecha en que efectivamente se cobre dicho cheque no hayan transcurrido más de cuatro meses.",
+      "line": 5437
+    },
+    {
+      "id": "fI.p3",
+      "kind": "parrafo_fraccion",
+      "text": "Tratándose de inversiones, éstas deberán deducirse en el ejercicio en el que se inicie su utilización o en el ejercicio siguiente, aun cuando en dicho ejercicio no se haya erogado en su totalidad el monto original de la inversión.",
+      "line": 5439
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "Que sean estrictamente indispensables para la obtención de los ingresos por los que se está obligado al pago de este impuesto en los términos de este Capítulo.",
+      "line": 5441
+    },
+    {
+      "id": "fIII",
+      "kind": "fraccion",
+      "text": "Que cuando esta Ley permita la deducción de inversiones se proceda en los términos de la Sección II del Capítulo II del Título II de esta Ley.",
+      "line": 5443
+    },
+    {
+      "id": "fIV",
+      "kind": "fraccion",
+      "text": "Que se resten una sola vez.",
+      "line": 5445
+    },
+    {
+      "id": "fV",
+      "kind": "fraccion",
+      "text": "Que los pagos de primas por seguros o fianzas se hagan conforme a las leyes de la materia y correspondan a conceptos que esta Ley señala como deducibles o que en otras leyes se establezca la obligación de contratarlos y siempre que, tratándose de seguros, durante la vigencia de la póliza no se otorguen préstamos por parte de la aseguradora, a persona alguna, con garantía de las sumas aseguradas, de las primas pagadas o de las reservas matemáticas.",
+      "line": 5447
+    },
+    {
+      "id": "fVI",
+      "kind": "fraccion",
+      "text": "Cuando el pago se realice a plazos, la deducción procederá por el monto de las parcialidades efectivamente pagadas en el mes o en el ejercicio que corresponda, excepto tratándose de las deducciones a que se refiere el artículo 209 de esta Ley.",
+      "line": 5449
+    },
+    {
+      "id": "fVII",
+      "kind": "fraccion",
+      "text": "Que tratándose de las inversiones no se le dé efectos fiscales a su revaluación.",
+      "line": 5451
+    },
+    {
+      "id": "fVIII",
+      "kind": "fraccion",
+      "text": "Que al realizar las operaciones correspondientes o a más tardar el último día del ejercicio, se reúnan los requisitos que para cada deducción en particular establece esta Ley. Tratándose únicamente de los comprobantes fiscales a que se refiere el primer párrafo de la fracción III del artículo 27 de esta Ley, éstos se obtengan a más tardar el día en que el contribuyente deba presentar su declaración de pago provisional y la fecha de expedición de dicho comprobante fiscal deberá corresponder a dicho periodo de pago.",
+      "line": 5453
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Para los efectos de este artículo, se estará a lo dispuesto en las fracciones aplicables del artículo 27 de esta Ley.",
+      "line": 5455,
+      "notes": [
+        "Artículo adicionado DOF 12-11-2021"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "id": "CFF:29-A",
+  "law": "CFF",
+  "article": "29-A",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/CFF.txt (de corpus/CFF.doc), línea 1322",
+  "paragraph_count": 7,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Los comprobantes fiscales digitales a que se refiere el artículo 29 de este Código, deberán contener los siguientes requisitos:",
+      "line": 1322
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "La clave del Registro Federal de Contribuyentes, nombre o razón social de quien los expida y el régimen fiscal en que tributen conforme a la Ley del Impuesto sobre la Renta. Tratándose de contribuyentes que tengan más de un local o establecimiento, se deberá señalar el domicilio del local o establecimiento en el que se expidan los comprobantes fiscales.",
+      "line": 1324,
+      "notes": [
+        "Fracción reformada DOF 12-11-2021"
+      ]
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "El número de folio y el sello digital del Servicio de Administración Tributaria, referidos en la fracción IV, incisos b) y c) del artículo 29 de este Código, así como el sello digital del contribuyente que lo expide.",
+      "line": 1327
+    },
+    {
+      "id": "fIII",
+      "kind": "fraccion",
+      "text": "El lugar y fecha de expedición.",
+      "line": 1329
+    },
+    {
+      "id": "fIV",
+      "kind": "fraccion",
+      "text": "La clave del Registro Federal de Contribuyentes, nombre o razón social; así como el código postal del domicilio fiscal de la persona a favor de quien se expida, asimismo, se debe indicar la clave del uso fiscal que el receptor le dará al comprobante fiscal.",
+      "line": 1331,
+      "notes": [
+        "Párrafo reformado DOF 12-11-2021"
+      ]
+    },
+    {
+      "id": "fIV.p2",
+      "kind": "parrafo_fraccion",
+      "text": "Cuando no se cuente con la clave del registro federal de contribuyentes a que se refiere esta fracción, se señalará la clave genérica que establezca el Servicio de Administración Tributaria mediante reglas de carácter general, considerándose la operación como celebrada con el público en general. El Servicio de Administración Tributaria podrá establecer facilidades o especificaciones mediante reglas de carácter general para la expedición de comprobantes fiscales digitales por Internet por operaciones celebradas con el público en general. Tratándose de comprobantes fiscales digitales por Internet que se utilicen para solicitar la devolución del impuesto al valor agregado a turistas extranjeros o que amparen ventas efectuadas a pasajeros internacionales que salgan del país vía aérea, terrestre o marítima, así como ventas en establecimientos autorizados para la exposición y ventas de mercancías extranjeras o nacionales a pasajeros que arriben al país en puertos aéreos internacionales, conjuntamente con la clave genérica que para tales efectos establezca el Servicio de Administración Tributaria mediante reglas de carácter general, deberán contener los datos de identificación del turista o pasajero y del medio de transporte en que éste salga o arribe al país, según sea el caso, además de cumplir con los requisitos que señale el Servicio de Administración Tributaria mediante reglas de carácter general.",
+      "line": 1334
+    },
+    {
+      "id": "fV",
+      "kind": "fraccion",
+      "text": "La cantidad, unidad de medida y clase de los bienes o mercancías o descripción del servicio o del uso o goce que amparen, estos datos se asentarán en los comprobantes fiscales digitales por Internet usando los catálogos incluidos en las especificaciones tecnológicas a que se refiere la fracción VI del artículo 29 de este Código.",
+      "line": 1336
+    },
+    {
+      "id": "fV.p2",
+      "kind": "parrafo_fraccion",
+      "text": "Cuando exista discrepancia entre la descripción de los bienes, mercancías, servicio o del uso o goce señalados en el comprobante fiscal digital por Internet y la actividad económica registrada por el contribuyente en términos de lo previsto en el artículo 27, apartado B, fracción II de este Código, la autoridad fiscal actualizará las actividades económicas y obligaciones de dicho contribuyente al régimen fiscal que le corresponda. Los contribuyentes que estuvieran inconformes con dicha actualización, podrán llevar a cabo el procedimiento de aclaración que el Servicio de Administración Tributaria determine mediante reglas de carácter general.",
+      "line": 1338,
+      "notes": [
+        "Párrafo adicionado DOF 12-11-2021"
+      ]
+    },
+    {
+      "id": "fV.p3",
+      "kind": "parrafo_fraccion",
+      "text": "Los comprobantes que se expidan en los supuestos que a continuación se indican, deberán cumplir adicionalmente con lo que en cada caso se específica:",
+      "line": 1341
+    },
+    {
+      "id": "fV.ia",
+      "kind": "inciso",
+      "text": "Los que se expidan a las personas físicas que cumplan sus obligaciones fiscales por conducto del coordinado, las cuales hayan optado por pagar el impuesto individualmente de conformidad con lo establecido por el artículo 73, quinto párrafo de la Ley del Impuesto sobre la Renta, deberán identificar el vehículo que les corresponda.",
+      "line": 1343
+    },
+    {
+      "id": "fV.ib",
+      "kind": "inciso",
+      "text": "Los que amparen donativos deducibles en términos de la Ley del Impuesto sobre la Renta, deberán señalar expresamente tal situación y contener el número y fecha del oficio constancia de la autorización para recibir dichos donativos o, en su caso, del oficio de renovación correspondiente. Cuando amparen bienes que hayan sido deducidos previamente, para los efectos del impuesto sobre la renta, se indicará que el donativo no es deducible.",
+      "line": 1345
+    },
+    {
+      "id": "fV.ic",
+      "kind": "inciso",
+      "text": "Los que se expidan por la obtención de ingresos por arrendamiento y en general por otorgar el uso o goce temporal de bienes inmuebles, deberán contener el número de cuenta predial del inmueble de que se trate o, en su caso, los datos de identificación del certificado de participación inmobiliaria no amortizable.",
+      "line": 1347
+    },
+    {
+      "id": "fV.id",
+      "kind": "inciso",
+      "text": "Los que expidan los contribuyentes sujetos al impuesto especial sobre producción y servicios que enajenen tabacos labrados de conformidad con lo establecido por el artículo 19, fracción II, último párrafo de la Ley del Impuesto Especial sobre Producción y Servicios, deberán especificar el peso total de tabaco contenido en los tabacos labrados enajenados o, en su caso, la cantidad de cigarros enajenados.",
+      "line": 1349
+    },
+    {
+      "id": "fV.ie",
+      "kind": "inciso",
+      "text": "Los que expidan los fabricantes, ensambladores, comercializadores e importadores de automóviles en forma definitiva, cuyo destino sea permanecer en territorio nacional para su circulación o comercialización, deberán contener el número de identificación vehicular y la clave vehicular que corresponda al automóvil.",
+      "line": 1351
+    },
+    {
+      "id": "fV.p4",
+      "kind": "parrafo_fraccion",
+      "text": "El valor del vehículo enajenado deberá estar expresado en el comprobante correspondiente en moneda nacional.",
+      "line": 1353
+    },
+    {
+      "id": "fV.p5",
+      "kind": "parrafo_fraccion",
+      "text": "Para efectos de esta fracción se entiende por automóvil la definición contenida en el artículo 5 de la Ley Federal del Impuesto sobre Automóviles Nuevos.",
+      "line": 1355
+    },
+    {
+      "id": "fV.p6",
+      "kind": "parrafo_fraccion",
+      "text": "Cuando los bienes o las mercancías no puedan ser identificados individualmente, se hará el señalamiento expreso de tal situación.",
+      "line": 1357
+    },
+    {
+      "id": "fV.if",
+      "kind": "inciso",
+      "text": "Los que expidan los contribuyentes que distribuyan o enajenen hidrocarburos o petrolíferos, deberán contener el número de permiso vigente concedido por la Comisión Nacional de Energía.",
+      "line": 1359,
+      "notes": [
+        "Inciso adicionado DOF 07-11-2025"
+      ]
+    },
+    {
+      "id": "fVI",
+      "kind": "fraccion",
+      "text": "El valor unitario consignado en número.",
+      "line": 1362
+    },
+    {
+      "id": "fVI.p2",
+      "kind": "parrafo_fraccion",
+      "text": "Los comprobantes que se expidan en los supuestos que a continuación se indican, deberán cumplir adicionalmente con lo que en cada caso se especifica:",
+      "line": 1364
+    },
+    {
+      "id": "fVI.ia",
+      "kind": "inciso",
+      "text": "Los que expidan los contribuyentes que enajenen lentes ópticos graduados, deberán separar el monto que corresponda por dicho concepto.",
+      "line": 1366
+    },
+    {
+      "id": "fVI.ib",
+      "kind": "inciso",
+      "text": "Los que expidan los contribuyentes que presten el servicio de transportación escolar, deberán separar el monto que corresponda por dicho concepto.",
+      "line": 1368
+    },
+    {
+      "id": "fVI.ic",
+      "kind": "inciso",
+      "text": "Los relacionados con las operaciones que dieron lugar a la emisión de los documentos pendientes de cobro de conformidad con lo establecido por el artículo 1o.-C, fracción III de la Ley del Impuesto al Valor Agregado, deberán consignar la cantidad efectivamente pagada por el deudor cuando los adquirentes hayan otorgado descuentos, rebajas o bonificaciones.",
+      "line": 1370
+    },
+    {
+      "id": "fVII",
+      "kind": "fraccion",
+      "text": "El importe total consignado en número o letra, conforme a lo siguiente:",
+      "line": 1372
+    },
+    {
+      "id": "fVII.ia",
+      "kind": "inciso",
+      "text": "Cuando la contraprestación se pague en una sola exhibición, en el momento en que se expida el comprobante fiscal digital por Internet correspondiente a la operación de que se trate, se señalará expresamente dicha situación, además se indicará el importe total de la operación y, cuando así proceda, el monto de los impuestos trasladados desglosados con cada una de las tasas del impuesto correspondiente y, en su caso, el monto de los impuestos retenidos.",
+      "line": 1374
+    },
+    {
+      "id": "fVII.p2",
+      "kind": "parrafo_fraccion",
+      "text": "Los contribuyentes que realicen las operaciones a que se refieren los artículos 2o.-A de la Ley del Impuesto al Valor Agregado; 19, fracción II de la Ley del Impuesto Especial sobre Producción y Servicios, y 11, tercer párrafo de la Ley Federal del Impuesto sobre Automóviles Nuevos, no trasladarán el impuesto en forma expresa y por separado, salvo tratándose de la enajenación de los bienes a que se refiere el artículo 2o., fracción I, incisos A), D), F), G), I) y J) de la Ley del Impuesto Especial sobre Producción y Servicios, cuando el adquirente sea, a su vez, contribuyente de este impuesto por dichos bienes y así lo solicite.",
+      "line": 1376
+    },
+    {
+      "id": "fVII.p3",
+      "kind": "parrafo_fraccion",
+      "text": "Tratándose de contribuyentes que presten servicios personales, cada pago que perciban por la prestación de servicios se considerará como una sola exhibición y no como una parcialidad.",
+      "line": 1378
+    },
+    {
+      "id": "fVII.ib",
+      "kind": "inciso",
+      "text": "Cuando la contraprestación no se pague en una sola exhibición, o pagándose en una sola exhibición, ésta se realice de manera diferida del momento en que se emite el comprobante fiscal digital por Internet que ampara el valor total de la operación, se emitirá un comprobante fiscal digital por Internet por el valor total de la operación en el momento en que ésta se realice y se expedirá un comprobante fiscal digital por Internet por cada uno del resto de los pagos que se reciban, en los términos que establezca el Servicio de Administración Tributaria mediante reglas de carácter general, los cuales deberán señalar el folio del comprobante fiscal digital por Internet emitido por el total de la operación.",
+      "line": 1380
+    },
+    {
+      "id": "fVII.ic",
+      "kind": "inciso",
+      "text": "Señalar la forma en que se realizó el pago, ya sea en efectivo, transferencias electrónicas de fondos, cheques nominativos o tarjetas de débito, de crédito, de servicio o las denominadas monederos electrónicos que autorice el Servicio de Administración Tributaria.",
+      "line": 1382
+    },
+    {
+      "id": "fVIII",
+      "kind": "fraccion",
+      "text": "Tratándose de mercancías de importación:",
+      "line": 1384
+    },
+    {
+      "id": "fVIII.ia",
+      "kind": "inciso",
+      "text": "El número y fecha del documento aduanero, tratándose de ventas de primera mano.",
+      "line": 1386
+    },
+    {
+      "id": "fVIII.ib",
+      "kind": "inciso",
+      "text": "En importaciones efectuadas a favor de un tercero, el número y fecha del documento aduanero, los conceptos y montos pagados por el contribuyente directamente al proveedor extranjero y los importes de las contribuciones pagadas con motivo de la importación.",
+      "line": 1388
+    },
+    {
+      "id": "fIX",
+      "kind": "fraccion",
+      "text": "Amparar operaciones existentes, verdaderas o actos jurídicos reales.",
+      "line": 1390
+    },
+    {
+      "id": "fIX.p2",
+      "kind": "parrafo_fraccion",
+      "text": "Los comprobantes fiscales que no cumplan con el requisito establecido en esta fracción, se consideran falsos para efectos de este Código.",
+      "line": 1392,
+      "notes": [
+        "Fracción adicionada DOF 07-11-2025"
+      ]
+    },
+    {
+      "id": "fX",
+      "kind": "fraccion",
+      "text": "Los contenidos en las disposiciones fiscales, que sean requeridos y dé a conocer el Servicio de Administración Tributaria, mediante reglas de carácter general.",
+      "line": 1395,
+      "notes": [
+        "Fracción recorrida DOF 07-11-2025"
+      ]
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Los comprobantes fiscales digitales por Internet, incluyendo los que se generen para efectos de amparar la retención de contribuciones deberán contener los requisitos que determine el Servicio de Administración Tributaria mediante reglas de carácter general.",
+      "line": 1398
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "Las cantidades que estén amparadas en los comprobantes fiscales que no reúnan algún requisito de los establecidos en esta disposición o en el artículo 29 de este Código, según sea el caso, o cuando los datos contenidos en los mismos se plasmen en forma distinta a lo señalado por las disposiciones fiscales, no podrán deducirse o acreditarse fiscalmente.",
+      "line": 1400
+    },
+    {
+      "id": "p4",
+      "kind": "parrafo",
+      "text": "Los comprobantes fiscales digitales por Internet se podrán cancelar a más tardar en el mes en el cual se deba presentar la declaración anual del impuesto sobre la renta que corresponda al ejercicio fiscal en el cual se expidió el referido comprobante y siempre que la persona a favor de quien se expidan acepte su cancelación.",
+      "line": 1402,
+      "notes": [
+        "Párrafo reformado DOF 12-11-2021, 07-11-2025"
+      ]
+    },
+    {
+      "id": "p5",
+      "kind": "parrafo",
+      "text": "El Servicio de Administración Tributaria, mediante reglas de carácter general, establecerá la forma y los medios en los que se deberá manifestar la aceptación a que se refiere el párrafo anterior, así como las características de los comprobantes fiscales digitales por Internet o documentos digitales a que se refiere el artículo 29, primer y último párrafo de este Código en el caso de operaciones realizadas con residentes en el extranjero sin establecimiento permanente en México.",
+      "line": 1405,
+      "notes": [
+        "Párrafo reformado DOF 12-11-2021"
+      ]
+    },
+    {
+      "id": "p6",
+      "kind": "parrafo",
+      "text": "Cuando los contribuyentes cancelen comprobantes fiscales digitales por Internet que amparen ingresos, deberán justificar y soportar documentalmente el motivo de dicha cancelación, misma que podrá ser verificada por las autoridades fiscales en el ejercicio de las facultades establecidas en este Código.",
+      "line": 1408,
+      "notes": [
+        "Párrafo adicionado DOF 12-11-2021"
+      ]
+    },
+    {
+      "id": "p7",
+      "kind": "parrafo",
+      "text": "El Servicio de Administración Tributaria, mediante reglas de carácter general, podrá establecer los casos en los que los contribuyentes deban emitir el comprobante fiscal digital por Internet en un plazo distinto al señalado en el Reglamento de este Código.",
+      "line": 1411,
+      "notes": [
+        "Párrafo adicionado DOF 12-11-2021"
+      ]
+    }
+  ]
+}

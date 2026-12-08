@@ -1,0 +1,125 @@
+-- hechos.muro — suministra los param (hechos del mundo) de resico_113E.muro
+-- con definiciones concretas de juguete. En un uso real, estos hechos
+-- saldrían del RFC, de los CFDI y de los listados del SAT.
+import "std:bool.muro"
+import "resico_113E.muro"
+
+data Persona : Type where
+  fisica : Persona
+  moral  : Persona
+
+data Periodo : Type where
+  mes-2026-01 : Periodo
+  mes-2026-02 : Periodo
+
+def es-persona-fisica : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => true
+      | moral => false
+
+def realiza-unicamente-actividades-113E-p1 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → true
+
+def ingresos-propios-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64 :=
+  λ (+ c : Persona) → toU64 120000000
+
+def inicia-actividades : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → false
+
+def ingresos-estimados-anualizados-centavos : run Π (+ c : Persona) → U64 :=
+  λ (+ c : Persona) → toU64 0
+
+def ingresos-capitulos-I-VI-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64 :=
+  λ (+ c : Persona) → toU64 0
+
+def es-socio-accionista-integrante-o-parte-relacionada : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → false
+
+def residente-extranjero-con-establecimiento-permanente : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → false
+
+def ingresos-regimenes-fiscales-preferentes : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → false
+
+def percibe-ingresos-art-94-fr-III-VI : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → false
+
+def ingresos-resico-ejercicio-centavos : run Π (+ c : Persona) → U64 :=
+  λ (+ c : Persona) → toU64 0
+
+def incumple-obligaciones-113G : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → false
+
+def supuesto-113I : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → false
+
+-- ------------------------------------------------------------------ flujos de meses de juguete
+def ingresos-del-periodo : run Π (+ p : Periodo) → U64 :=
+  λ (+ p : Periodo) →
+    match p motive (λ _ → U64)
+      | mes-2026-01 => toU64 2500000
+      | mes-2026-02 => toU64 5000001
+
+def declarado-del-periodo : run Π (+ p : Periodo) → Resultado :=
+  λ (+ p : Periodo) → isr-mensual-a-pagar (ingresos-del-periodo p)
+
+def estatus-del-periodo : run Π (+ p : Periodo) → Estatus :=
+  λ (+ p : Periodo) → pagado
+
+def hechos-de : run Π (+ p : Periodo) → HechosMes :=
+  λ (+ p : Periodo) → hechos-mes p (ingresos-del-periodo p) (declarado-del-periodo p) (estatus-del-periodo p)
+
+def meses : run Stream Periodo :=
+  unfold mes-2026-01 (λ (p : Periodo) → (p, mes-2026-02))
+
+def historia-meses : run Stream HechosMes :=
+  unfold mes-2026-01 (λ (p : Periodo) → (hechos-de p, mes-2026-02))
+
+-- ------------------------------------------------------------------ pruebas sobre la historia de juguete
+def estatus-pagado : evidence Π (+ p : Periodo) → {estatus-del-periodo p ≡ pagado : Estatus} :=
+  λ (+ p : Periodo) → refl
+
+def declarado-igual-tabla : evidence Π (+ p : Periodo) → {declarado-del-periodo p ≡ isr-mensual-a-pagar (ingresos-del-periodo p) : Resultado} :=
+  λ (+ p : Periodo) → refl
+
+def cumplimiento-historia : evidence CumplimientoMensual historia-meses :=
+  unfold tt (λ (_ : Unit) → ((estatus-pagado mes-2026-01, declarado-igual-tabla mes-2026-01), cumplimiento-historia-cola))
+
+def cumplimiento-historia-cola : evidence CumplimientoMensual (tail historia-meses) :=
+  unfold tt (λ (_ : Unit) → ((estatus-pagado mes-2026-02, declarado-igual-tabla mes-2026-02), cumplimiento-historia-cola))
+
+-- ------------------------------------------------------------------ pruebas cerradas de la tabla (fronteras de tramo)
+-- 25,000.00 pesos = 2,500,000 centavos → 1.00% = 250.00 pesos = 25,000 centavos → ajustado 250.00
+def tabla-25000 : evidence {isr-mensual-a-pagar (toU64 2500000) ≡ valor (toU64 25000) : Resultado} := refl
+-- 25,000.01 → 1.10% = 275.00011 pesos = 27,500 centavos (truncado) → ajustado 275.00
+def tabla-25000-01 : evidence {isr-mensual-sin-ajustar (toU64 2500001) ≡ valor (toU64 27500) : Resultado} := refl
+-- 50,000.00 → 1.10% = 550.00
+def tabla-50000 : evidence {isr-mensual-a-pagar (toU64 5000000) ≡ valor (toU64 55000) : Resultado} := refl
+-- 83,333.33 → 1.50% = 1,249.99995 → 124,999 centavos (truncado) → ajustado 1,250.00
+def tabla-83333-33 : evidence {isr-mensual-sin-ajustar (toU64 8333333) ≡ valor (toU64 124999) : Resultado} := refl
+def tabla-83333-33-ajustado : evidence {isr-mensual-a-pagar (toU64 8333333) ≡ valor (toU64 125000) : Resultado} := refl
+-- 208,333.33 → 2.00% = 4,166.6666 → 416,666 centavos → ajustado 4,167.00 (66 centavos: al superior)
+def tabla-208333-33-ajustado : evidence {isr-mensual-a-pagar (toU64 20833333) ≡ valor (toU64 416700) : Resultado} := refl
+-- 3,500,000.00 → 2.50% = 87,500.00
+def tabla-tope : evidence {isr-mensual-a-pagar (toU64 350000000) ≡ valor (toU64 8750000) : Resultado} := refl
+-- por encima del tope de la tabla: fuera
+def tabla-fuera : evidence {isr-mensual-a-pagar (toU64 350000001) ≡ fuera : Resultado} := refl
+
+-- CFF art. 20: 1 a 50 centavos al inferior; 51 a 99 al superior
+def ajuste-50 : evidence {ajustar-cff-20 (toU64 12350) ≡ valor (toU64 12300) : Resultado} := refl
+def ajuste-51 : evidence {ajustar-cff-20 (toU64 12351) ≡ valor (toU64 12400) : Resultado} := refl
+
+-- elegibilidad de juguete: persona física, 1,200,000.00 en el ejercicio anterior
+def elegible-fisica : evidence Elegible-113E fisica := refl
+
+
+def hechos-del-periodo : run Π (+ p : Periodo) → HechosMes :=
+  λ (+ p : Periodo) → hechos-de p
+
+def cumplimiento-periodos : evidence CumplimientoPeriodos meses :=
+  unfold tt (λ (_ : Unit) → ((estatus-pagado (head meses), declarado-igual-tabla (head meses)), cumplimiento-periodos-cola))
+
+def cumplimiento-periodos-cola : evidence CumplimientoPeriodos (tail meses) :=
+  unfold tt (λ (_ : Unit) → ((estatus-pagado (head (tail meses)), declarado-igual-tabla (head (tail meses))), cumplimiento-periodos-cola))
+

@@ -1,0 +1,53 @@
+{
+  "id": "LISR:130",
+  "law": "LISR",
+  "article": "130",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 3460",
+  "paragraph_count": 2,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Se consideran ingresos por adquisición de bienes:",
+      "line": 3460
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "La donación.",
+      "line": 3462
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "Los tesoros.",
+      "line": 3464
+    },
+    {
+      "id": "fIII",
+      "kind": "fraccion",
+      "text": "La adquisición por prescripción.",
+      "line": 3466
+    },
+    {
+      "id": "fIV",
+      "kind": "fraccion",
+      "text": "Los supuestos señalados en los artículos 125, 160 y 161 de esta Ley.",
+      "line": 3468
+    },
+    {
+      "id": "fV",
+      "kind": "fraccion",
+      "text": "Las construcciones, instalaciones o mejoras permanentes en bienes inmuebles que, de conformidad con los contratos por los que se otorgó su uso o goce, queden a beneficio del propietario. El ingreso se entenderá que se obtiene al término del contrato y en el monto que a esa fecha tengan las inversiones conforme al avalúo que practique persona autorizada por las autoridades fiscales.",
+      "line": 3470
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Tratándose de las fracciones I a III de este artículo, el ingreso será igual al valor de avalúo practicado por persona autorizada por las autoridades fiscales. En el supuesto señalado en la fracción IV de este mismo artículo, se considerará ingreso el total de la diferencia mencionada en el artículo 125 de la presente Ley.",
+      "line": 3472
+    }
+  ]
+}

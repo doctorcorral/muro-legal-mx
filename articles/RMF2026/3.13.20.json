@@ -1,0 +1,27 @@
+{
+  "id": "RMF2026:3.13.20.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.20.",
+  "title": "Opción de realizar actividades en copropiedad en Régimen Simplificado de Confianza",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 27 del CFF, las personas físicas que realicen actividades empresariales u otorguen el uso o goce temporal de bienes mediante copropiedad, podrán optar por tributar en el Título IV, Capítulo II, Sección IV de la Ley del ISR, siempre que la suma de los ingresos de todos los copropietarios por las actividades empresariales o por las que otorguen el uso o goce temporal de bienes que realicen a través de la copropiedad, no excedan en el ejercicio inmediato anterior de la cantidad establecida en el artículo 113-E, primer párrafo de la Ley del ISR y que el ingreso que en lo individual le corresponda a cada copropietario por dicha copropiedad, sin deducción alguna, adicionado de los ingresos derivados de ventas de activos fijos propios de la actividad económica del mismo copropietario, en el ejercicio inmediato anterior, no hubieran excedido del límite a que se refiere el citado artículo 113-E, primer párrafo de la Ley del ISR."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-E, CFF 27",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-E"
+    },
+    {
+      "law": "CFF",
+      "article": "27"
+    }
+  ]
+}

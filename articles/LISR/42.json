@@ -1,0 +1,50 @@
+{
+  "id": "LISR:42",
+  "law": "LISR",
+  "article": "42",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 1370",
+  "paragraph_count": 3,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Cuando el costo de las mercancías, sea superior al precio de mercado o de reposición, podrá considerarse el que corresponda de acuerdo a lo siguiente:",
+      "line": 1370
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "El de reposición, sea éste por adquisición o producción, sin que exceda del valor de realización ni sea inferior al neto de realización.",
+      "line": 1372
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "El de realización, que es el precio normal de enajenación menos los gastos directos de enajenación, siempre que sea inferior al valor de reposición.",
+      "line": 1374
+    },
+    {
+      "id": "fIII",
+      "kind": "fraccion",
+      "text": "El neto de realización, que es el equivalente al precio normal de enajenación menos los gastos directos de enajenación y menos el por ciento de utilidad que habitualmente se obtenga en su realización, si es superior al valor de reposición.",
+      "line": 1376
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Cuando los contribuyentes enajenen las mercancías a una parte relacionada en los términos del artículo 179 de esta Ley, se utilizará cualquiera de los métodos a que se refieren las fracciones I, II y III, del artículo 180 de la misma.",
+      "line": 1378
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "Los contribuyentes que estén obligados a presentar dictamen de estados financieros para efectos fiscales o hubiesen optado por hacerlo en términos del artículo 32-A del Código Fiscal de la Federación, o hayan estado obligados a presentar la información sobre su situación fiscal en los términos del artículo 32-H del citado Código, deberán informar en el dictamen, o en la declaración respectiva, según se trate, el costo de las mercancías que consideraron de conformidad con este artículo, tratándose de los demás contribuyentes deberán informarlo en la declaración del ejercicio.",
+      "line": 1380,
+      "notes": [
+        "Párrafo reformado DOF 12-11-2021"
+      ]
+    }
+  ]
+}

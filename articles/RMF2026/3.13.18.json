@@ -1,0 +1,36 @@
+{
+  "id": "RMF2026:3.13.18.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.18.",
+  "title": "Acreditamiento del IVA por contribuyentes del Régimen Simplificado de Confianza para personas físicas",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 5o., fracción I de la Ley del IVA, en relación con el artículo 113E, quinto párrafo de la Ley del ISR, los contribuyentes podrán acreditar el IVA que corresponda derivado de la realización de sus actividades empresariales, profesionales o del otorgamiento del uso o goce temporal de bienes, siempre y cuando, el gasto sea deducible para efectos del ISR, con independencia de que dicho gasto no pueda ser aplicado en la determinación del pago mensual, ni en la declaración anual del ISR a que se refieren los artículos 113-E y 113-F de la Ley del ISR, cuando les corresponda presentarla."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Tratándose de contribuyentes que se encuentren exentos del pago del ISR, en los términos del noveno párrafo del mencionado artículo 113-E, procederá el acreditamiento del IVA, que corresponda siempre que se pague el impuesto correspondiente por los ingresos que se consideran exentos."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-E, 113-F, LIVA 5o.",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-E"
+    },
+    {
+      "law": "LISR",
+      "article": "113-F"
+    },
+    {
+      "law": "LIVA",
+      "article": "5"
+    }
+  ]
+}

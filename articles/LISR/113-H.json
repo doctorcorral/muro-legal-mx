@@ -1,0 +1,85 @@
+{
+  "id": "LISR:113-H",
+  "law": "LISR",
+  "article": "113-H",
+  "level": 0,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 3175",
+  "paragraph_count": 1,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Los contribuyentes que opten por pagar el impuesto sobre la renta en términos de esta Sección, deberán cumplir con lo siguiente:",
+      "line": 3175
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "Encontrarse activos en el Registro Federal de Contribuyentes.",
+      "line": 3177
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "En el caso de reanudación de actividades que, en el ejercicio inmediato anterior, los ingresos amparados en comprobantes fiscales digitales por Internet no hayan excedido de cinco millones de pesos.",
+      "line": 3179,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "fIII",
+      "kind": "fraccion",
+      "text": "Encontrarse al corriente en el cumplimiento de sus obligaciones fiscales de conformidad con lo previsto en el artículo 32-D del Código Fiscal de la Federación.",
+      "line": 3182
+    },
+    {
+      "id": "fIV",
+      "kind": "fraccion",
+      "text": "No encontrarse en el listado de contribuyentes publicados por el Servicio de Administración Tributaria en términos del artículo 69-B, cuarto párrafo del Código Fiscal de la Federación.",
+      "line": 3184,
+      "notes": [
+        "Artículo adicionado DOF 12-11-2021"
+      ]
+    }
+  ],
+  "vigencia": "texto consolidado (Cámara de Diputados, última reforma DOF 13-11-2026); las partes reformadas por el decreto DOF 13-11-2026 rigen desde 2027-01-01",
+  "version_2022_2026": {
+    "source": "corpus/reformas/LISR_ref07_12nov21.txt (decreto DOF 12-11-2021), línea 304",
+    "vigencia": "2022-01-01 a 2026-12-31 (sin reformas intermedias a la Sección IV según las notas del texto consolidado)",
+    "paragraph_count": 1,
+    "units": [
+      {
+        "id": "p1",
+        "kind": "parrafo",
+        "text": "Los contribuyentes que opten por pagar el impuesto sobre la renta en términos de esta Sección, deberán cumplir con lo siguiente:",
+        "line": 304
+      },
+      {
+        "id": "fI",
+        "kind": "fraccion",
+        "text": "Encontrarse activos en el Registro Federal de Contribuyentes.",
+        "line": 305
+      },
+      {
+        "id": "fII",
+        "kind": "fraccion",
+        "text": "En el caso de reanudación de actividades, que en el ejercicio inmediato anterior, los ingresos amparados en comprobantes fiscales digitales por Internet no hayan excedido de tres millones quinientos mil pesos.",
+        "line": 306
+      },
+      {
+        "id": "fIII",
+        "kind": "fraccion",
+        "text": "Encontrarse al corriente en el cumplimiento de sus obligaciones fiscales de conformidad con lo previsto en el artículo 32-D del Código Fiscal de la Federación.",
+        "line": 307
+      },
+      {
+        "id": "fIV",
+        "kind": "fraccion",
+        "text": "No encontrarse en el listado de contribuyentes publicados por el Servicio de Administración Tributaria en términos del artículo 69-B, cuarto párrafo del Código Fiscal de la Federación.",
+        "line": 308
+      }
+    ]
+  }
+}

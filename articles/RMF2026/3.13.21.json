@@ -1,0 +1,45 @@
+{
+  "id": "RMF2026:3.13.21.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.21.",
+  "title": "Opción de nombrar representante común en copropiedad en Régimen Simplificado de Confianza",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos de los artículos 113-E de la Ley del ISR, 32, segundo párrafo de la Ley del IVA, 19 de la Ley del IEPS, así como de la regla 3.13.20., los contribuyentes del Régimen Simplificado de Confianza podrán nombrar a un representante común para que, a nombre de los copropietarios, sea el encargado de cumplir con las obligaciones establecidas en las citadas leyes."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Los contribuyentes que opten por aplicar lo señalado en el párrafo anterior, deberán manifestar esta opción al momento de su inscripción en el RFC, o bien, mediante la presentación del aviso de actualización de actividades económicas y obligaciones, respectivamente, debiendo indicar la clave en el RFC de los integrantes de la copropiedad."
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "En caso de sustitución del representante común o que se incorporen nuevos integrantes a la copropiedad, se deberá continuar cumpliendo con los requisitos establecidos en el artículo 113-E de la Ley del ISR."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-E, LIVA 32, LIEPS 19, RMF 3.13.20.",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-E"
+    },
+    {
+      "law": "LIVA",
+      "article": "32"
+    },
+    {
+      "law": "LIEPS",
+      "article": "19"
+    },
+    {
+      "law": "RMF",
+      "article": "3.13.20."
+    }
+  ]
+}

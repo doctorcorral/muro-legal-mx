@@ -1,0 +1,166 @@
+{
+  "id": "LISR:113-G",
+  "law": "LISR",
+  "article": "113-G",
+  "level": 0,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 3150",
+  "paragraph_count": 2,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Los contribuyentes sujetos al régimen previsto en esta Sección tendrán las obligaciones siguientes:",
+      "line": 3150
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "Solicitar su inscripción en el Registro Federal de Contribuyentes y mantenerlo actualizado.",
+      "line": 3152
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "Contar con firma electrónica avanzada y buzón tributario activo.",
+      "line": 3154
+    },
+    {
+      "id": "fIII",
+      "kind": "fraccion",
+      "text": "Contar con comprobantes fiscales digitales por Internet por la totalidad de sus ingresos efectivamente cobrados.",
+      "line": 3156
+    },
+    {
+      "id": "fIV",
+      "kind": "fraccion",
+      "text": "Obtener y conservar comprobantes fiscales digitales por Internet que amparen sus gastos e inversiones.",
+      "line": 3158
+    },
+    {
+      "id": "fV",
+      "kind": "fraccion",
+      "text": "Expedir y entregar a sus clientes comprobantes fiscales digitales por Internet por las operaciones que realicen con los mismos.",
+      "line": 3160
+    },
+    {
+      "id": "fV.p2",
+      "kind": "parrafo_fraccion",
+      "text": "En el supuesto de que los adquirentes de los bienes, de los servicios o del uso o goce temporal de bienes, no soliciten el comprobante fiscal digital por Internet, los contribuyentes deberán expedir un comprobante global por las operaciones realizadas con el público en general conforme a las reglas de carácter general que para tal efecto emita el Servicio de Administración Tributaria, mismo que sólo podrá ser cancelado en el mes en que se emitió. El Servicio de Administración Tributaria, mediante reglas de carácter general, establecerá la forma y los medios para llevar a cabo la cancelación del comprobante fiscal global.",
+      "line": 3162
+    },
+    {
+      "id": "fV.p3",
+      "kind": "parrafo_fraccion",
+      "text": "Tratándose de las erogaciones por concepto de salarios, los contribuyentes deberán efectuar las retenciones en los términos del Capítulo I del Título IV de esta Ley, conforme a las disposiciones previstas en la misma y en su Reglamento, y efectuar mensualmente, los días 17 del mes inmediato posterior, el entero por concepto del impuesto sobre la renta de sus trabajadores.",
+      "line": 3164
+    },
+    {
+      "id": "fVI",
+      "kind": "fraccion",
+      "text": "Presentar el pago mensual en términos de esta Sección, a más tardar el día 17 del mes inmediato posterior a aquél al que corresponda el pago.",
+      "line": 3166
+    },
+    {
+      "id": "fVI.p2",
+      "kind": "parrafo_fraccion",
+      "text": "Cuando derivado de la información que conste en los expedientes, documentos, bases de datos que lleven, tengan acceso o en su poder las autoridades fiscales, así como aquéllos proporcionados por otras autoridades, o por terceros, la autoridad detecte que el contribuyente percibió ingresos sin emitir los comprobantes fiscales correspondientes, dicho contribuyente dejará de tributar en términos de esta Sección y deberá realizarlo en los términos del Título IV, Capítulo II, Sección I o Capítulo III de esta Ley, según corresponda.",
+      "line": 3168
+    },
+    {
+      "id": "fVII",
+      "kind": "fraccion",
+      "text": "Presentar su declaración anual en el mes de abril del año siguiente a aquél al que corresponda la declaración.",
+      "line": 3170
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Para los efectos de la participación de los trabajadores en las utilidades de las empresas, en términos de esta Sección, la renta gravable a que se refiere el inciso e) de la fracción IX del artículo 123, apartado A de la Constitución Política de los Estados Unidos Mexicanos y los artículos 120 y 127, fracción III de la Ley Federal del Trabajo, será determinada por el contribuyente al disminuir de la totalidad de los ingresos del ejercicio efectivamente cobrados y amparados por los comprobantes fiscales digitales por Internet, que correspondan a las actividades por las que deba determinarse la utilidad, el importe de los pagos de servicios y la adquisición de bienes o del uso o goce temporal de bienes, efectivamente pagados en el mismo ejercicio y estrictamente indispensables para la realización de las actividades por las que se deba calcular la utilidad; así como los pagos que a su vez sean exentos para el trabajador en los términos del artículo 28, fracción XXX de esta Ley.",
+      "line": 3172,
+      "notes": [
+        "Artículo adicionado DOF 12-11-2021"
+      ]
+    }
+  ],
+  "vigencia": "texto consolidado (Cámara de Diputados, última reforma DOF 13-11-2026); las partes reformadas por el decreto DOF 13-11-2026 rigen desde 2027-01-01",
+  "version_2022_2026": {
+    "source": "corpus/reformas/LISR_ref07_12nov21.txt (decreto DOF 12-11-2021), línea 292",
+    "vigencia": "2022-01-01 a 2026-12-31 (sin reformas intermedias a la Sección IV según las notas del texto consolidado)",
+    "paragraph_count": 2,
+    "units": [
+      {
+        "id": "p1",
+        "kind": "parrafo",
+        "text": "Los contribuyentes sujetos al régimen previsto en esta Sección tendrán las obligaciones siguientes:",
+        "line": 292
+      },
+      {
+        "id": "fI",
+        "kind": "fraccion",
+        "text": "Solicitar su inscripción en el Registro Federal de Contribuyentes y mantenerlo actualizado.",
+        "line": 293
+      },
+      {
+        "id": "fII",
+        "kind": "fraccion",
+        "text": "Contar con firma electrónica avanzada y buzón tributario activo.",
+        "line": 294
+      },
+      {
+        "id": "fIII",
+        "kind": "fraccion",
+        "text": "Contar con comprobantes fiscales digitales por Internet por la totalidad de sus ingresos efectivamente cobrados.",
+        "line": 295
+      },
+      {
+        "id": "fIV",
+        "kind": "fraccion",
+        "text": "Obtener y conservar comprobantes fiscales digitales por Internet que amparen sus gastos e inversiones.",
+        "line": 296
+      },
+      {
+        "id": "fV",
+        "kind": "fraccion",
+        "text": "Expedir y entregar a sus clientes comprobantes fiscales digitales por Internet por las operaciones que realicen con los mismos.",
+        "line": 297
+      },
+      {
+        "id": "fV.p2",
+        "kind": "parrafo_fraccion",
+        "text": "En el supuesto de que los adquirentes de los bienes, de los servicios o del uso o goce temporal de bienes, no soliciten el comprobante fiscal digital por Internet, los contribuyentes deberán expedir un comprobante global por las operaciones realizadas con el público en general conforme a las reglas de carácter general que para tal efecto emita el Servicio de Administración Tributaria, mismo que sólo podrá ser cancelado en el mes en que se emitió. El Servicio de Administración Tributaria, mediante reglas de carácter general, establecerá la forma y los medios para llevar a cabo la cancelación del comprobante fiscal global.",
+        "line": 298
+      },
+      {
+        "id": "fV.p3",
+        "kind": "parrafo_fraccion",
+        "text": "Tratándose de las erogaciones por concepto de salarios, los contribuyentes deberán efectuar las retenciones en los términos del Capítulo I del Título IV de esta Ley, conforme a las disposiciones previstas en la misma y en su Reglamento, y efectuar mensualmente, los días 17 del mes inmediato posterior, el entero por concepto del impuesto sobre la renta de sus trabajadores.",
+        "line": 299
+      },
+      {
+        "id": "fVI",
+        "kind": "fraccion",
+        "text": "Presentar el pago mensual en términos de esta Sección, a más tardar el día 17 del mes inmediato posterior a aquél al que corresponda el pago.",
+        "line": 300
+      },
+      {
+        "id": "fVI.p2",
+        "kind": "parrafo_fraccion",
+        "text": "Cuando derivado de la información que conste en los expedientes, documentos, bases de datos que lleven, tengan acceso o en su poder las autoridades fiscales, así como aquéllos proporcionados por otras autoridades, o por terceros, la autoridad detecte que el contribuyente percibió ingresos sin emitir los comprobantes fiscales correspondientes, dicho contribuyente dejará de tributar en términos de esta Sección y deberá realizarlo en los términos del Título IV, Capítulo II, Sección I o Capítulo III de esta Ley, según corresponda.",
+        "line": 301
+      },
+      {
+        "id": "fVII",
+        "kind": "fraccion",
+        "text": "Presentar su declaración anual en el mes de abril del año siguiente a aquél al que corresponda la declaración.",
+        "line": 302
+      },
+      {
+        "id": "p2",
+        "kind": "parrafo",
+        "text": "Para los efectos de la participación de los trabajadores en las utilidades de las empresas, en términos de esta Sección, la renta gravable a que se refiere el inciso e) de la fracción IX del artículo 123, apartado A de la Constitución Política de los Estados Unidos Mexicanos y los artículos 120 y 127, fracción III de la Ley Federal del Trabajo, será determinada por el contribuyente al disminuir de la totalidad de los ingresos del ejercicio efectivamente cobrados y amparados por los comprobantes fiscales digitales por Internet, que correspondan a las actividades por las que deba determinarse la utilidad, el importe de los pagos de servicios y la adquisición de bienes o del uso o goce temporal de bienes, efectivamente pagados en el mismo ejercicio y estrictamente indispensables para la realización de las actividades por las que se deba calcular la utilidad; así como los pagos que a su vez sean exentos para el trabajador en los términos del artículo 28, fracción XXX de esta Ley.",
+        "line": 303
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "RMF2026:3.13.27.",
+  "level": 0,
+  "scope": "PM/otro",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.27.",
+  "title": "Contribuyentes que dejan de tributar en el Régimen Simplificado de Confianza de Personas Morales",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos de los artículos 27, apartado C, fracción V del CFF; 206 y 214 de la Ley del ISR, la autoridad, con la información de la declaración anual del ejercicio inmediato anterior, verificará que los ingresos obtenidos no hayan excedido de $35’000,000.00 (treinta y cinco millones de pesos 00/100 M.N.)."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "En caso de que los ingresos del ejercicio inmediato anterior excedan de la cantidad señalada en el primer párrafo de esta regla, la autoridad fiscal podrá actualizar las obligaciones fiscales de los contribuyentes para que, a partir del ejercicio inmediato siguiente a aquél en que sus ingresos excedan, tributen conforme a lo establecido en el Título II de la Ley del ISR."
+    }
+  ],
+  "footer_refs_raw": "LISR 206, 212, 214, CFF 27",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "206"
+    },
+    {
+      "law": "LISR",
+      "article": "212"
+    },
+    {
+      "law": "LISR",
+      "article": "214"
+    },
+    {
+      "law": "CFF",
+      "article": "27"
+    }
+  ]
+}

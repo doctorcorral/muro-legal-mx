@@ -1,0 +1,31 @@
+{
+  "id": "RMF2026:3.13.13.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.13.",
+  "title": "Opción para no proporcionar el comprobante fiscal de retenciones",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 113-J de la Ley del ISR, las personas morales obligadas a efectuar la retención, podrán optar por no proporcionar el CFDI a que se refiere la citada disposición, siempre que la persona física que tribute conforme al Título IV, Capítulo II, Sección IV de la Ley del ISR, les expida un CFDI que cumpla con los requisitos a que se refieren los artículos 29 y 29-A del CFF en el cual se señale expresamente el monto del impuesto retenido. En este caso, las personas físicas que expidan el CFDI podrán considerarlo como comprobante de retención del impuesto y efectuar el acreditamiento del mismo en los términos de las disposiciones fiscales. Esta regla en ningún caso libera a las personas morales de las obligaciones de efectuar, en tiempo y forma, la retención y entero del impuesto en los términos de lo establecido en el artículo 113-J de la Ley del ISR."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-J, CFF 29, 29-A",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-J"
+    },
+    {
+      "law": "CFF",
+      "article": "29"
+    },
+    {
+      "law": "CFF",
+      "article": "29-A"
+    }
+  ]
+}

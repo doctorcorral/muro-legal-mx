@@ -1,0 +1,56 @@
+{
+  "id": "LISR:152",
+  "law": "LISR",
+  "article": "152",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 3935",
+  "paragraph_count": 5,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Las personas físicas calcularán el impuesto del ejercicio sumando, a los ingresos obtenidos conforme a los Capítulos I, III, IV, V, VI, VIII y IX de este Título, después de efectuar las deducciones autorizadas en dichos Capítulos, la utilidad gravable determinada conforme a la Sección I del Capítulo II de este Título, al resultado obtenido se le disminuirá, en su caso, las deducciones a que se refiere el artículo 151 de esta Ley. A la cantidad que se obtenga se le aplicará la siguiente:",
+      "line": 3935,
+      "notes": [
+        "Párrafo reformado DOF 12-11-2021"
+      ]
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "No será aplicable lo dispuesto en este artículo a los ingresos por los que no se esté obligado al pago del impuesto y por los que ya se pagó impuesto definitivo.",
+      "line": 3940
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "Contra el impuesto anual calculado en los términos de este artículo, se podrán efectuar los siguientes acreditamientos:",
+      "line": 3942
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "El importe de los pagos provisionales efectuados durante el año de calendario.",
+      "line": 3944
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "El impuesto acreditable en los términos de los artículos 5, 140 y 145, penúltimo párrafo, de esta Ley.",
+      "line": 3946
+    },
+    {
+      "id": "p4",
+      "kind": "parrafo",
+      "text": "En los casos en los que el impuesto a cargo del contribuyente sea menor que la cantidad que se acredite en los términos de este artículo, únicamente se podrá solicitar la devolución o efectuar la compensación del impuesto efectivamente pagado o que le hubiera sido retenido. Para los efectos de la compensación a que se refiere este párrafo, el saldo a favor se actualizará por el periodo comprendido desde el mes inmediato anterior en el que se presentó la declaración que contenga el saldo a favor y hasta el mes inmediato anterior al mes en el que se compense.",
+      "line": 3948
+    },
+    {
+      "id": "p5",
+      "kind": "parrafo",
+      "text": "Cuando la inflación observada acumulada desde el último mes que se utilizó en el cálculo de la última actualización de las cantidades establecidas en moneda nacional de las tarifas contenidas en este artículo y en el artículo 96 de esta Ley, exceda del 10%, dichas cantidades se actualizarán por el periodo comprendido desde el último mes que se utilizó en el cálculo de la última actualización y hasta el último mes del ejercicio en el que se exceda el porcentaje citado. Para estos efectos, se aplicará el factor de actualización que resulte de dividir el Índice Nacional de Precios al Consumidor del mes inmediato anterior al más reciente del periodo, entre el Índice Nacional de Precios al Consumidor correspondiente al último mes que se utilizó en el cálculo de la última actualización. Dicha actualización entrará en vigor a partir del 1 de enero del ejercicio siguiente en el que se haya presentado el mencionado incremento.",
+      "line": 3950
+    }
+  ]
+}

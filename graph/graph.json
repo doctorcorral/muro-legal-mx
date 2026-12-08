@@ -1,0 +1,7920 @@
+{
+  "generated": "2026-12-07T19:49:19",
+  "nodes": [
+    {
+      "id": "LISR:113-E",
+      "law": "LISR",
+      "level": 0
+    },
+    {
+      "id": "LISR:113-E:p1",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-E:p2",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-E:p3",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-E:p4",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-E:p5",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-E:t1",
+      "law": "LISR",
+      "level": 0,
+      "kind": "tabla"
+    },
+    {
+      "id": "LISR:113-E:p6",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-E:p7",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-E:p8",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-E:fI",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-E:fII",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-E:fIII",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-E:fIV",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-E:p9",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-E:p10",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-F",
+      "law": "LISR",
+      "level": 0
+    },
+    {
+      "id": "LISR:113-F:p1",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-F:t1",
+      "law": "LISR",
+      "level": 0,
+      "kind": "tabla"
+    },
+    {
+      "id": "LISR:113-F:p2",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-F:p3",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-G",
+      "law": "LISR",
+      "level": 0
+    },
+    {
+      "id": "LISR:113-G:p1",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-G:fI",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-G:fII",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-G:fIII",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-G:fIV",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-G:fV",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-G:fV.p2",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo_fraccion"
+    },
+    {
+      "id": "LISR:113-G:fV.p3",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo_fraccion"
+    },
+    {
+      "id": "LISR:113-G:fVI",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-G:fVI.p2",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo_fraccion"
+    },
+    {
+      "id": "LISR:113-G:fVII",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-G:p2",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-H",
+      "law": "LISR",
+      "level": 0
+    },
+    {
+      "id": "LISR:113-H:p1",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-H:fI",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-H:fII",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-H:fIII",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-H:fIV",
+      "law": "LISR",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "LISR:113-I",
+      "law": "LISR",
+      "level": 0
+    },
+    {
+      "id": "LISR:113-I:p1",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-I:p2",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-I:p3",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-J",
+      "law": "LISR",
+      "level": 0
+    },
+    {
+      "id": "LISR:113-J:p1",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "LISR:113-J:p2",
+      "law": "LISR",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.1.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.1.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.2.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.2.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.2.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.3.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.3.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.3.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.4.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.4.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.5.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.5.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.5.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.5.:fI",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "RMF2026:3.13.5.:fII",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "RMF2026:3.13.6.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.6.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.7.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.7.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.7.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.7.:p3",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.7.:p4",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.7.:p5",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.8.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.8.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.9.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.9.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.9.:fI",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "RMF2026:3.13.9.:fII",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "RMF2026:3.13.9.:fIII",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "RMF2026:3.13.9.:fIV",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "RMF2026:3.13.9.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.9.:p3",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.10.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.10.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.10.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.11.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.11.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.12.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.12.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.13.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.13.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.14.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.14.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.15.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PM/otro"
+    },
+    {
+      "id": "RMF2026:3.13.15.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.16.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PM/otro"
+    },
+    {
+      "id": "RMF2026:3.13.16.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.16.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.16.:p3",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.16.:p4",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.16.:p5",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.16.:p6",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.16.:p7",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.17.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.17.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.17.:fI",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "RMF2026:3.13.17.:fII",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "RMF2026:3.13.18.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.18.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.18.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.19.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.19.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.19.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.19.:p3",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.19.:p4",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.20.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.20.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.21.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.21.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.21.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.21.:p3",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.22.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.22.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.22.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.23.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.23.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.23.:fI",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "RMF2026:3.13.23.:fII",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "RMF2026:3.13.23.:fIII",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "fraccion"
+    },
+    {
+      "id": "RMF2026:3.13.23.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.23.:p3",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.24.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.24.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.24.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.25.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.25.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.26.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.26.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.27.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PM/otro"
+    },
+    {
+      "id": "RMF2026:3.13.27.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.27.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.28.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PM/otro"
+    },
+    {
+      "id": "RMF2026:3.13.28.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.29.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.29.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.30.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.30.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.31.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PM/otro"
+    },
+    {
+      "id": "RMF2026:3.13.31.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.31.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.32.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.32.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.32.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.33.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.33.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.33.:p2",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.34.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PF"
+    },
+    {
+      "id": "RMF2026:3.13.34.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "RMF2026:3.13.35.",
+      "law": "RMF2026",
+      "level": 0,
+      "scope": "PM/otro"
+    },
+    {
+      "id": "RMF2026:3.13.35.:p1",
+      "law": "RMF2026",
+      "level": 0,
+      "kind": "parrafo"
+    },
+    {
+      "id": "CFF:109",
+      "law": "CFF",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "CFF:11",
+      "law": "CFF",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "CFF:17-D",
+      "law": "CFF",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "CFF:17-K",
+      "law": "CFF",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "CFF:27",
+      "law": "CFF",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "CFF:28",
+      "law": "CFF",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "CFF:29",
+      "law": "CFF",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "CFF:29-A",
+      "law": "CFF",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "CFF:31",
+      "law": "CFF",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "CFF:32-D",
+      "law": "CFF",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "CFF:69-B",
+      "law": "CFF",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:102",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:106",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:111",
+      "law": "LISR",
+      "level": 1,
+      "status": "derogado"
+    },
+    {
+      "id": "LISR:113-A",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:116",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:119",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:12",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:130",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:137",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:142",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:152",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:16",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:17",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:206",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:208",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:209",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:210",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:211",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:212",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:214",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:215",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:28",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:31",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:33",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:34",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:35",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:39",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:40",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:41",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:42",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:43",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:74",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:79",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:80",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:90",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:93",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:94",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:95",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    },
+    {
+      "id": "LISR:99",
+      "law": "LISR",
+      "level": 1,
+      "status": "vigente"
+    }
+  ],
+  "edges": [
+    {
+      "from": "LISR:113-E:p3",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-G",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-G de esta Ley",
+      "to": "LISR:113-G",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-E:p3",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-I",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-I de la misma Ley",
+      "to": "LISR:113-I",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-E:p3",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV, Capítulo II, Sección I o Capítulo III",
+      "citing_text": "del Título IV, Capítulo II, Sección I o Capítulo III de esta Ley",
+      "to": "LISR:Título IV, Capítulo II, Sección I o Capítulo III",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-E:p4",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-F",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-F de esta Ley",
+      "to": "LISR:113-F",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-E:p6",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulos I y VI del Título IV",
+      "citing_text": "Capítulos I y VI del Título IV de esta Ley",
+      "to": "LISR:Capítulos I y VI del Título IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-E:fI",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "90",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 90 de esta Ley",
+      "to": "LISR:90",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-E:fIV",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "94",
+      "fracciones": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "las fracciones III, IV, V y VI del artículo 94 de esta Ley",
+      "to": "LISR:94",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-E:p9",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV, Capítulo II, Sección IV",
+      "citing_text": "al Título IV, Capítulo II, Sección IV, de esta Ley",
+      "to": "LISR:Título IV, Capítulo II, Sección IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-E:p9",
+      "level": 0,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "en los términos que se determine mediante reglas de carácter general que al efecto emita el Servicio de Administración Tributaria",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-F:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "el primer párrafo del artículo 113-E de esta Ley",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-F:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E de esta Ley",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-F:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-J",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-J de este ordenamiento",
+      "to": "LISR:113-J",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-F:p3",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "109",
+      "fracciones": [
+        "I"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 109, fracción I del Código Fiscal de la Federación",
+      "to": "CFF:109",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-G:fV.p2",
+      "level": 0,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general que para tal efecto emita el Servicio de Administración Tributaria, mismo que sólo podrá ser cancelado en el mes en que se emitió",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-G:fV.p2",
+      "level": 0,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general, establecerá la forma y los medios para llevar a cabo la cancelación del comprobante fiscal global",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-G:fV.p3",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo I del Título IV",
+      "citing_text": "del Capítulo I del Título IV de esta Ley",
+      "to": "LISR:Capítulo I del Título IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-G:fV.p3",
+      "level": 0,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "su Reglamento",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-G:fVI.p2",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV, Capítulo II, Sección I o Capítulo III",
+      "citing_text": "del Título IV, Capítulo II, Sección I o Capítulo III de esta Ley",
+      "to": "LISR:Título IV, Capítulo II, Sección I o Capítulo III",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-G:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "CPEUM",
+      "article": "123",
+      "apartados": [
+        "A"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "el inciso e) de la fracción IX del artículo 123, apartado A de la Constitución Política de los Estados Unidos Mexicanos",
+      "to": "CPEUM:123",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:113-G:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LFT",
+      "article": "120",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "y los artículos 120 y 127, fracción III de la Ley Federal del Trabajo",
+      "to": "LFT:120",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:113-G:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LFT",
+      "article": "127",
+      "fracciones": [
+        "III"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "y los artículos 120 y 127, fracción III de la Ley Federal del Trabajo",
+      "to": "LFT:127",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:113-G:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LFT",
+      "article": "120",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 120 y 127, fracción III de la Ley Federal del Trabajo",
+      "to": "LFT:120",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:113-G:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LFT",
+      "article": "127",
+      "fracciones": [
+        "III"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 120 y 127, fracción III de la Ley Federal del Trabajo",
+      "to": "LFT:127",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:113-G:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "28",
+      "fracciones": [
+        "XXX"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 28, fracción XXX de esta Ley",
+      "to": "LISR:28",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-H:fIII",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "32-D",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 32-D del Código Fiscal de la Federación",
+      "to": "CFF:32-D",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-H:fIV",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "69-B",
+      "parrafos": [
+        4
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 69-B, cuarto párrafo del Código Fiscal de la Federación",
+      "to": "CFF:69-B",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-I:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV, Capítulo II, Sección I o Capítulo III",
+      "citing_text": "del Título IV, Capítulo II, Sección I o Capítulo III de esta Ley",
+      "to": "LISR:Título IV, Capítulo II, Sección I o Capítulo III",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-I:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E de esta Ley",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-J:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E de esta Ley",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.1.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "27",
+      "fracciones": [
+        "I",
+        "I"
+      ],
+      "apartados": [
+        "A",
+        "B"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 27, apartados A, fracción I y B, fracción I del CFF",
+      "to": "CFF:27",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.1.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": ", 113-E y 113-G, fracción I de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.1.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-G",
+      "fracciones": [
+        "I"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": ", 113-E y 113-G, fracción I de la Ley del ISR",
+      "to": "LISR:113-G",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.2.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 113-E y 113-H, fracción II de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.2.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-H",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 113-E y 113-H, fracción II de la Ley del ISR",
+      "to": "LISR:113-H",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.2.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "RCFF",
+      "article": "29",
+      "fracciones": [
+        "VI"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "y 29, fracción VI del Reglamento del CFF",
+      "to": "RCFF:29",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.2.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": true,
+      "path": "Título II",
+      "citing_text": "el Título II",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.2.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título VII, Capítulo VIII",
+      "citing_text": "el Título VII, Capítulo VIII de la Ley del ISR",
+      "to": "LISR:Título VII, Capítulo VIII",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.2.:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.3.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.3.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV, Capítulo II, Sección IV",
+      "citing_text": "al Título IV, Capítulo II, Sección IV del mismo ordenamiento",
+      "to": "LISR:Título IV, Capítulo II, Sección IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.3.:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-A",
+      "parrafos": [
+        1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-A, primer párrafo de la Ley del ISR",
+      "to": "LISR:113-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.3.:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LIVA",
+      "article": "18-B",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 18-B, fracción II de la Ley del IVA",
+      "to": "LIVA:18-B",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.3.:p2",
+      "level": 0,
+      "type": "estructura",
+      "law": "LIVA",
+      "implicit_law": false,
+      "path": "Título IV, Capítulo II, Sección IV",
+      "citing_text": "al Título IV, Capítulo II, Sección IV de la misma Ley",
+      "to": "LIVA:Título IV, Capítulo II, Sección IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.4.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        1,
+        2,
+        6
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, párrafos primero, segundo y sexto de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.4.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "93",
+      "fracciones": [
+        "XIX"
+      ],
+      "incisos": [
+        "a"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 93, fracciones XIX, inciso a) y XXIII, 95, 119, último párrafo, 130, fracción III, 137 y 142, fracciones IX y XVIII de la citada Ley",
+      "to": "LISR:93",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.4.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "95",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 93, fracciones XIX, inciso a) y XXIII, 95, 119, último párrafo, 130, fracción III, 137 y 142, fracciones IX y XVIII de la citada Ley",
+      "to": "LISR:95",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.4.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "119",
+      "parrafos": [
+        -1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 93, fracciones XIX, inciso a) y XXIII, 95, 119, último párrafo, 130, fracción III, 137 y 142, fracciones IX y XVIII de la citada Ley",
+      "to": "LISR:119",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.4.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "130",
+      "fracciones": [
+        "III"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 93, fracciones XIX, inciso a) y XXIII, 95, 119, último párrafo, 130, fracción III, 137 y 142, fracciones IX y XVIII de la citada Ley",
+      "to": "LISR:130",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.4.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "137",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 93, fracciones XIX, inciso a) y XXIII, 95, 119, último párrafo, 130, fracción III, 137 y 142, fracciones IX y XVIII de la citada Ley",
+      "to": "LISR:137",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.4.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "142",
+      "fracciones": [
+        "IX",
+        "XVIII"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 93, fracciones XIX, inciso a) y XXIII, 95, 119, último párrafo, 130, fracción III, 137 y 142, fracciones IX y XVIII de la citada Ley",
+      "to": "LISR:142",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.5.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        3
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, párrafo tercero de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.5.:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "106",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 106 y 116 de la Ley del ISR",
+      "to": "LISR:106",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.5.:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "116",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 106 y 116 de la Ley del ISR",
+      "to": "LISR:116",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.5.:fI",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": true,
+      "path": "Título IV, Capítulo II, Sección IV",
+      "citing_text": "del Título IV, Capítulo II, Sección IV",
+      "to": "LISR:Título IV, Capítulo II, Sección IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.5.:fII",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "106",
+      "parrafos": [
+        3
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 106, tercer párrafo de la Ley del ISR",
+      "to": "LISR:106",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.5.:fII",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV, Capítulo II, Sección I o Capítulo III",
+      "citing_text": "del Título IV, Capítulo II, Sección I o Capítulo III de la Ley del ISR",
+      "to": "LISR:Título IV, Capítulo II, Sección I o Capítulo III",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.6.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        4
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, cuarto párrafo de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.7.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        5
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, quinto párrafo de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.7.:p1",
+      "level": 0,
+      "type": "regla",
+      "law": "RMF2026",
+      "rule": "2.8.3.1.",
+      "citing_text": "regla 2.8.3.1.",
+      "to": "RMF2026:2.8.3.1.",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.7.:p3",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        4,
+        5
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, cuarto y quinto párrafos de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.7.:p3",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        4
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 113-E, cuarto párrafo, 113-F y 113-G, fracción VII de dicha Ley",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.7.:p3",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-F",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 113-E, cuarto párrafo, 113-F y 113-G, fracción VII de dicha Ley",
+      "to": "LISR:113-F",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.7.:p3",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-G",
+      "fracciones": [
+        "VII"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 113-E, cuarto párrafo, 113-F y 113-G, fracción VII de dicha Ley",
+      "to": "LISR:113-G",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.7.:p4",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-G",
+      "parrafos": [
+        -1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-G, último párrafo de la Ley del ISR",
+      "to": "LISR:113-G",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.7.:p5",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "el primer párrafo del artículo 113-E de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.7.:p5",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-J",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-J de la referida Ley",
+      "to": "LISR:113-J",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.7.:p5",
+      "level": 0,
+      "type": "regla",
+      "law": "RMF2026",
+      "rule": "3.13.20.",
+      "citing_text": "reglas 3.13.20. y 3.13.21.,",
+      "to": "RMF2026:3.13.20.",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.7.:p5",
+      "level": 0,
+      "type": "regla",
+      "law": "RMF2026",
+      "rule": "3.13.21.",
+      "citing_text": "reglas 3.13.20. y 3.13.21.,",
+      "to": "RMF2026:3.13.21.",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.8.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        6
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, sexto párrafo de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.8.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": true,
+      "path": "Título IV",
+      "citing_text": "el Título IV",
+      "to": "LISR:Título IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.9.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "fracciones": [
+        "I"
+      ],
+      "parrafos": [
+        8
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, octavo párrafo, fracción I de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.9.:fI",
+      "level": 0,
+      "type": "articulo",
+      "law": "RMF2026",
+      "article": "80",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 80 de la misma Ley",
+      "to": "RMF2026:80",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.9.:fI",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título III",
+      "citing_text": "el Título III de la Ley del ISR",
+      "to": "LISR:Título III",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.9.:fII",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "79",
+      "fracciones": [
+        "XIII"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 79, fracción XIII de la Ley del ISR",
+      "to": "LISR:79",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.9.:fIII",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "74",
+      "fracciones": [
+        "I",
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 74, fracciones I y II de la Ley del ISR",
+      "to": "LISR:74",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.9.:fIII",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "74",
+      "parrafos": [
+        11
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 74, décimo primer párrafo de la Ley del ISR",
+      "to": "LISR:74",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.10.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        9,
+        10
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, noveno y décimo párrafos de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.10.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 29 y 29-A del CFF",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.10.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29-A",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 29 y 29-A del CFF",
+      "to": "CFF:29-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.10.:p2",
+      "level": 0,
+      "type": "regla",
+      "law": "RMF2026",
+      "rule": "3.13.11.",
+      "citing_text": "regla 3.13.11.",
+      "to": "RMF2026:3.13.11.",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.11.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        9
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 113-E, noveno párrafo de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.11.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LIF",
+      "article": "25",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "y 25, fracción II de la LIF",
+      "to": "LIF:25",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.12.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.12.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "111",
+      "parrafos": [
+        -2
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 111, penúltimo párrafo de la Ley del ISR",
+      "to": "LISR:111",
+      "check": [
+        "articulo_derogado"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.12.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV, Capítulo II, Sección II",
+      "citing_text": "del Título IV, Capítulo II, Sección II de la Ley del ISR",
+      "to": "LISR:Título IV, Capítulo II, Sección II",
+      "check": [
+        "estructura_derogada"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.13.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-J",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-J de la Ley del ISR",
+      "to": "LISR:113-J",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.13.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 29 y 29-A del CFF",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.13.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29-A",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 29 y 29-A del CFF",
+      "to": "CFF:29-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.13.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-J",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-J de la Ley del ISR",
+      "to": "LISR:113-J",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.13.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV, Capítulo II, Sección IV",
+      "citing_text": "al Título IV, Capítulo II, Sección IV de la Ley del ISR",
+      "to": "LISR:Título IV, Capítulo II, Sección IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.14.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-J",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-J de la Ley del ISR",
+      "to": "LISR:113-J",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.14.:p1",
+      "level": 0,
+      "type": "regla",
+      "law": "RMF2026",
+      "rule": "2.8.3.1.",
+      "citing_text": "regla 2.8.3.1.",
+      "to": "RMF2026:2.8.3.1.",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.15.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "209",
+      "parrafos": [
+        1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 209, primer párrafo de la Ley del ISR",
+      "to": "LISR:209",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.15.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II, Capítulo II, Sección II",
+      "citing_text": "el Título II, Capítulo II, Sección II, de la citada Ley",
+      "to": "LISR:Título II, Capítulo II, Sección II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.16.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "211",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 211 de la Ley del ISR",
+      "to": "LISR:211",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.16.:p2",
+      "level": 0,
+      "type": "regla",
+      "law": "RMF2026",
+      "rule": "2.8.3.1.",
+      "citing_text": "regla 2.8.3.1.",
+      "to": "RMF2026:2.8.3.1.",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.16.:p7",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "17-D",
+      "parrafos": [
+        6
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 17-D, sexto párrafo del CFF",
+      "to": "CFF:17-D",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.17.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": true,
+      "path": "Título IV, Capítulo II, Sección IV",
+      "citing_text": "al Título IV, Capítulo II, Sección IV",
+      "to": "LISR:Título IV, Capítulo II, Sección IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.17.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título VII, Capítulo XII",
+      "citing_text": "Título VII, Capítulo XII de la Ley del ISR",
+      "to": "LISR:Título VII, Capítulo XII",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.17.:fI",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "28",
+      "fracciones": [
+        "IV"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 28, fracción IV del CFF",
+      "to": "CFF:28",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.17.:fII",
+      "level": 0,
+      "type": "articulo",
+      "law": "LIVA",
+      "article": "32",
+      "fracciones": [
+        "VIII"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 32, fracción VIII de la Ley del IVA",
+      "to": "LIVA:32",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.18.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LIVA",
+      "article": "5",
+      "fracciones": [
+        "I"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 5o., fracción I de la Ley del IVA",
+      "to": "LIVA:5",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.18.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        5
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, quinto párrafo de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.18.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 113-E y 113-F de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.18.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-F",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 113-E y 113-F de la Ley del ISR",
+      "to": "LISR:113-F",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.18.:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": null,
+      "article": "113-E",
+      "implicit_law": true,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E",
+      "to": null,
+      "check": [
+        "ley_no_resuelta"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.19.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LIVA",
+      "article": "5-D",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 5o.-D de la Ley del IVA",
+      "to": "LIVA:5-D",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.19.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": true,
+      "path": "Título IV, Capítulo II, Sección IV",
+      "citing_text": "del Título IV, Capítulo II, Sección IV",
+      "to": "LISR:Título IV, Capítulo II, Sección IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.19.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": true,
+      "path": "Título VII",
+      "citing_text": "del Título VII",
+      "to": "LISR:Título VII",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.19.:p1",
+      "level": 0,
+      "type": "regla",
+      "law": "RMF2026",
+      "rule": "2.8.3.1.",
+      "citing_text": "regla 2.8.3.1.",
+      "to": "RMF2026:2.8.3.1.",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.19.:p4",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "17-D",
+      "parrafos": [
+        6
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 17-D, sexto párrafo del CFF",
+      "to": "CFF:17-D",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.20.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "27",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 27 del CFF",
+      "to": "CFF:27",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.20.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, primer párrafo de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.20.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, primer párrafo de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.20.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV, Capítulo II, Sección IV",
+      "citing_text": "el Título IV, Capítulo II, Sección IV de la Ley del ISR",
+      "to": "LISR:Título IV, Capítulo II, Sección IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.21.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 113-E de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.21.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LIVA",
+      "article": "32",
+      "parrafos": [
+        2
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": ", 32, segundo párrafo de la Ley del IVA",
+      "to": "LIVA:32",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.21.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LIEPS",
+      "article": "19",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": ", 19 de la Ley del IEPS",
+      "to": "LIEPS:19",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.21.:p1",
+      "level": 0,
+      "type": "regla",
+      "law": "RMF2026",
+      "rule": "3.13.20.",
+      "citing_text": "regla 3.13.20.,",
+      "to": "RMF2026:3.13.20.",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.21.:p3",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.22.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "27",
+      "fracciones": [
+        "V"
+      ],
+      "apartados": [
+        "C"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 27, apartado C, fracción V del CFF",
+      "to": "CFF:27",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.22.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "y 113-E de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.22.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV, Capítulo II, Sección IV",
+      "citing_text": "el Título IV, Capítulo II, Sección IV de la referida Ley",
+      "to": "LISR:Título IV, Capítulo II, Sección IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.23.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "implicit_law": false,
+      "law_by_lookahead": true,
+      "citing_text": "artículos 29",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.23.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "16",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 16, 17 y 102 de la Ley del ISR",
+      "to": "LISR:16",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.23.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "17",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 16, 17 y 102 de la Ley del ISR",
+      "to": "LISR:17",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.23.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "102",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 16, 17 y 102 de la Ley del ISR",
+      "to": "LISR:102",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.23.:p2",
+      "level": 0,
+      "type": "regla",
+      "law": "RMF2026",
+      "rule": "2.7.1.21.",
+      "citing_text": "regla 2.7.1.21.",
+      "to": "RMF2026:2.7.1.21.",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.24.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        -1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, último párrafo de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.24.:p2",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        9
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, noveno párrafo de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.25.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.25.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "93",
+      "fracciones": [
+        "IV"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 93, fracción IV de la Ley del ISR",
+      "to": "LISR:93",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.26.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-J",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-J de la Ley del ISR",
+      "to": "LISR:113-J",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.26.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        9
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, noveno párrafo de la citada Ley",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.26.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        9
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E, noveno párrafo de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.27.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "27",
+      "fracciones": [
+        "V"
+      ],
+      "apartados": [
+        "C"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 27, apartado C, fracción V del CFF",
+      "to": "CFF:27",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.27.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "206",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "; 206 y 214 de la Ley del ISR",
+      "to": "LISR:206",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.27.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "214",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "; 206 y 214 de la Ley del ISR",
+      "to": "LISR:214",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.27.:p2",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "el Título II de la Ley del ISR",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.28.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "214",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 214 de la Ley del ISR",
+      "to": "LISR:214",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.29.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29-A",
+      "parrafos": [
+        4
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 29-A, cuarto párrafo del CFF",
+      "to": "CFF:29-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.29.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-G",
+      "fracciones": [
+        "V"
+      ],
+      "parrafos": [
+        2
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "y 113-G, fracción V, segundo párrafo de la Ley del ISR",
+      "to": "LISR:113-G",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.30.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "parrafos": [
+        3
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 113-E, tercer párrafo y 113-I, segundo párrafo de la Ley del ISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.30.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-I",
+      "parrafos": [
+        2
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 113-E, tercer párrafo y 113-I, segundo párrafo de la Ley del ISR",
+      "to": "LISR:113-I",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.30.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": true,
+      "path": "Título IV, Capítulo II, Sección IV",
+      "citing_text": "del Título IV, Capítulo II, Sección IV",
+      "to": "LISR:Título IV, Capítulo II, Sección IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.30.:p1",
+      "level": 0,
+      "type": "regla",
+      "law": "RMF2026",
+      "rule": "3.13.2.",
+      "citing_text": "regla 3.13.2.",
+      "to": "RMF2026:3.13.2.",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.31.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "215",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 215 de la Ley del ISR",
+      "to": "LISR:215",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.32.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-G",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-G, fracción II de la Ley del ISR",
+      "to": "LISR:113-G",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.32.:p2",
+      "level": 0,
+      "type": "regla",
+      "law": "RMF2026",
+      "rule": "2.2.7.",
+      "citing_text": "regla 2.2.7. y",
+      "to": "RMF2026:2.2.7.",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.33.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-G",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-G, fracción II de la Ley del ISR",
+      "to": "LISR:113-G",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.34.:p1",
+      "level": 0,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-E",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-E de la LISR",
+      "to": "LISR:113-E",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.34.:p1",
+      "level": 0,
+      "type": "regla",
+      "law": "RMF2026",
+      "rule": "3.13.7.",
+      "citing_text": "regla 3.13.7.,",
+      "to": "RMF2026:3.13.7.",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.35.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título VII, Capítulo XII",
+      "citing_text": "del Título VII, Capítulo XII de la Ley del ISR",
+      "to": "LISR:Título VII, Capítulo XII",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.35.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": true,
+      "path": "Título II",
+      "citing_text": "al Título II",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "RMF2026:3.13.35.:p1",
+      "level": 0,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": true,
+      "path": "Título II, Capítulo II, Sección III",
+      "citing_text": "el Título II, Capítulo II, Sección III",
+      "to": "LISR:Título II, Capítulo II, Sección III",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:109:fVIII",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 29 y 29-A de este Código",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:109:fVIII",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29-A",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 29 y 29-A de este Código",
+      "to": "CFF:29-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p1",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, podrán autorizar el uso de otras firmas electrónicas",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 29 de este Código",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p5",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "27",
+      "implicit_law": true,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 27",
+      "to": "CFF:27",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p5",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, podrá establecer los documentos y el procedimiento para validar la información proporcionada por los contribuyentes",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p6",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 29, fracción II de este Código",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p6",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "17-H",
+      "fracciones": [
+        "X",
+        "XI",
+        "XII"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": true,
+      "citing_text": "artículos 17-H, fracciones X, XI o XII",
+      "to": "CFF:17-H",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p6",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "26",
+      "fracciones": [
+        "X"
+      ],
+      "incisos": [
+        "a",
+        "b",
+        "c"
+      ],
+      "parrafos": [
+        4
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 26, fracción X, cuarto párrafo, incisos a), b) y c) de este Código",
+      "to": "CFF:26",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p7",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general que al efecto expida",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p8",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "19-A",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 19-A de este Código",
+      "to": "CFF:19-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p8",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p10",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "69",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 69 de este Código",
+      "to": "CFF:69",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p10",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "su Reglamento",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p11",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, relevar a los titulares del certificado de la comparecencia personal ante dicho órgano para acreditar su identidad y, en el caso de las personas morales, la representación legal correspondiente, cuando los contribuyentes cumplan con los requisitos que se establezcan en la",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-D:p11",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, se estará a lo dispuesto en los párrafos sexto y séptimo de este artículo",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-K:p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-K:p3",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:17-K:p4",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "134",
+      "fracciones": [
+        "III"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 134, fracción III de este Código",
+      "to": "CFF:134",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apA.fIV",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo I del Título IV",
+      "citing_text": "el Capítulo I del Título IV de la Ley del Impuesto sobre la Renta",
+      "to": "LISR:Capítulo I del Título IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apA.fVI.p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "el Reglamento de este Código",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "80",
+      "fracciones": [
+        "I"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 80, fracción I, de este Código",
+      "to": "CFF:80",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apB.fII",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "el Reglamento de este Código",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apB.fII",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apB.fVI",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:p3",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general que para tal efecto emita el Servicio de Administración Tributaria",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:fVII",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo I del Título IV",
+      "citing_text": "el Capítulo I del Título IV de la Ley del Impuesto sobre la Renta",
+      "to": "LISR:Capítulo I del Título IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:fVII",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apC.fI",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "49",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 49 de este Código",
+      "to": "CFF:49",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apC.fII",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "10",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 10 de este Código",
+      "to": "CFF:10",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apC.fIII",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, mecanismos simplificados de inscripción en el registro federal de contribuyentes, atendiendo a las características del régimen de tributación del contribuyente",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apC.fIV",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, los términos en que las personas físicas y morales, residentes en el extranjero sin establecimiento permanente en el país, que no se ubiquen en los supuestos previstos en el presente artículo, podrán solicitar su inscripción en el registro federal de contribuyentes",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apC.fVI.p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, podrá establecer el procedimiento para requerir al fedatario público que informe, bajo protesta de decir verdad, sobre la autenticidad de los documentos presentados por las personas físicas y morales en los trámites fiscales que soliciten",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apC.fIX",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, las características que deberán contener la cédula de identificación fiscal y la constancia de registro fiscal",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apC.fXI",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, los requisitos a través de los cuales, las personas físicas que no sean sujetos obligados en términos del presente artículo, podrán solicitar su inscripción en el registro federal de contribuyentes",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apC.fXII",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "en los términos que establezca el Servicio de Administración Tributaria mediante reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apC.fXIII",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "en los términos que establezca el Servicio de Administración Tributaria mediante reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apC.fXIV",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "19",
+      "parrafos": [
+        1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 19, primer párrafo de este Código",
+      "to": "CFF:19",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apC.fXIV",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "17-H",
+      "fracciones": [
+        "X",
+        "XI",
+        "XII",
+        "XIII"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": true,
+      "citing_text": "artículos 17-H, fracciones X, XI, XII o XIII",
+      "to": "CFF:17-H",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apC.fXIV.p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, podrá establecer los requisitos y el procedimiento para validar la información proporcionada por las personas morales al momento de solicitar su inscripción",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fI",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fII.ia",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "50",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 50 de este Código",
+      "to": "CFF:50",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fII.ic",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "10",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 10 de este Código",
+      "to": "CFF:10",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fIV",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo I del Título IV",
+      "citing_text": "el Capítulo I del Título IV de la Ley del Impuesto sobre la Renta",
+      "to": "LISR:Capítulo I del Título IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fIV",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fVI",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general que al efecto emita dicho órgano",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fVIII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "113-C",
+      "fracciones": [
+        "I"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 113-C, fracción I de la Ley del Impuesto sobre la Renta",
+      "to": "LISR:113-C",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fVIII",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fIX",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, dentro de los cuales se encontrarán los siguientes:",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fIX.ib",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "69",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 69, 69-B y 69-B Bis de este Código",
+      "to": "CFF:69",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fIX.ib",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "69-B",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 69, 69-B y 69-B Bis de este Código",
+      "to": "CFF:69-B",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fIX.ib",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "69-B Bis",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 69, 69-B y 69-B Bis de este Código",
+      "to": "CFF:69-B Bis",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:27:apD.fIX.p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general las facilidades para que los contribuyentes no estén obligados a presentar declaraciones periódicas o continuar con el cumplimiento de sus obligaciones formales, cuando se encuentre en trámite la cancelación en el Registro Federal de Contribuyentes",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:28:apA",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "el Reglamento de este Código",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:28:p3",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general y las especificaciones técnicas que para tal efecto emita el Servicio de Administración Tributaria",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:28:p4",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, tomando en consideración las Normas Oficiales Mexicanas y demás normatividad relacionada con hidrocarburos o petrolíferos expedida por las autoridades competentes",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:28:apB.fII",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "el Reglamento de este Código",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:28:apB.fIII",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "el Reglamento de este Código",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:28:apB.fIV",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general que se emitan para tal efecto",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29:fI",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29:fII.p3",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general los requisitos de control e identificación a que se sujetará el uso del sello digital de los contribuyentes",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29:fIII",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29-A",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 29-A de este Código",
+      "to": "CFF:29-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29:fIII",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, inclusive los complementos del comprobante fiscal digital por Internet, que se publicarán en el Portal de Internet del Servicio de Administración Tributaria",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29:fIV",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, con el objeto de que éste proceda a:",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29:fIV.ia",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29-A",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 29-A de este Código",
+      "to": "CFF:29-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29:fIV.ia",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29:fV",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, el archivo electrónico del comprobante fiscal digital por Internet de que se trate y, cuando les sea solicitada por el cliente, su representación impresa, la cual únicamente presume la existencia de dicho comprobante fiscal",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29:fVI",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "25",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 25 de la Ley del Impuesto sobre la Renta",
+      "to": "LISR:25",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29:p4",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, podrá establecer facilidades administrativas para que los contribuyentes emitan sus comprobantes fiscales digitales por medios propios, a través de proveedores de servicios o con los medios electrónicos que en dichas reglas determine",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29:p5",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, establecer las características de los documentos digitales que amparen dichas operaciones",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 29 de este Código",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fII",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 29 de este Código",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fIV.p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, considerándose la operación como celebrada con el público en general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fIV.p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general para la expedición de comprobantes fiscales digitales por Internet por operaciones celebradas con el público en general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fIV.p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, deberán contener los datos de identificación del turista o pasajero y del medio de transporte en que éste salga o arribe al país, según sea el caso, además de cumplir con los requisitos que señale el Servicio de Administración Tributaria mediante reglas de carácter genera",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fV",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "fracciones": [
+        "VI"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción VI del artículo 29 de este Código",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fV.p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "27",
+      "fracciones": [
+        "II"
+      ],
+      "apartados": [
+        "B"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 27, apartado B, fracción II de este Código",
+      "to": "CFF:27",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fV.p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fV.ia",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "73",
+      "parrafos": [
+        5
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 73, quinto párrafo de la Ley del Impuesto sobre la Renta",
+      "to": "LISR:73",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fV.id",
+      "level": 1,
+      "type": "articulo",
+      "law": "LIEPS",
+      "article": "19",
+      "fracciones": [
+        "II"
+      ],
+      "parrafos": [
+        -1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 19, fracción II, último párrafo de la Ley del Impuesto Especial sobre Producción y Servicios",
+      "to": "LIEPS:19",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fV.p5",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "5",
+      "implicit_law": true,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 5",
+      "to": "CFF:5",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fVI.ic",
+      "level": 1,
+      "type": "articulo",
+      "law": "LIVA",
+      "article": "1-C",
+      "fracciones": [
+        "III"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 1o.-C, fracción III de la Ley del Impuesto al Valor Agregado",
+      "to": "LIVA:1-C",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fVII.p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LIVA",
+      "article": "2-A",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 2o.-A de la Ley del Impuesto al Valor Agregado",
+      "to": "LIVA:2-A",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fVII.p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LIEPS",
+      "article": "19",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "; 19, fracción II de la Ley del Impuesto Especial sobre Producción y Servicios",
+      "to": "LIEPS:19",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fVII.p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LIEPS",
+      "article": "2",
+      "fracciones": [
+        "I"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 2o., fracción I, incisos A), D), F), G), I) y J) de la Ley del Impuesto Especial sobre Producción y Servicios",
+      "to": "LIEPS:2",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fVII.ib",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "en los términos que establezca el Servicio de Administración Tributaria mediante reglas de carácter general, los cuales deberán señalar el folio del comprobante fiscal digital por Internet emitido por el total de la operación",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:fX",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 29 de este Código",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:p5",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "parrafos": [
+        1,
+        -1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 29, primer y último párrafo de este Código",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:p5",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, establecerá la forma y los medios en los que se deberá manifestar la aceptación a que se refiere el párrafo anterior, así como las características de los comprobantes fiscales digitales por Internet o documentos digitales a que se refiere el artículo 29, primer y último p",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:29-A:p7",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, podrá establecer los casos en los que los contribuyentes deban emitir el comprobante fiscal digital por Internet en un plazo distinto al señalado en el Reglamento de este Código",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:31:p1",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, enviándolos a las autoridades correspondientes o a las oficinas autorizadas, según sea el caso, debiendo cumplir los requisitos que se establezcan en dichas reglas para tal efecto y, en su caso, realizar el pago correspondiente mediante transferencia electrónica de fondos",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:31:p3",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, podrá autorizar a las organizaciones que agrupen a los contribuyentes que en las mismas reglas se señalen, para que a nombre de éstos presenten las declaraciones, avisos, solicitudes y demás documentos que exijan las disposiciones fiscales",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:31:p12",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "6",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 6o. de este Código",
+      "to": "CFF:6",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:31:p13",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, podrá facilitar la recepción de pagos de impuestos mediante la autorización de instrucciones anticipadas de pagos",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:31:p14",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general y siempre que se hubieran pagado los derechos que al efecto se establezcan en la ley de la materia",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:32-D:fIV",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:32-D:fVII",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "69-B",
+      "parrafos": [
+        4
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 69-B, cuarto párrafo o 69-B Bis, noveno párrafo de este Código",
+      "to": "CFF:69-B",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:32-D:fVII",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "69-B Bis",
+      "parrafos": [
+        9
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 69-B, cuarto párrafo o 69-B Bis, noveno párrafo de este Código",
+      "to": "CFF:69-B Bis",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:32-D:fIX",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "32-B Ter",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 32-B Ter y 32-B Quinquies de este Código",
+      "to": "CFF:32-B Ter",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:32-D:fIX",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "32-B Quinquies",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 32-B Ter y 32-B Quinquies de este Código",
+      "to": "CFF:32-B Quinquies",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:32-D:p5",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "69-B",
+      "parrafos": [
+        4
+      ],
+      "implicit_law": true,
+      "law_by_lookahead": false,
+      "citing_text": "el cuarto párrafo del artículo 69-B",
+      "to": "CFF:69-B",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:32-D:p5",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "69-B Bis",
+      "parrafos": [
+        9
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "noveno párrafo del artículo 69-B Bis de este Código",
+      "to": "CFF:69-B Bis",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:32-D:p9",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:32-D:p10",
+      "level": 1,
+      "type": "reenvio",
+      "law": "CFF",
+      "citing_text": "reglas de carácter general, además de cumplir con lo establecido en las fracciones anteriores",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:69-B:p10",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "17-H",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 17-H y 17-H Bis de este Código",
+      "to": "CFF:17-H",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "CFF:69-B:p10",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "17-H Bis",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 17-H y 17-H Bis de este Código",
+      "to": "CFF:17-H Bis",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:102:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "101",
+      "fracciones": [
+        "I"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción I del artículo 101 de esta Ley",
+      "to": "LISR:101",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:106:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "CPEUM",
+      "article": "123",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 123 de la Constitución Política de los Estados Unidos Mexicanos",
+      "to": "CPEUM:123",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:106:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "96",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 96 de esta Ley",
+      "to": "LISR:96",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:106:p5",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "96",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 96 de esta Ley",
+      "to": "LISR:96",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:106:p6",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 29 y 29-A del Código Fiscal de la Federación",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:106:p6",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29-A",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 29 y 29-A del Código Fiscal de la Federación",
+      "to": "CFF:29-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:113-A:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "LIVA",
+      "article": "18-B",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción II del artículo 18-B de la Ley del Impuesto al Valor Agregado",
+      "to": "LIVA:18-B",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:116:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "106",
+      "parrafos": [
+        3
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "el tercer párrafo del artículo 106 de esta Ley",
+      "to": "LISR:106",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:116:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "115",
+      "implicit_law": true,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 115",
+      "to": "LISR:115",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:116:p5",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "96",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 96 de esta Ley",
+      "to": "LISR:96",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:116:p6",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 29 y 29-A del Código Fiscal de la Federación",
+      "to": "CFF:29",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:116:p6",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "29-A",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 29 y 29-A del Código Fiscal de la Federación",
+      "to": "CFF:29-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:119:p4",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "8",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 8 de esta Ley",
+      "to": "LISR:8",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:12:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "14",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 14 de esta Ley",
+      "to": "LISR:14",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:12:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "174",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 174 de esta Ley",
+      "to": "LISR:174",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:130:fIV",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "125",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 125, 160 y 161 de esta Ley",
+      "to": "LISR:125",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:130:fIV",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "160",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 125, 160 y 161 de esta Ley",
+      "to": "LISR:160",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:130:fIV",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "161",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 125, 160 y 161 de esta Ley",
+      "to": "LISR:161",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:130:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "125",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 125 de la presente Ley",
+      "to": "LISR:125",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fII",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo VI del Título IV",
+      "citing_text": "el Capítulo VI del Título IV de esta Ley",
+      "to": "LISR:Capítulo VI del Título IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fV",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "5",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 5 de esta Ley",
+      "to": "LISR:5",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fX",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "79",
+      "parrafos": [
+        -1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "el último párrafo del artículo 79 de la misma Ley",
+      "to": "LISR:79",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fX",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título III",
+      "citing_text": "el Título III de esta Ley",
+      "to": "LISR:Título III",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fXII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "185",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción II del artículo 185 de esta Ley",
+      "to": "LISR:185",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fXIV",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "16-A",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 16-A del Código Fiscal de la Federación",
+      "to": "CFF:16-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fXIV",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "21",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "y 21 de esta Ley",
+      "to": "LISR:21",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fXIV",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "146",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 146 de esta Ley",
+      "to": "LISR:146",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fXV",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "91",
+      "fracciones": [
+        "III"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción III del artículo 91 de esta Ley",
+      "to": "LISR:91",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fXVI",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "93",
+      "fracciones": [
+        "XXI"
+      ],
+      "implicit_law": true,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción XXI del artículo 93",
+      "to": "LISR:93",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fXVI",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "133",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 133 de esta Ley",
+      "to": "LISR:133",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fXVI",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "93",
+      "fracciones": [
+        "XXI"
+      ],
+      "parrafos": [
+        2
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "segundo párrafo de la fracción XXI del artículo 93 de esta Ley",
+      "to": "LISR:93",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fXVII",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "15-B",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 15-B del Código Fiscal de la Federación",
+      "to": "CFF:15-B",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fXVIII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "151",
+      "fracciones": [
+        "V"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción V del artículo 151 de esta Ley",
+      "to": "LISR:151",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:142:fXVIII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "151",
+      "fracciones": [
+        "V"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 151, fracción V de esta Ley",
+      "to": "LISR:151",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:152:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "151",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 151 de esta Ley",
+      "to": "LISR:151",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:152:fII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "5",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 5, 140 y 145, penúltimo párrafo, de esta Ley",
+      "to": "LISR:5",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:152:fII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "140",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 5, 140 y 145, penúltimo párrafo, de esta Ley",
+      "to": "LISR:140",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:152:fII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "145",
+      "parrafos": [
+        -2
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 5, 140 y 145, penúltimo párrafo, de esta Ley",
+      "to": "LISR:145",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:152:p5",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "96",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 96 de esta Ley",
+      "to": "LISR:96",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:16:p4",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISH",
+      "article": "6",
+      "apartados": [
+        "B"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 6, apartado B y 12, fracción II de la Ley de Ingresos sobre Hidrocarburos",
+      "to": "LISH:6",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:16:p4",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISH",
+      "article": "12",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 6, apartado B y 12, fracción II de la Ley de Ingresos sobre Hidrocarburos",
+      "to": "LISH:12",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:16:p4",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "25",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 25, fracción II de esta Ley",
+      "to": "LISR:25",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:17:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "16",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 16 de esta Ley",
+      "to": "LISR:16",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:17:fIII.p3",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "el Reglamento de esta Ley",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:17:fIII.p6",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "15",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 15 del Código Fiscal de la Federación",
+      "to": "CFF:15",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:17:fIV",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "27",
+      "fracciones": [
+        "XV"
+      ],
+      "parrafos": [
+        2
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "el párrafo segundo de la fracción XV del artículo 27 de esta Ley",
+      "to": "LISR:27",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:206:p2",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "del Título II de esta Ley",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:206:fI",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "90",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 90 de esta Ley",
+      "to": "LISR:90",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:206:fIII",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": true,
+      "path": "Título II",
+      "citing_text": "del Título II",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:206:fIII",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título III",
+      "citing_text": "del Título III de esta Ley",
+      "to": "LISR:Título III",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:206:fIV",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo VII del Título VII",
+      "citing_text": "al Capítulo VII del Título VII de esta Ley",
+      "to": "LISR:Capítulo VII del Título VII",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:208:fVII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "25",
+      "fracciones": [
+        "X"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 25, fracción X de esta Ley",
+      "to": "LISR:25",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:208:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "28",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 28 de esta Ley",
+      "to": "LISR:28",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:209:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "32",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 32 de esta Ley",
+      "to": "LISR:32",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:209:p1",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo II del Título II",
+      "citing_text": "del Capítulo II del Título II de esta Ley",
+      "to": "LISR:Capítulo II del Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:209:p1",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo II del Título II",
+      "citing_text": "del Capítulo II del Título II de esta Ley",
+      "to": "LISR:Capítulo II del Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:209:p1",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "del Título II de esta Ley",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:209:apB.fXII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "186",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 186 de esta Ley",
+      "to": "LISR:186",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:210:fIII",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo II del Título II",
+      "citing_text": "del Capítulo II del Título II de esta Ley",
+      "to": "LISR:Capítulo II del Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:210:fVI",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "209",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 209 de esta Ley",
+      "to": "LISR:209",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:210:fVIII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "27",
+      "fracciones": [
+        "III"
+      ],
+      "parrafos": [
+        1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "el primer párrafo de la fracción III del artículo 27 de esta Ley",
+      "to": "LISR:27",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:210:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "27",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 27 de esta Ley",
+      "to": "LISR:27",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:211:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "207",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 207 de esta Ley",
+      "to": "LISR:207",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:211:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "208",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 208 de esta Ley",
+      "to": "LISR:208",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:211:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "CPEUM",
+      "article": "123",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 123 de la Constitución Política de los Estados Unidos Mexicanos",
+      "to": "CPEUM:123",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:211:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "9",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 9 de esta Ley",
+      "to": "LISR:9",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:211:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "54",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 54 de esta Ley",
+      "to": "LISR:54",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:212:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "9",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 9 de esta Ley",
+      "to": "LISR:9",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:212:fII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "5",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 5 y 10 de esta ley",
+      "to": "LISR:5",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:212:fII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "10",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 5 y 10 de esta ley",
+      "to": "LISR:10",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:212:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "CPEUM",
+      "article": "123",
+      "fracciones": [
+        "IX"
+      ],
+      "incisos": [
+        "e"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 123, fracción IX, inciso e) de la Constitución Política de los Estados Unidos Mexicanos",
+      "to": "CPEUM:123",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:212:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LFT",
+      "article": "120",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "y 120 y 127, fracción III de la Ley Federal del Trabajo",
+      "to": "LFT:120",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:212:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LFT",
+      "article": "127",
+      "fracciones": [
+        "III"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "y 120 y 127, fracción III de la Ley Federal del Trabajo",
+      "to": "LFT:127",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:212:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "9",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 9 de esta Ley",
+      "to": "LISR:9",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:212:p4",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo V del Título II",
+      "citing_text": "el Capítulo V del Título II de esta Ley",
+      "to": "LISR:Capítulo V del Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:212:p5",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "140",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 140 de esta Ley",
+      "to": "LISR:140",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:214:p1",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "el Título II de esta Ley",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:214:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "14",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 14 de esta Ley",
+      "to": "LISR:14",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:214:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "58",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 58 del Código Fiscal de la Federación",
+      "to": "CFF:58",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:214:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "RCFF",
+      "article": "29",
+      "fracciones": [
+        "VII"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 29 fracción VII del Reglamento del Código Fiscal de la Federación",
+      "to": "RCFF:29",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:214:p5",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "207",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 207 de esta Ley",
+      "to": "LISR:207",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:214:p6",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "del Título II de esta Ley",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:214:p6",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general, los mecanismos operativos de transición para la presentación de declaraciones, avisos y otro tipo de información para los contribuyentes que dejen de tributar conforme a lo previsto en este Capítulo y deban pagar el impuesto en los términos del Título II de esta Ley",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:215:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "12",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 12 de esta Ley",
+      "to": "LISR:12",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "36",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 36 de esta Ley",
+      "to": "LISR:36",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fV",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo I del Título IV",
+      "citing_text": "del Capítulo I del Título IV de esta Ley",
+      "to": "LISR:Capítulo I del Título IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fVII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "8",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 8 de esta Ley",
+      "to": "LISR:8",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fVII.p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXIII.p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "el Reglamento de esta Ley",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXIII.p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "36",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción II del artículo 36 de esta Ley",
+      "to": "LISR:36",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXIV.p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "31",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 31 de esta Ley",
+      "to": "LISR:31",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXVII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "8",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 8 de esta Ley",
+      "to": "LISR:8",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXVII.p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "8",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 8 de esta Ley",
+      "to": "LISR:8",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXVII.ia",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "22",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 22 de esta Ley",
+      "to": "LISR:22",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p3.ib",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "22",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 22 de esta Ley",
+      "to": "LISR:22",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p3.ib",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "179",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 179 y 180 de esta Ley",
+      "to": "LISR:179",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p3.ib",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "180",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 179 y 180 de esta Ley",
+      "to": "LISR:180",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p4",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "179",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 179 y 180 de esta Ley",
+      "to": "LISR:179",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p4",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "180",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 179 y 180 de esta Ley",
+      "to": "LISR:180",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p4",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "179",
+      "fracciones": [
+        "I"
+      ],
+      "incisos": [
+        "e"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "el inciso e) de la fracción I del artículo 179 de esta Ley",
+      "to": "LISR:179",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXIX",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "21",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 21 de esta Ley",
+      "to": "LISR:21",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXIX",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "179",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 179 de esta Ley",
+      "to": "LISR:179",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXXIII.p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general para regular la interacción de la aplicación de este párrafo, con reglas similares contenidas en la legislación extranjera que nieguen la deducción de pagos realizados a regímenes fiscales preferentes o en virtud de que se encuentren sujetos a mecanismos híbridos",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p6",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general que al efecto expida el Servicio de Administración Tributaria",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p7",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "4-B",
+      "implicit_law": false,
+      "law_by_lookahead": true,
+      "citing_text": "artículo 4-B",
+      "to": "LISR:4-B",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p7",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "171",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 171 de esta Ley",
+      "to": "LISR:171",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p7",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo I del Título VI",
+      "citing_text": "el Capítulo I del Título VI de esta Ley",
+      "to": "LISR:Capítulo I del Título VI",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p7",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general que expida el Servicio de Administración Tributaria",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p9",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "176",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 176 de esta Ley",
+      "to": "LISR:176",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXXIV",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "16-C",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 16-C del Código Fiscal de la Federación",
+      "to": "CFF:16-C",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXXIV",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "179",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 179 de esta Ley",
+      "to": "LISR:179",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXXVII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "179",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 179 de esta Ley",
+      "to": "LISR:179",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXXVII.p9",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "34-A",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 34-A del Código Fiscal de la Federación",
+      "to": "CFF:34-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXXVII.p10",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "11",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 11 y 179 de la presente Ley",
+      "to": "LISR:11",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXXVII.p10",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "179",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 11 y 179 de la presente Ley",
+      "to": "LISR:179",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXXVIII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "39",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 39 de esta Ley",
+      "to": "LISR:39",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXXVIII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "25",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción II del artículo 25 de esta Ley",
+      "to": "LISR:25",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXXVIII.p2",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "del Título II de esta Ley",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p10",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general que al efecto expida el Servicio de Administración Tributaria",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p12",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "24",
+      "parrafos": [
+        -1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "el último párrafo del artículo 24 de esta Ley",
+      "to": "LISR:24",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p14",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "9",
+      "fracciones": [
+        "I"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción I del artículo 9 de esta Ley",
+      "to": "LISR:9",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p15",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "9",
+      "fracciones": [
+        "I"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción I del artículo 9 de esta Ley",
+      "to": "LISR:9",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p15",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "57",
+      "parrafos": [
+        1
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "el párrafo primero del artículo 57 del mismo ordenamiento",
+      "to": "LISR:57",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p17",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "5",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 5 de esta Ley",
+      "to": "LISR:5",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p17",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "176",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 176 y 177 de esta Ley",
+      "to": "LISR:176",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p17",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "177",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículos 176 y 177 de esta Ley",
+      "to": "LISR:177",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p20",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "57",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 57 de esta Ley",
+      "to": "LISR:57",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:p24",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general que al efecto emita el Servicio de Administración Tributaria",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:28:fXXXIII",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "15-D",
+      "parrafos": [
+        1,
+        2
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 15-D, primer y segundo párrafos del Código Fiscal de la Federación",
+      "to": "CFF:15-D",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:31:p4",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "el Reglamento de esta Ley",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:31:p9",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "36",
+      "fracciones": [
+        "II",
+        "III"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "las fracciones II y III del artículo 36 de esta Ley",
+      "to": "LISR:36",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:31:p10",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "36",
+      "fracciones": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "las fracciones II, III y IV del artículo 36 de esta Ley",
+      "to": "LISR:36",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:34:fI.ib",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "12",
+      "implicit_law": true,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 12",
+      "to": "LISR:12",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:34:fXII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "186",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 186 de esta Ley",
+      "to": "LISR:186",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:34:fXIII.p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "37",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 37 de esta Ley",
+      "to": "LISR:37",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:34:fXIII.p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "35",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 35 de esta Ley",
+      "to": "LISR:35",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:39:p3.id",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "del Título II de esta Ley",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:39:p6",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "27",
+      "fracciones": [
+        "XIV"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 27, fracción XIV de esta Ley",
+      "to": "LISR:27",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:39:p7",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "el Reglamento de esta Ley",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:41:p2",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "En los términos que establezca el Reglamento de esta Ley se podrán establecer facilidades para no identificar los porcentajes de deducción del costo respecto de las compras por cada tipo de mercancías de manera individual",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:41:p4",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "76",
+      "fracciones": [
+        "XIV"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción XIV del artículo 76 de esta Ley",
+      "to": "LISR:76",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:41:p4",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "el Reglamento de esta Ley",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:42:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "179",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 179 de esta Ley",
+      "to": "LISR:179",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:42:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "180",
+      "fracciones": [
+        "I",
+        "II",
+        "III"
+      ],
+      "implicit_law": true,
+      "law_by_lookahead": false,
+      "citing_text": "las fracciones I, II y III, del artículo 180",
+      "to": "LISR:180",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:42:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "32-A",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 32-A del Código Fiscal de la Federación",
+      "to": "CFF:32-A",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:42:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "32-H",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 32-H del citado Código",
+      "to": "CFF:32-H",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:43:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "CFF",
+      "article": "17",
+      "parrafos": [
+        2
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 17, segundo párrafo, del Código Fiscal de la Federación",
+      "to": "CFF:17",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:43:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "41",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 41 de esta Ley",
+      "to": "LISR:41",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:p4",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "12",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 12 de esta Ley",
+      "to": "LISR:12",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:p6",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": true,
+      "path": "Capítulo II del Título IV",
+      "citing_text": "del Capítulo II del Título IV",
+      "to": "LISR:Capítulo II del Título IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:fI",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "106",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 106 de esta Ley",
+      "to": "LISR:106",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:fI",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "9",
+      "implicit_law": true,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 9",
+      "to": "LISR:9",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:fII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "109",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 109 de esta Ley",
+      "to": "LISR:109",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:fII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "152",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 152 de esta Ley",
+      "to": "LISR:152",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:fII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "9",
+      "implicit_law": true,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 9",
+      "to": "LISR:9",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:fII.p4",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "del Título II de esta Ley",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:p8",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "102",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 102 y 105 de esta Ley",
+      "to": "LISR:102",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:p8",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "105",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 102 y 105 de esta Ley",
+      "to": "LISR:105",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:p9",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Capítulo III del Título II",
+      "citing_text": "el Capítulo III del Título II de esta Ley",
+      "to": "LISR:Capítulo III del Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:p10",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "14",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 14 de esta Ley",
+      "to": "LISR:14",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:p11",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "14",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 14 de esta Ley",
+      "to": "LISR:14",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:74:p13",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "14",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 14 de esta Ley",
+      "to": "LISR:14",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:79:fXIV",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "del Reglamento",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:79:fXVII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "83",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 83 de esta Ley",
+      "to": "LISR:83",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:79:fXIX",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general, así como aquellas que se constituyan y funcionen en forma exclusiva para promover entre la población la prevención y control de la contaminación del agua, del aire y del suelo, la protección al ambiente y la preservación y restauración del equilibrio ecológico",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:79:fXX",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general que emita el Servicio de Administración Tributaria, se obtenga opinión previa de la Secretaría de Medio Ambiente y Recursos Naturales",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:79:fXXIV",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "al Título II de esta Ley",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:79:fXXV.ij",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general que emita el Servicio de Administración Tributaria",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:79:p2",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV",
+      "citing_text": "del Título IV de esta Ley",
+      "to": "LISR:Título IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:79:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "152",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 152 de esta Ley",
+      "to": "LISR:152",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:80:p1",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "93",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 93 de esta Ley",
+      "to": "LISR:93",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:80:p1",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV",
+      "citing_text": "el Título IV de la presente Ley",
+      "to": "LISR:Título IV",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:80:p2",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "del Título II de esta Ley",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:80:p2",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título IV, Capítulo II, Sección I",
+      "citing_text": "del Título IV, Capítulo II, Sección I de esta Ley",
+      "to": "LISR:Título IV, Capítulo II, Sección I",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:80:p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "79",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 79 de esta Ley",
+      "to": "LISR:79",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:80:p5",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "78",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 78 de esta Ley",
+      "to": "LISR:78",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:80:p6",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "9",
+      "implicit_law": true,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 9",
+      "to": "LISR:9",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:80:p6",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "del Título II de esta Ley",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:80:p7",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general establezca el Servicio de Administración Tributaria",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:90:p3",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general, respecto de las cantidades recibidas por los conceptos señalados en el párrafo anterior al momento de presentar la declaración anual del ejercicio fiscal en el que se obtengan",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:90:p4",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "151",
+      "fracciones": [
+        "III"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción III del artículo 151 de esta Ley",
+      "to": "LISR:151",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:90:p7",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "143",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 143 de esta Ley",
+      "to": "LISR:143",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:90:p8",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título III",
+      "citing_text": "al Título III de esta Ley",
+      "to": "LISR:Título III",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:90:p9",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "96",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 96 de esta Ley",
+      "to": "LISR:96",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:90:p11",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "180",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 180 de esta Ley",
+      "to": "LISR:180",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:93:fV",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "el Reglamento de esta Ley",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:93:fIX",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "7",
+      "parrafos": [
+        5
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 7, quinto párrafo de esta Ley",
+      "to": "LISR:7",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:93:fX",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "del Título II de esta Ley",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:93:fXI",
+      "level": 1,
+      "type": "estructura",
+      "law": "LISR",
+      "implicit_law": false,
+      "path": "Título II",
+      "citing_text": "del Título II de esta Ley",
+      "to": "LISR:Título II",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:93:fXIX.p3",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general que al efecto emita este último, si previamente el contribuyente ha enajenado alguna casa habitación durante los cinco años anteriores a la fecha de la enajenación de que se trate, por la que hubiera obtenido la exención prevista en este inciso y dará aviso al citado órgan",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:93:fXXI.p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "151",
+      "fracciones": [
+        "I"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción I del artículo 151 de esta Ley",
+      "to": "LISR:151",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:93:fXXI.p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "27",
+      "fracciones": [
+        "XI"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción XI del artículo 27 de la misma Ley",
+      "to": "LISR:27",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:93:p5",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "150",
+      "parrafos": [
+        3
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "el tercer párrafo del artículo 150 de esta Ley",
+      "to": "LISR:150",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:93:p7",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "27",
+      "fracciones": [
+        "XI",
+        "XXI"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "las fracciones XI y XXI del artículo 27 de esta Ley",
+      "to": "LISR:27",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:94:fIV.p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "100",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción II del artículo 100 de esta Ley",
+      "to": "LISR:100",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:94:fIV.p3",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "100",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción II del artículo 100 de esta Ley",
+      "to": "LISR:100",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:94:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "36",
+      "fracciones": [
+        "II"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 36, fracción II de esta Ley",
+      "to": "LISR:36",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:94:p7",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general que emita el Servicio de Administración Tributaria",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:94:p7",
+      "level": 1,
+      "type": "reenvio",
+      "law": "LISR",
+      "citing_text": "reglas de carácter general",
+      "to": null,
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:95:p2",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "152",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 152 de esta Ley",
+      "to": "LISR:152",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:99:fI",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "96",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 96 de esta Ley",
+      "to": "LISR:96",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:99:fII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "97",
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 97 de esta Ley",
+      "to": "LISR:97",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:99:fIII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LFT",
+      "article": "132",
+      "fracciones": [
+        "VII",
+        "VIII"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": true,
+      "citing_text": "artículos 132 fracciones VII y VIII",
+      "to": "LFT:132",
+      "check": [
+        "fuera_de_corpus"
+      ]
+    },
+    {
+      "from": "LISR:99:fVI",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "93",
+      "fracciones": [
+        "XVII"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "artículo 93, fracción XVII de esta Ley",
+      "to": "LISR:93",
+      "check": [
+        "ok"
+      ]
+    },
+    {
+      "from": "LISR:99:fVII",
+      "level": 1,
+      "type": "articulo",
+      "law": "LISR",
+      "article": "94",
+      "fracciones": [
+        "VII"
+      ],
+      "implicit_law": false,
+      "law_by_lookahead": false,
+      "citing_text": "la fracción VII del artículo 94 de esta Ley",
+      "to": "LISR:94",
+      "check": [
+        "ok"
+      ]
+    }
+  ]
+}

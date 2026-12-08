@@ -1,0 +1,35 @@
+{
+  "id": "LISR:95",
+  "law": "LISR",
+  "article": "95",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 2713",
+  "paragraph_count": 2,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Cuando se obtengan ingresos por concepto de primas de antigüedad, retiro e indemnizaciones u otros pagos, por separación, se calculará el impuesto anual, conforme a las siguientes reglas:",
+      "line": 2713
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "Del total de percepciones por este concepto, se separará una cantidad igual a la del último sueldo mensual ordinario, la cual se sumará a los demás ingresos por los que se deba pagar el impuesto en el año de calendario de que se trate y se calculará, en los términos de este Título, el impuesto correspondiente a dichos ingresos. Cuando el total de las percepciones sean inferiores al último sueldo mensual ordinario, éstas se sumarán en su totalidad a los demás ingresos por los que se deba pagar el impuesto y no se aplicará la fracción II de este artículo.",
+      "line": 2715
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "Al total de percepciones por este concepto se restará una cantidad igual a la del último sueldo mensual ordinario y al resultado se le aplicará la tasa que correspondió al impuesto que señala la fracción anterior. El impuesto que resulte se sumará al calculado conforme a la fracción que antecede.",
+      "line": 2717
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "La tasa a que se refiere la fracción II que antecede se calculará dividiendo el impuesto señalado en la fracción I anterior entre la cantidad a la cual se le aplicó la tarifa del artículo 152 de esta Ley; el cociente así obtenido se multiplica por cien y el producto se expresa en por ciento.",
+      "line": 2719
+    }
+  ]
+}

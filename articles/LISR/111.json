@@ -1,0 +1,20 @@
+{
+  "id": "LISR:111",
+  "law": "LISR",
+  "article": "111",
+  "level": 1,
+  "status": "derogado",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 3007",
+  "paragraph_count": 1,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Se deroga.",
+      "line": 3007,
+      "notes": [
+        "Artículo reformado DOF 18-11-2015, 30-11-2016, 09-12-2019. Derogado DOF 12-11-2021"
+      ]
+    }
+  ]
+}

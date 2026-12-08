@@ -1,0 +1,36 @@
+{
+  "id": "RMF2026:3.13.10.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.10.",
+  "title": "Exención para presentar las declaraciones mensuales y la anual para las personas físicas que se dediquen exclusivamente a las actividades agrícolas, ganaderas, silvícolas o pesqueras con ingresos exentos",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 113-E, noveno y décimo párrafos de la Ley del ISR, las personas físicas que se dediquen exclusivamente a las actividades agrícolas, ganaderas, silvícolas o pesqueras y que sus ingresos se encuentren exentos hasta por el monto de $900,000.00 (novecientos mil pesos 00/100 M.N.), podrán optar por no presentar las declaraciones mensuales y la anual correspondientes, siempre que emitan los CFDI por las actividades que realicen, de conformidad con lo señalado por los artículos 29 y 29-A del CFF."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Cuando los ingresos de los contribuyentes excedan de la referida cantidad, deberán presentar las declaraciones mensuales a partir del mes en que esto suceda en términos de lo establecido en la regla 3.13.11."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-E, CFF 29, 29-A",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-E"
+    },
+    {
+      "law": "CFF",
+      "article": "29"
+    },
+    {
+      "law": "CFF",
+      "article": "29-A"
+    }
+  ]
+}

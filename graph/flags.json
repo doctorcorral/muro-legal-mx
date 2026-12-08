@@ -1,0 +1,405 @@
+{
+  "generated": "2026-12-07T20:10:47",
+  "sources": {
+    "LISR_consolidada": {
+      "file": "corpus/doc_txt/LISR.txt",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+      "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)"
+    },
+    "LISR_2021_decreto": {
+      "file": "corpus/reformas/LISR_ref07_12nov21.txt",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lisr/LISR_ref07_12nov21.doc",
+      "version": "Decreto DOF 12-11-2021 (texto vigente 2022–2026 para la Sección IV)"
+    },
+    "LISR_2026_decreto": {
+      "file": "corpus/reformas/LISR_ref09_13nov26.txt",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lisr/LISR_ref09_13nov26.doc",
+      "version": "Decreto DOF 13-11-2026 (vigor 1-ene-2027)"
+    },
+    "CFF_consolidado": {
+      "file": "corpus/doc_txt/CFF.txt",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/CFF.doc",
+      "version": "Última reforma DOF 09-04-2026"
+    },
+    "RMF2026": {
+      "file": "corpus/rmf/RMF2026_raw.txt",
+      "url": "https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf",
+      "version": "RMF 2026, DOF 28-12-2025"
+    }
+  },
+  "flags": [
+    {
+      "id": 1,
+      "tipo": "version_temporal_del_limite",
+      "severidad": "alta",
+      "titulo": "El límite de ingresos y la tabla cambian el 1-ene-2027; el texto consolidado ya muestra 2027",
+      "citas": [
+        {
+          "source": "LISR_2021_decreto",
+          "file": "corpus/reformas/LISR_ref07_12nov21.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lisr/LISR_ref07_12nov21.doc",
+          "version": "Decreto DOF 12-11-2021 (texto vigente 2022–2026 para la Sección IV)",
+          "lines": "258",
+          "texto": "no hubieran excedido de la cantidad de tres millones quinientos mil pesos",
+          "encontrado": true
+        },
+        {
+          "source": "LISR_2021_decreto",
+          "file": "corpus/reformas/LISR_ref07_12nov21.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lisr/LISR_ref07_12nov21.doc",
+          "version": "Decreto DOF 12-11-2021 (texto vigente 2022–2026 para la Sección IV)",
+          "lines": "269",
+          "texto": "Hasta 3,500,000.00 2.50%",
+          "encontrado": true
+        },
+        {
+          "source": "LISR_consolidada",
+          "file": "corpus/doc_txt/LISR.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+          "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "3090",
+          "texto": "no hubieran excedido de la cantidad de cinco millones de pesos",
+          "encontrado": true
+        },
+        {
+          "source": "LISR_consolidada",
+          "file": "corpus/doc_txt/LISR.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+          "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "3109",
+          "texto": "Hasta 5,000,000.00 2.50%",
+          "encontrado": true
+        },
+        {
+          "source": "LISR_consolidada",
+          "file": "corpus/doc_txt/LISR.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+          "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "3127",
+          "texto": "cuyos ingresos en el ejercicio no excedan de un millón de pesos efectivamente cobrados",
+          "encontrado": true
+        },
+        {
+          "source": "LISR_2026_decreto",
+          "file": "corpus/reformas/LISR_ref09_13nov26.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lisr/LISR_ref09_13nov26.doc",
+          "version": "Decreto DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "618",
+          "texto": "Único. El presente Decreto entrará en vigor el 1 de enero de 2027.",
+          "encontrado": true
+        }
+      ],
+      "nota": "No es contradicción jurídica: son dos versiones con vigencias distintas. El linter debe versionar por vigencia."
+    },
+    {
+      "id": 2,
+      "tipo": "desfase_rmf_2027",
+      "severidad": "media (prospectiva)",
+      "titulo": "La RMF 2026 fija 3,500,000 y 900,000; quedarán desfasadas si la RMF 2027 no las actualiza",
+      "citas": [
+        {
+          "source": "RMF2026",
+          "file": "corpus/rmf/RMF2026_raw.txt",
+          "url": "https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf",
+          "version": "RMF 2026, DOF 28-12-2025",
+          "lines": "36218-36220",
+          "texto": "no se considerarán para el monto de los $3’500,000.00 (tres millones quinientos mil pesos 00/100 M.N.)",
+          "encontrado": true
+        },
+        {
+          "source": "RMF2026",
+          "file": "corpus/rmf/RMF2026_raw.txt",
+          "url": "https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf",
+          "version": "RMF 2026, DOF 28-12-2025",
+          "lines": "36383-36384",
+          "texto": "y que sus ingresos se encuentren exentos hasta por el monto de $900,000.00 (novecientos mil pesos 00/100 M.N.)",
+          "encontrado": true
+        },
+        {
+          "source": "RMF2026",
+          "file": "corpus/rmf/RMF2026_raw.txt",
+          "url": "https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf",
+          "version": "RMF 2026, DOF 28-12-2025",
+          "lines": "36398",
+          "texto": "las personas físicas cuyos ingresos en el ejercicio excedan de $900,000.00",
+          "encontrado": true
+        }
+      ],
+      "nota": "Consistente con el texto vigente en 2026."
+    },
+    {
+      "id": 3,
+      "tipo": "contradiccion_ley_regla",
+      "severidad": "alta",
+      "titulo": "Plazo de cancelación del CFDI global: ley (mes de emisión) vs regla 3.13.29 (abril del ejercicio siguiente)",
+      "citas": [
+        {
+          "source": "LISR_consolidada",
+          "file": "corpus/doc_txt/LISR.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+          "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "3162",
+          "texto": "mismo que sólo podrá ser cancelado en el mes en que se emitió",
+          "encontrado": true
+        },
+        {
+          "source": "RMF2026",
+          "file": "corpus/rmf/RMF2026_raw.txt",
+          "url": "https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf",
+          "version": "RMF 2026, DOF 28-12-2025",
+          "lines": "36714-36716",
+          "texto": "podrán cancelar los CFDI globales que emitan, a más tardar el último día del mes de abril correspondiente al ejercicio fiscal siguiente, en el cual se expidió el citado comprobante",
+          "encontrado": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "regla_releva_obligacion_legal",
+      "severidad": "alta",
+      "titulo": "La regla 3.13.7 releva de la declaración anual que el 113-F y el 113-G fr. VII imponen",
+      "citas": [
+        {
+          "source": "LISR_consolidada",
+          "file": "corpus/doc_txt/LISR.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+          "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "3133",
+          "texto": "están obligados a presentar su declaración anual en el mes de abril del año siguiente al que corresponda la declaración",
+          "encontrado": true
+        },
+        {
+          "source": "LISR_consolidada",
+          "file": "corpus/doc_txt/LISR.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+          "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "3170",
+          "texto": "VII. Presentar su declaración anual en el mes de abril del año siguiente a aquél al que corresponda la declaración.",
+          "encontrado": true
+        },
+        {
+          "source": "RMF2026",
+          "file": "corpus/rmf/RMF2026_raw.txt",
+          "url": "https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf",
+          "version": "RMF 2026, DOF 28-12-2025",
+          "lines": "36299",
+          "texto": "será definitivo, por lo que quedarán relevados de presentar la declaración anual",
+          "encontrado": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "regla_modifica_base",
+      "severidad": "media",
+      "titulo": "Agropecuarios que exceden el monto exento: la ley remite a pagar conforme a la Sección IV; la regla 3.13.11 limita el pago al excedente",
+      "citas": [
+        {
+          "source": "LISR_2021_decreto",
+          "file": "corpus/reformas/LISR_ref07_12nov21.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lisr/LISR_ref07_12nov21.doc",
+          "version": "Decreto DOF 12-11-2021 (texto vigente 2022–2026 para la Sección IV)",
+          "lines": "278",
+          "texto": "a partir de la declaración mensual correspondiente se deberá pagar el impuesto conforme al Título IV, Capítulo II, Sección IV de esta Ley",
+          "encontrado": true
+        },
+        {
+          "source": "RMF2026",
+          "file": "corpus/rmf/RMF2026_raw.txt",
+          "url": "https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf",
+          "version": "RMF 2026, DOF 28-12-2025",
+          "lines": "36399-36400",
+          "texto": "deberán pagar el ISR a partir del mes en que esto suceda, únicamente por los ingresos obtenidos que excedan de dicho límite",
+          "encontrado": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "contradiccion_ley_regla_2027",
+      "severidad": "media (a partir de 2027)",
+      "titulo": "Desde 2027 el 113-E p3 considera definitivos los pagos mensuales; la regla 3.13.5 fr. II ofrece no considerarlos definitivos",
+      "citas": [
+        {
+          "source": "LISR_consolidada",
+          "file": "corpus/doc_txt/LISR.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+          "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "3095",
+          "texto": "y los pagos efectuados en los meses transcurridos se considerarán pagos definitivos",
+          "encontrado": true
+        },
+        {
+          "source": "RMF2026",
+          "file": "corpus/rmf/RMF2026_raw.txt",
+          "url": "https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf",
+          "version": "RMF 2026, DOF 28-12-2025",
+          "lines": "36257-36258",
+          "texto": "Los contribuyentes que no consideren como definitivos los pagos efectuados en el Régimen Simplificado de Confianza",
+          "encontrado": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "tipo": "regla_difiere_obligacion_legal",
+      "severidad": "media",
+      "titulo": "El transitorio Décimo Quinto de la RMF 2026 difiere al 1-ene-2027 e.firma y buzón del 113-G fr. II",
+      "citas": [
+        {
+          "source": "LISR_consolidada",
+          "file": "corpus/doc_txt/LISR.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+          "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "3154",
+          "texto": "II. Contar con firma electrónica avanzada y buzón tributario activo.",
+          "encontrado": true
+        },
+        {
+          "source": "RMF2026",
+          "file": "corpus/rmf/RMF2026_raw.txt",
+          "url": "https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf",
+          "version": "RMF 2026, DOF 28-12-2025",
+          "lines": "55743-55744",
+          "texto": "el cumplimiento de las obligaciones de contar con buzón tributario habilitado, así como con e.firma, respectivamente, serán aplicables a partir del 1o. de enero de 2027.",
+          "encontrado": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "tipo": "inconsistencia_numerica_estructural",
+      "severidad": "baja",
+      "titulo": "La retención de 1.25% (113-J) excede las tasas mensuales de 1.00% y 1.10% de los dos primeros tramos",
+      "citas": [
+        {
+          "source": "LISR_consolidada",
+          "file": "corpus/doc_txt/LISR.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+          "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "3194",
+          "texto": "el monto que resulte de aplicar la tasa del 1.25% sobre el monto de los pagos que les efectúen",
+          "encontrado": true
+        },
+        {
+          "source": "LISR_2021_decreto",
+          "file": "corpus/reformas/LISR_ref07_12nov21.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lisr/LISR_ref07_12nov21.doc",
+          "version": "Decreto DOF 12-11-2021 (texto vigente 2022–2026 para la Sección IV)",
+          "lines": "265",
+          "texto": "Hasta 25,000.00 1.00%",
+          "encontrado": true
+        },
+        {
+          "source": "LISR_2021_decreto",
+          "file": "corpus/reformas/LISR_ref07_12nov21.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lisr/LISR_ref07_12nov21.doc",
+          "version": "Decreto DOF 12-11-2021 (texto vigente 2022–2026 para la Sección IV)",
+          "lines": "266",
+          "texto": "Hasta 50,000.00 1.10%",
+          "encontrado": true
+        },
+        {
+          "source": "RMF2026",
+          "file": "corpus/rmf/RMF2026_raw.txt",
+          "url": "https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf",
+          "version": "RMF 2026, DOF 28-12-2025",
+          "lines": "36783-36784",
+          "texto": "podrán solicitar la devolución del saldo a favor que hayan manifestado en la declaración mensual definitiva",
+          "encontrado": true
+        }
+      ],
+      "nota": "Genera saldo a favor; la regla 3.13.34 prevé su devolución. No es contradicción lógica."
+    },
+    {
+      "id": 9,
+      "tipo": "patron_numerico",
+      "severidad": "info",
+      "titulo": "Los tramos mensuales son los anuales/12 salvo el tope mensual (5,000,000.00 en lugar de 416,666.67); la tabla no da tasa sobre el tope",
+      "citas": [
+        {
+          "source": "LISR_consolidada",
+          "file": "corpus/doc_txt/LISR.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+          "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "3108",
+          "texto": "Hasta 208,333.33 2.00%",
+          "encontrado": true
+        },
+        {
+          "source": "LISR_consolidada",
+          "file": "corpus/doc_txt/LISR.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+          "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "3141",
+          "texto": "Hasta 2,500,000.00 2.00%",
+          "encontrado": true
+        },
+        {
+          "source": "LISR_consolidada",
+          "file": "corpus/doc_txt/LISR.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LISR.doc",
+          "version": "Última reforma DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "3109",
+          "texto": "Hasta 5,000,000.00 2.50%",
+          "encontrado": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "tipo": "decreto_reformador_incompleto",
+      "severidad": "media (verificar contra DOF)",
+      "titulo": "El Artículo Primero del decreto DOF 13-11-2026 (transcripción de Diputados) dice reformar 113-E párrafos primero, tercero, quinto, pero esos párrafos aparecen como \"...\" en el cuerpo",
+      "citas": [
+        {
+          "source": "LISR_2026_decreto",
+          "file": "corpus/reformas/LISR_ref09_13nov26.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lisr/LISR_ref09_13nov26.doc",
+          "version": "Decreto DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "9",
+          "texto": "113-E, párrafos primero, tercero, quinto, TABLA MENSUAL, séptimo y noveno",
+          "encontrado": true
+        },
+        {
+          "source": "LISR_2026_decreto",
+          "file": "corpus/reformas/LISR_ref09_13nov26.txt",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lisr/LISR_ref09_13nov26.doc",
+          "version": "Decreto DOF 13-11-2026 (vigor 1-ene-2027)",
+          "lines": "163",
+          "texto": "...",
+          "encontrado": true
+        }
+      ],
+      "nota": "Puede ser una omisión de la transcripción; no se revisó el DOF original."
+    },
+    {
+      "id": 11,
+      "tipo": "errata_referencia",
+      "severidad": "baja",
+      "titulo": "Erratas/referencias dudosas en la RMF 2026",
+      "citas": [
+        {
+          "source": "RMF2026",
+          "file": "corpus/rmf/RMF2026_raw.txt",
+          "url": "https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf",
+          "version": "RMF 2026, DOF 28-12-2025",
+          "lines": "55786",
+          "texto": "3,13.18.",
+          "encontrado": true
+        },
+        {
+          "source": "RMF2026",
+          "file": "corpus/rmf/RMF2026_raw.txt",
+          "url": "https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf",
+          "version": "RMF 2026, DOF 28-12-2025",
+          "lines": "36723-36724",
+          "texto": "Para los efectos de los artículos 113-E, tercer párrafo y 113-I, segundo párrafo de la Ley del ISR, cuando la autoridad fiscal suspenda",
+          "encontrado": true
+        }
+      ],
+      "nota": "La suspensión en el RFC por no emitir comprobantes está en el 113-I, segundo párrafo; el 113-E, tercer párrafo trata de la salida del régimen."
+    }
+  ],
+  "citas_no_encontradas": []
+}

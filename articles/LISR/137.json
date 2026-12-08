@@ -1,0 +1,29 @@
+{
+  "id": "LISR:137",
+  "law": "LISR",
+  "article": "137",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 3544",
+  "paragraph_count": 3,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Se consideran ingresos por la obtención de premios, los que deriven de la celebración de loterías, rifas, sorteos, juegos con apuestas y concursos de toda clase, autorizados legalmente.",
+      "line": 3544
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Cuando la persona que otorgue el premio pague por cuenta del contribuyente el impuesto que corresponde como retención, el importe del impuesto pagado por cuenta del contribuyente se considerará como ingreso de los comprendidos en este Capítulo.",
+      "line": 3546
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "No se considerará como premio el reintegro correspondiente al billete que permitió participar en las loterías.",
+      "line": 3548
+    }
+  ]
+}

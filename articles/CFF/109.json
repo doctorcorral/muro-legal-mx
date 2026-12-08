@@ -1,0 +1,73 @@
+{
+  "id": "CFF:109",
+  "law": "CFF",
+  "article": "109",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/CFF.txt (de corpus/CFF.doc), línea 4644",
+  "paragraph_count": 2,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Será sancionado con las mismas penas del delito de defraudación fiscal, quien:",
+      "line": 4644
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "Consigne en las declaraciones que presente para los efectos fiscales, deducciones falsas o ingresos acumulables menores a los realmente obtenidos o valor de actos o actividades menores a los realmente obtenidos o realizados o determinados conforme a las leyes. En la misma forma será sancionada aquella persona física que perciba ingresos acumulables, cuando realice en un ejercicio fiscal erogaciones superiores a los ingresos declarados en el propio ejercicio y no compruebe a la autoridad fiscal el origen de la discrepancia en los plazos y conforme al procedimiento establecido en la Ley del Impuesto sobre la Renta.",
+      "line": 4646
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "Omita enterar a las autoridades fiscales, dentro del plazo que la ley establezca, las cantidades que por concepto de contribuciones hubiere retenido o recaudado.",
+      "line": 4648
+    },
+    {
+      "id": "fIII",
+      "kind": "fraccion",
+      "text": "Se beneficie sin derecho de un subsidio o estímulo fiscal.",
+      "line": 4650
+    },
+    {
+      "id": "fIV",
+      "kind": "fraccion",
+      "text": "Simule uno o más actos o contratos obteniendo un beneficio indebido con perjuicio del fisco federal.",
+      "line": 4652
+    },
+    {
+      "id": "fV",
+      "kind": "fraccion",
+      "text": "Sea responsable por omitir presentar por más de doce meses las declaraciones que tengan carácter de definitivas, así como las de un ejercicio fiscal que exijan las leyes fiscales, dejando de pagar la contribución correspondiente.",
+      "line": 4654
+    },
+    {
+      "id": "fVI",
+      "kind": "fraccion",
+      "text": "(Se deroga)",
+      "line": 4656,
+      "derogada": true
+    },
+    {
+      "id": "fVII",
+      "kind": "fraccion",
+      "text": "(Se deroga)",
+      "line": 4658,
+      "derogada": true
+    },
+    {
+      "id": "fVIII",
+      "kind": "fraccion",
+      "text": "Darle efectos fiscales a los comprobantes digitales cuando no reúnan los requisitos de los artículos 29 y 29-A de este Código.",
+      "line": 4660
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "No se formulará querella, si quien encontrándose en los supuestos anteriores, entera espontáneamente, con sus recargos, el monto de la contribución omitida o del beneficio indebido antes de que la autoridad fiscal descubra la omisión o el perjuicio, o medie requerimiento, orden de visita o cualquier otra gestión notificada por la misma, tendiente a la comprobación del cumplimiento de las disposiciones fiscales.",
+      "line": 4662
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+[
+  {
+    "tipo": "articulo_derogado",
+    "severidad": "info",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.12.:p1",
+    "hacia": "LISR:111",
+    "texto_citante": "artículo 111, penúltimo párrafo de la Ley del ISR",
+    "detalle": "LISR art. 111 está derogado — el texto citante declara vigencia histórica (\"vigente hasta …\")",
+    "fuente": "automática (verificación de existencia)"
+  },
+  {
+    "tipo": "estructura_derogada",
+    "severidad": "info",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.12.:p1",
+    "hacia": "LISR:Título IV, Capítulo II, Sección II",
+    "texto_citante": "del Título IV, Capítulo II, Sección II de la Ley del ISR",
+    "detalle": "LISR IV/II/II: Sección derogada DOF 12-11-2021 — el texto citante declara vigencia histórica (\"vigente hasta …\")",
+    "fuente": "automática (verificación de existencia)"
+  },
+  {
+    "tipo": "reenvio_sin_destino_concreto",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "LISR:113-E:p9",
+    "hacia": null,
+    "texto_citante": "en los términos que se determine mediante reglas de carácter general que al efecto emita el Servicio de Administración Tributaria",
+    "detalle": "remite a reglas/reglamento sin identificar disposición; reglas RMF 2026 que citan esta unidad: 3.13.10., 3.13.11., 3.13.24., 3.13.26.",
+    "fuente": "automática (reenvío)"
+  },
+  {
+    "tipo": "reenvio_sin_destino_concreto",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "LISR:113-G:fV.p2",
+    "hacia": null,
+    "texto_citante": "reglas de carácter general que para tal efecto emita el Servicio de Administración Tributaria, mismo que sólo podrá ser cancelado en el mes en que se emitió",
+    "detalle": "remite a reglas/reglamento sin identificar disposición; reglas RMF 2026 que citan esta unidad: 3.13.29.",
+    "fuente": "automática (reenvío)"
+  },
+  {
+    "tipo": "reenvio_sin_destino_concreto",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "LISR:113-G:fV.p2",
+    "hacia": null,
+    "texto_citante": "reglas de carácter general, establecerá la forma y los medios para llevar a cabo la cancelación del comprobante fiscal global",
+    "detalle": "remite a reglas/reglamento sin identificar disposición; reglas RMF 2026 que citan esta unidad: 3.13.29.",
+    "fuente": "automática (reenvío)"
+  },
+  {
+    "tipo": "reenvio_sin_destino_concreto",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "LISR:113-G:fV.p3",
+    "hacia": null,
+    "texto_citante": "su Reglamento",
+    "detalle": "remite a reglas/reglamento sin identificar disposición; reglas RMF 2026 que citan esta unidad: 3.13.29.",
+    "fuente": "automática (reenvío)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.2.",
+    "hacia": null,
+    "texto_citante": "LISR 113-E, 113-H, 206, RCFF 29",
+    "detalle": "en el pie pero no en el cuerpo: [('LISR', '206')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.5.",
+    "hacia": null,
+    "texto_citante": "LISR 106, 113-E, 113-G, 113-I, 116",
+    "detalle": "en el pie pero no en el cuerpo: [('LISR', '113-G'), ('LISR', '113-I')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.6.",
+    "hacia": null,
+    "texto_citante": "LISR 99, 113-E",
+    "detalle": "en el pie pero no en el cuerpo: [('LISR', '99')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.7.",
+    "hacia": null,
+    "texto_citante": "LISR 113-E, 113-J, CFF 31, RMF 2.8.3.1., 3.13.20., 3.13.21.",
+    "detalle": "en el pie pero no en el cuerpo: [('CFF', '31')]. en el cuerpo pero no en el pie: [('LISR', '113-F'), ('LISR', '113-G')].",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.8.",
+    "hacia": null,
+    "texto_citante": "LISR 113-E, 152",
+    "detalle": "en el pie pero no en el cuerpo: [('LISR', '152')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.9.",
+    "hacia": null,
+    "texto_citante": "LISR 74, 79, 80, 113-E",
+    "detalle": "en el pie pero no en el cuerpo: [('LISR', '80')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.10.",
+    "hacia": null,
+    "texto_citante": "LISR 113-E, CFF 29, 29-A",
+    "detalle": "en el cuerpo pero no en el pie: [('RMF', '3.13.11.')].",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.12.",
+    "hacia": null,
+    "texto_citante": "LISR 113-E",
+    "detalle": "en el cuerpo pero no en el pie: [('LISR', '111')].",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.14.",
+    "hacia": null,
+    "texto_citante": "LISR 113-J, CFF 31, RMF 2.8.3.1.",
+    "detalle": "en el pie pero no en el cuerpo: [('CFF', '31')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.15.",
+    "hacia": null,
+    "texto_citante": "LISR 31, 33, 34, 35, 209",
+    "detalle": "en el pie pero no en el cuerpo: [('LISR', '31'), ('LISR', '33'), ('LISR', '34'), ('LISR', '35')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.16.",
+    "hacia": null,
+    "texto_citante": "LISR 211, CFF 17-D, 31, RMF 2.8.3.1.",
+    "detalle": "en el pie pero no en el cuerpo: [('CFF', '31')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.19.",
+    "hacia": null,
+    "texto_citante": "LIVA 5o.-D, 32, CFF 17-D, RMF 2.8.3.1.",
+    "detalle": "en el pie pero no en el cuerpo: [('LIVA', '32')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.23.",
+    "hacia": null,
+    "texto_citante": "LISR 16, 17, 102, CFF 29, RCFF 39, RMF 2.7.1.21.",
+    "detalle": "en el pie pero no en el cuerpo: [('RCFF', '39')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.27.",
+    "hacia": null,
+    "texto_citante": "LISR 206, 212, 214, CFF 27",
+    "detalle": "en el pie pero no en el cuerpo: [('LISR', '212')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.30.",
+    "hacia": null,
+    "texto_citante": "LISR 113-E, 113-I, RMF 2.5.8., 3.13.2.",
+    "detalle": "en el pie pero no en el cuerpo: [('RMF', '2.5.8.')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.31.",
+    "hacia": null,
+    "texto_citante": "LISR 12, 215, CFF 11, 31",
+    "detalle": "en el pie pero no en el cuerpo: [('CFF', '11'), ('CFF', '31'), ('LISR', '12')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.32.",
+    "hacia": null,
+    "texto_citante": "LISR 113-E, 113-G, CFF 17-K, RMF 2.2.7.",
+    "detalle": "en el pie pero no en el cuerpo: [('CFF', '17-K'), ('LISR', '113-E')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.33.",
+    "hacia": null,
+    "texto_citante": "LISR 113-E, 113-G, CFF 17-D, RMF 2.2.14.",
+    "detalle": "en el pie pero no en el cuerpo: [('CFF', '17-D'), ('LISR', '113-E'), ('RMF', '2.2.14.')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  },
+  {
+    "tipo": "pie_de_referencias_inconsistente",
+    "severidad": "baja",
+    "nivel": 0,
+    "desde": "RMF2026:3.13.35.",
+    "hacia": null,
+    "texto_citante": "LISR 39, 40, 41, 42, 43, 206, 208, 210",
+    "detalle": "en el pie pero no en el cuerpo: [('LISR', '206'), ('LISR', '208'), ('LISR', '210'), ('LISR', '39'), ('LISR', '40'), ('LISR', '41'), ('LISR', '42'), ('LISR', '43')]. ",
+    "fuente": "automática (pie de referencias de la regla vs cuerpo)"
+  }
+]

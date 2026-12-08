@@ -1,0 +1,47 @@
+{
+  "id": "RMF2026:3.13.4.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.4.",
+  "title": "Ingresos extraordinarios que no se consideran en el límite máximo para tributar en el Régimen Simplificado de Confianza",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 113-E, párrafos primero, segundo y sexto de la Ley del ISR, no se considerarán para el monto de los $3’500,000.00 (tres millones quinientos mil pesos 00/100 M.N.), para tributar en el Régimen Simplificado de Confianza, los ingresos que se obtengan distintos a los de la actividad empresarial a que se refieren los artículos 93, fracciones XIX, inciso a) y XXIII, 95, 119, último párrafo, 130, fracción III, 137 y 142, fracciones IX y XVIII de la citada Ley."
+    }
+  ],
+  "footer_refs_raw": "LISR 93, 95, 113-E, 119, 130, 137, 142",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "93"
+    },
+    {
+      "law": "LISR",
+      "article": "95"
+    },
+    {
+      "law": "LISR",
+      "article": "113-E"
+    },
+    {
+      "law": "LISR",
+      "article": "119"
+    },
+    {
+      "law": "LISR",
+      "article": "130"
+    },
+    {
+      "law": "LISR",
+      "article": "137"
+    },
+    {
+      "law": "LISR",
+      "article": "142"
+    }
+  ]
+}

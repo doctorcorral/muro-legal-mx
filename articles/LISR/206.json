@@ -1,0 +1,87 @@
+{
+  "id": "LISR:206",
+  "law": "LISR",
+  "article": "206",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 5227",
+  "paragraph_count": 4,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Podrán cumplir con sus obligaciones fiscales en materia del impuesto sobre la renta conforme al régimen establecido en el presente Capítulo, las personas morales residentes en México únicamente constituidas por personas físicas, cuyos ingresos totales en el ejercicio inmediato anterior no excedan de la cantidad de cincuenta millones de pesos o las personas morales residentes en México únicamente constituidas por personas físicas que inicien operaciones y que estimen que sus ingresos totales no excederán de la cantidad referida.",
+      "line": 5227,
+      "notes": [
+        "Párrafo reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Cuando los ingresos obtenidos por el contribuyente en el periodo transcurrido desde el inicio del ejercicio y hasta el mes de que se trate, excedan de la cantidad señalada en el primer párrafo de este artículo, el contribuyente dejará de aplicar lo dispuesto en este Capítulo y tributará en los términos del Título II de esta Ley, a partir del ejercicio siguiente a aquél en que se excedió el monto citado.",
+      "line": 5230
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "No podrán tributar conforme a este Capítulo:",
+      "line": 5232,
+      "notes": [
+        "Párrafo reformado DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "Las personas morales cuando uno o varios de sus socios, accionistas o integrantes, participen en otras sociedades mercantiles donde tengan el control de la sociedad o de su administración, o cuando sean partes relacionadas en los términos del artículo 90 de esta Ley.",
+      "line": 5235
+    },
+    {
+      "id": "fI.p2",
+      "kind": "parrafo_fraccion",
+      "text": "Para efectos del párrafo anterior, se entenderá por control, cuando una de las partes tenga sobre la otra el control efectivo o el de su administración, a grado tal que pueda decidir el momento de reparto o distribución de los ingresos, utilidades o dividendos de ellas, ya sea directamente o por interpósita persona.",
+      "line": 5237
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "Los contribuyentes que realicen actividades a través de fideicomiso o asociación en participación.",
+      "line": 5239
+    },
+    {
+      "id": "fIII",
+      "kind": "fraccion",
+      "text": "Quienes tributen conforme a los Capítulos IV, VII y VIII del Título II y las del Título III de esta Ley.",
+      "line": 5241,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "fIV",
+      "kind": "fraccion",
+      "text": "Quienes tributen conforme al Capítulo VII del Título VII de esta Ley.",
+      "line": 5244
+    },
+    {
+      "id": "fV",
+      "kind": "fraccion",
+      "text": "Los contribuyentes que dejen de tributar conforme a lo establecido en este Capítulo.",
+      "line": 5246,
+      "notes": [
+        "Fracción reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "p4",
+      "kind": "parrafo",
+      "text": "Cuando los contribuyentes dejen de tributar en términos de este Capítulo conforme a lo dispuesto en el párrafo segundo de este artículo, podrán optar por tributar nuevamente en este Capítulo, siempre que, en cualquier ejercicio posterior a aquel en el que hubieren dejado de tributar conforme a dicho Capítulo, obtengan ingresos que no excedan de cincuenta millones de pesos, se encuentren al corriente en el cumplimiento de sus obligaciones fiscales y cumplan con los demás requisitos establecidos en este Capítulo. En este supuesto, la opción podrá ejercerse a partir del ejercicio inmediato siguiente a aquel en el que se cumplan los requisitos señalados en este párrafo.",
+      "line": 5249,
+      "notes": [
+        "Párrafo adicionado DOF 13-11-2026",
+        "Artículo adicionado DOF 12-11-2021"
+      ]
+    }
+  ]
+}

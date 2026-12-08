@@ -1,0 +1,31 @@
+{
+  "id": "RMF2026:3.13.1.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.1.",
+  "title": "Opción para presentar el aviso de inscripción en el RFC en el Régimen Simplificado de Confianza",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos de los artículos 27, apartados A, fracción I y B, fracción I del CFF, 113-E y 113-G, fracción I de la Ley del ISR, las personas físicas que soliciten su inscripción en el RFC para tributar en el Régimen Simplificado de Confianza, deberán realizarlo conforme a la ficha de trámite 1/CFF “Solicitud de inscripción en el RFC de personas físicas”, contenida en el Anexo 2."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-E, 113-G, CFF 27",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-E"
+    },
+    {
+      "law": "LISR",
+      "article": "113-G"
+    },
+    {
+      "law": "CFF",
+      "article": "27"
+    }
+  ]
+}

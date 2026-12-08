@@ -1,0 +1,65 @@
+{
+  "id": "RMF2026:3.13.16.",
+  "level": 0,
+  "scope": "PM/otro",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.16.",
+  "title": "Pagos provisionales del Régimen Simplificado de Confianza de las personas morales",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 211 de la Ley del ISR, las personas morales del Régimen Simplificado de Confianza, deberán presentar los pagos provisionales mensuales a cuenta del impuesto del ejercicio a través de la presentación de la declaración “ISR de confianza."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Personas Morales”, a más tardar el día 17 del mes inmediato siguiente al que corresponda el pago, conforme a lo establecido en la regla 2.8.3.1."
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "Dicha declaración estará prellenada con la información de los comprobantes fiscales de tipo ingreso, egreso y pago emitidos y recibidos por las personas morales en el periodo de pago."
+    },
+    {
+      "id": "p4",
+      "kind": "parrafo",
+      "text": "Asimismo, se precargará la información correspondiente a los pagos provisionales efectuados con anterioridad y con información de la declaración anual del ejercicio inmediato anterior."
+    },
+    {
+      "id": "p5",
+      "kind": "parrafo",
+      "text": "En caso de que el contribuyente requiera modificar la información prellenada, obtenida de los pagos provisionales o de la declaración anual, deberá presentar las declaraciones complementarias correspondientes."
+    },
+    {
+      "id": "p6",
+      "kind": "parrafo",
+      "text": "Concluido el llenado de la declaración, se deberá realizar el envío utilizando la e.firma."
+    },
+    {
+      "id": "p7",
+      "kind": "parrafo",
+      "text": "Los contribuyentes personas morales que se ubiquen en los supuestos señalados en el artículo 17-D, sexto párrafo del CFF, podrán realizar el envío de su declaración, en cualquier ADSC, previa cita registrada en el Portal del SAT."
+    }
+  ],
+  "footer_refs_raw": "LISR 211, CFF 17-D, 31, RMF 2.8.3.1.",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "211"
+    },
+    {
+      "law": "CFF",
+      "article": "17-D"
+    },
+    {
+      "law": "CFF",
+      "article": "31"
+    },
+    {
+      "law": "RMF",
+      "article": "2.8.3.1."
+    }
+  ]
+}

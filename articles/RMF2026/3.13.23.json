@@ -1,0 +1,68 @@
+{
+  "id": "RMF2026:3.13.23.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.23.",
+  "title": "Expedición del CFDI a contribuyentes del Régimen Simplificado de Confianza por enajenaciones realizadas durante el mes",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos de los artículos 29, primero, segundo fracciones IV, V y penúltimo párrafos del CFF y 39 de su Reglamento, en relación con los artículos 16, 17 y 102 de la Ley del ISR, aquellos contribuyentes que perciban ingresos por enajenaciones realizadas durante un mes calendario a un mismo contribuyente del Régimen Simplificado de Confianza, podrán diferir la emisión de los CFDI correspondientes a dichas transacciones, a efecto de emitir a más tardar dentro de los tres días posteriores al último día del mes de que se trate, un solo CFDI que incluya todas las operaciones realizadas dentro de dicho mes con el mismo contribuyente, siempre que se cumpla con lo siguiente:"
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "Llevar un registro electrónico que contenga información de cada una de las operaciones realizadas durante el mes de calendario con cada uno de los contribuyentes a los que se les expedirá el CFDI de manera mensual."
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "Considerar como fecha de expedición del CFDI, el último día del mes por el que se emita el mismo."
+    },
+    {
+      "id": "fIII",
+      "kind": "fraccion",
+      "text": "En el CFDI que se emita, en el campo descripción del servicio, se deberá detallar la información a que se refiere la fracción I de la presente regla."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Las operaciones celebradas con contribuyentes que tributen en el Régimen Simplificado de Confianza, por las que se aplique la facilidad contenida en esta regla, no se incluirán en el CFDI diario, semanal o mensual por operaciones celebradas con el público en general a que se refiere la regla 2.7.1.21."
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "La opción a que se refiere esta regla no podrá variarse en el ejercicio en que se haya tomado, sin menoscabo del cumplimiento de las demás obligaciones establecidas en materia de CFDI."
+    }
+  ],
+  "footer_refs_raw": "LISR 16, 17, 102, CFF 29, RCFF 39, RMF 2.7.1.21.",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "16"
+    },
+    {
+      "law": "LISR",
+      "article": "17"
+    },
+    {
+      "law": "LISR",
+      "article": "102"
+    },
+    {
+      "law": "CFF",
+      "article": "29"
+    },
+    {
+      "law": "RCFF",
+      "article": "39"
+    },
+    {
+      "law": "RMF",
+      "article": "2.7.1.21."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "LISR:215",
+  "law": "LISR",
+  "article": "215",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 5495",
+  "paragraph_count": 1,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Las personas morales a que se refiere este Capítulo aplicarán lo dispuesto en el artículo 12 de esta Ley cuando entren en liquidación.",
+      "line": 5495,
+      "notes": [
+        "Artículo adicionado DOF 12-11-2021"
+      ]
+    }
+  ]
+}

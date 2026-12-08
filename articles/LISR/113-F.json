@@ -1,0 +1,144 @@
+{
+  "id": "LISR:113-F",
+  "law": "LISR",
+  "article": "113-F",
+  "level": 0,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 3133",
+  "paragraph_count": 3,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Los contribuyentes a que se refiere esta Sección están obligados a presentar su declaración anual en el mes de abril del año siguiente al que corresponda la declaración, considerando el total de los ingresos que perciban por las actividades a que se refiere el primer párrafo del artículo 113-E de esta Ley en el ejercicio y estén amparados por los comprobantes fiscales digitales por Internet efectivamente cobrados, sin incluir el impuesto al valor agregado, y sin aplicar deducción alguna, conforme a la siguiente tabla:",
+      "line": 3133
+    },
+    {
+      "id": "t1",
+      "kind": "tabla",
+      "title": "TABLA ANUAL",
+      "rows": [
+        [
+          "Monto de los ingresos amparados por comprobantes fiscales efectivamente cobrados, sin impuesto al valor agregado (pesos anuales)",
+          "Tasa aplicable"
+        ],
+        [
+          "Hasta 300,000.00",
+          "1.00%"
+        ],
+        [
+          "Hasta 600,000.00",
+          "1.10%"
+        ],
+        [
+          "Hasta 1,000,000.00",
+          "1.50%"
+        ],
+        [
+          "Hasta 2,500,000.00",
+          "2.00%"
+        ],
+        [
+          "Hasta 5,000,000.00",
+          "2.50%"
+        ]
+      ],
+      "line": 3135,
+      "after_paragraph": 1,
+      "notes": [
+        "Tabla reformada DOF 13-11-2026"
+      ]
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Los contribuyentes podrán disminuir a la cantidad que resulte, el impuesto sobre la renta pagado en las declaraciones mensuales a que se refiere el artículo 113-E de esta Ley y, en su caso, el que les retuvieron conforme al artículo 113-J de este ordenamiento.",
+      "line": 3145
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "Se considera que se actualiza el supuesto previsto en el artículo 109, fracción I del Código Fiscal de la Federación, cuando los contribuyentes cancelen los comprobantes fiscales digitales por Internet, aún y cuando los receptores hayan dado efectos fiscales a los mismos.",
+      "line": 3147,
+      "notes": [
+        "Artículo adicionado DOF 12-11-2021"
+      ]
+    }
+  ],
+  "vigencia": "texto consolidado (Cámara de Diputados, última reforma DOF 13-11-2026); las partes reformadas por el decreto DOF 13-11-2026 rigen desde 2027-01-01",
+  "version_2022_2026": {
+    "source": "corpus/reformas/LISR_ref07_12nov21.txt (decreto DOF 12-11-2021), línea 280",
+    "vigencia": "2022-01-01 a 2026-12-31 (sin reformas intermedias a la Sección IV según las notas del texto consolidado)",
+    "paragraph_count": 10,
+    "units": [
+      {
+        "id": "p1",
+        "kind": "parrafo",
+        "text": "Los contribuyentes a que se refiere esta Sección están obligados a presentar su declaración anual en el mes de abril del año siguiente al que corresponda la declaración, considerando el total de los ingresos que perciban por las actividades a que se refiere el primer párrafo del artículo 113-E de esta Ley en el ejercicio y estén amparados por los comprobantes fiscales digitales por Internet efectivamente cobrados, sin incluir el impuesto al valor agregado, y sin aplicar deducción alguna, conforme a la siguiente tabla:",
+        "line": 280
+      },
+      {
+        "id": "t1",
+        "kind": "tabla",
+        "title": "TABLA ANUAL",
+        "rows": [],
+        "line": 281,
+        "after_paragraph": 1
+      },
+      {
+        "id": "p2",
+        "kind": "parrafo",
+        "text": "Monto de los ingresos amparados por comprobantes fiscales efectivamente cobrados, sin impuesto al valor agregado",
+        "line": 282
+      },
+      {
+        "id": "p3",
+        "kind": "parrafo",
+        "text": "(pesos anuales)\tTasa aplicable",
+        "line": 283
+      },
+      {
+        "id": "p4",
+        "kind": "parrafo",
+        "text": "Hasta\t300,000.00\t1.00%",
+        "line": 284
+      },
+      {
+        "id": "p5",
+        "kind": "parrafo",
+        "text": "Hasta\t600,000.00\t1.10%",
+        "line": 285
+      },
+      {
+        "id": "p6",
+        "kind": "parrafo",
+        "text": "Hasta\t1,000,000.00\t1.50%",
+        "line": 286
+      },
+      {
+        "id": "p7",
+        "kind": "parrafo",
+        "text": "Hasta\t2,500,000.00\t2.00%",
+        "line": 287
+      },
+      {
+        "id": "p8",
+        "kind": "parrafo",
+        "text": "Hasta\t3,500,000.00\t2.50%",
+        "line": 288
+      },
+      {
+        "id": "p9",
+        "kind": "parrafo",
+        "text": "Los contribuyentes podrán disminuir a la cantidad que resulte, el impuesto sobre la renta pagado en las declaraciones mensuales a que se refiere el artículo 113-E de esta Ley y, en su caso, el que les retuvieron conforme al artículo 113-J de este ordenamiento.",
+        "line": 290
+      },
+      {
+        "id": "p10",
+        "kind": "parrafo",
+        "text": "Se considera que se actualiza el supuesto previsto en el artículo 109, fracción I del Código Fiscal de la Federación, cuando los contribuyentes cancelen los comprobantes fiscales digitales por Internet, aún y cuando los receptores hayan dado efectos fiscales a los mismos.",
+        "line": 291
+      }
+    ]
+  }
+}

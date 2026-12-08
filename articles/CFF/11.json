@@ -1,0 +1,43 @@
+{
+  "id": "CFF:11",
+  "law": "CFF",
+  "article": "11",
+  "level": 1,
+  "status": "vigente",
+  "source": "corpus/doc_txt/CFF.txt (de corpus/CFF.doc), línea 158",
+  "paragraph_count": 3,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Cuando las leyes fiscales establezcan que las contribuciones se calcularán por ejercicios fiscales, éstos coincidirán con el año de calendario. Cuando las personas morales inicien sus actividades con posterioridad al 1 de enero, en dicho año el ejercicio fiscal será irregular, debiendo iniciarse el día en que comiencen actividades y terminarse el 31 de diciembre del año de que se trate.",
+      "line": 158
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "(Se deroga).",
+      "line": 160,
+      "derogada": true
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "(Se deroga).",
+      "line": 162,
+      "derogada": true
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "En los casos en que una sociedad entre en liquidación, sea fusionada o se escinda, siempre que la sociedad escindente desaparezca, el ejercicio fiscal terminará anticipadamente en la fecha en que entre en liquidación, sea fusionada o se escinda, respectivamente. En el primer caso, se considerará que habrá un ejercicio por todo el tiempo en que la sociedad esté en liquidación.",
+      "line": 164
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "Cuando las leyes fiscales establezcan que las contribuciones se calculen por mes, se entenderá que corresponde al mes de calendario.",
+      "line": 166
+    }
+  ]
+}

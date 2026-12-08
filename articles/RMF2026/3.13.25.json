@@ -1,0 +1,27 @@
+{
+  "id": "RMF2026:3.13.25.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.25.",
+  "title": "Obtención de ingresos por pensiones y jubilaciones para tributar en el Régimen Simplificado de Confianza",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 113-E de la Ley del ISR, las personas físicas que se dediquen exclusivamente a las actividades agrícolas, ganaderas, silvícolas o pesqueras, podrán aplicar lo referido en los párrafos noveno y décimo del citado artículo, cuando además obtengan ingresos de los señalados en el artículo 93, fracción IV de la Ley del ISR."
+    }
+  ],
+  "footer_refs_raw": "LISR 93, 113-E",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "93"
+    },
+    {
+      "law": "LISR",
+      "article": "113-E"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "RMF2026:3.13.24.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.24.",
+  "title": "Excepción de pago por ingresos obtenidos por actividades agrícolas, ganaderas, silvícolas o pesqueras",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 113-E, último párrafo de la Ley del ISR, se consideran contribuyentes dedicados exclusivamente a las actividades agrícolas, ganaderas, silvícolas o pesqueras, cuando el total de sus ingresos por dichas actividades representan el 100% de sus ingresos totales, sin incluir los ingresos por las enajenaciones de activos fijos o activos fijos y terrenos, de su propiedad que hubiesen estado afectos a su actividad."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "A los ingresos por la enajenación de activos fijos o activos fijos y terrenos a que se refiere el párrafo anterior, no les será aplicable lo establecido en el artículo 113-E, noveno párrafo de la Ley del ISR, por lo que se deberá pagar el impuesto correspondiente."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-E",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-E"
+    }
+  ]
+}

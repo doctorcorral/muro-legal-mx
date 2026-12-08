@@ -1,0 +1,32 @@
+{
+  "id": "RMF2026:3.13.22.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2026_raw.txt (de corpus/rmf/RMF2026_DOF_281225.pdf)",
+  "law": "RMF2026",
+  "rule": "3.13.22.",
+  "title": "Validación de requisitos por autoridad para el Régimen Simplificado de Confianza",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos de los artículos 27, apartado C, fracción V del CFF y 113-E de la Ley del ISR, la autoridad fiscal verificará que los contribuyentes que opten por tributar en el régimen establecido en el Título IV, Capítulo II, Sección IV de la referida Ley, cumplen con los requisitos establecidos en dicho régimen."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "En caso de que los citados contribuyentes no se ubiquen en los supuestos para tributar en el Régimen Simplificado de Confianza, la autoridad podrá actualizar sus obligaciones fiscales para ubicarlos en el régimen de los ingresos por actividades empresariales y profesionales o de los ingresos por arrendamiento y en general por otorgar el uso o goce temporal de bienes inmuebles, basándose en la información que obre en su poder."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-E, CFF 27",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-E"
+    },
+    {
+      "law": "CFF",
+      "article": "27"
+    }
+  ]
+}
