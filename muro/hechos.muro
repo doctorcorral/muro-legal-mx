@@ -223,14 +223,26 @@ def ingresos-del-periodo : run Π (+ p : Periodo) → U64 :=
       | mes-2026-01 => toU64 2500000
       | mes-2026-02 => toU64 5000001
 
+-- retención del 113-J: en la historia de juguete no hubo retención (todo de personas físicas)
+def retenido-del-periodo : run Π (+ p : Periodo) → U64 :=
+  λ (+ p : Periodo) → toU64 0
+
+-- días entre el último día del periodo y el pago: enero se pagó el día 17 (último día del plazo),
+-- febrero el día 10
+def dias-del-periodo : run Π (+ p : Periodo) → U64 :=
+  λ (+ p : Periodo) →
+    match p motive (λ _ → U64)
+      | mes-2026-01 => toU64 17
+      | mes-2026-02 => toU64 10
+
 def declarado-del-periodo : run Π (+ p : Periodo) → Resultado :=
-  λ (+ p : Periodo) → isr-mensual-a-pagar (ingresos-del-periodo p)
+  λ (+ p : Periodo) → isr-mensual-a-pagar-neto (ingresos-del-periodo p) (retenido-del-periodo p)
 
 def estatus-del-periodo : run Π (+ p : Periodo) → Estatus :=
   λ (+ p : Periodo) → pagado
 
 def hechos-de : run Π (+ p : Periodo) → HechosMes :=
-  λ (+ p : Periodo) → hechos-mes p (ingresos-del-periodo p) (declarado-del-periodo p) (estatus-del-periodo p)
+  λ (+ p : Periodo) → hechos-mes p (ingresos-del-periodo p) (retenido-del-periodo p) (declarado-del-periodo p) (estatus-del-periodo p) (dias-del-periodo p)
 
 def meses : run Stream Periodo :=
   unfold mes-2026-01 (λ (p : Periodo) → (p, mes-2026-02))
@@ -242,14 +254,23 @@ def historia-meses : run Stream HechosMes :=
 def estatus-pagado : evidence Π (+ p : Periodo) → {estatus-del-periodo p ≡ pagado : Estatus} :=
   λ (+ p : Periodo) → refl
 
-def declarado-igual-tabla : evidence Π (+ p : Periodo) → {declarado-del-periodo p ≡ isr-mensual-a-pagar (ingresos-del-periodo p) : Resultado} :=
+def declarado-igual-tabla : evidence Π (+ p : Periodo) → {declarado-del-periodo p ≡ isr-mensual-a-pagar-neto (ingresos-del-periodo p) (retenido-del-periodo p) : Resultado} :=
   λ (+ p : Periodo) → refl
 
+def en-plazo : evidence Π (+ p : Periodo) → {cumple-plazo-dia-17 (dias-del-periodo p) ≡ true : Bool} :=
+  λ (+ p : Periodo) →
+    match p motive (λ (x : Periodo) → {cumple-plazo-dia-17 (dias-del-periodo x) ≡ true : Bool})
+      | mes-2026-01 => refl
+      | mes-2026-02 => refl
+
+def conforme : evidence Π (+ p : Periodo) → PagoMensualConforme (hechos-de p) :=
+  λ (+ p : Periodo) → (estatus-pagado p, (declarado-igual-tabla p, en-plazo p))
+
 def cumplimiento-historia : evidence CumplimientoMensual historia-meses :=
-  unfold tt (λ (_ : Unit) → ((estatus-pagado mes-2026-01, declarado-igual-tabla mes-2026-01), cumplimiento-historia-cola))
+  unfold tt (λ (_ : Unit) → (conforme mes-2026-01, cumplimiento-historia-cola))
 
 def cumplimiento-historia-cola : evidence CumplimientoMensual (tail historia-meses) :=
-  unfold tt (λ (_ : Unit) → ((estatus-pagado mes-2026-02, declarado-igual-tabla mes-2026-02), cumplimiento-historia-cola))
+  unfold tt (λ (_ : Unit) → (conforme mes-2026-02, cumplimiento-historia-cola))
 
 -- ------------------------------------------------------------------ pruebas cerradas de la tabla (fronteras de tramo)
 -- 25,000.00 pesos = 2,500,000 centavos → 1.00% = 250.00 pesos = 25,000 centavos → ajustado 250.00
@@ -275,6 +296,82 @@ def ajuste-51 : evidence {ajustar-cff-20 (toU64 12351) ≡ valor (toU64 12400) :
 -- (con el addi anterior daba valor 0). El resto 0 no cambia el peso.
 def ajuste-desborde : evidence {ajustar-por-resto (toU64 18446744073709551615) (toU64 51) ≡ desborde : Resultado} := refl
 def ajuste-resto-0 : evidence {ajustar-cff-20 (toU64 12300) ≡ valor (toU64 12300) : Resultado} := refl
+
+-- ------------------------------------------------------------------ redondeo: caso donde la interpretación cambia el peso
+-- 50.50 pesos (5,050 centavos) al 1.00 %: impuesto exacto 0.505 pesos = 50.5 centavos.
+-- INTERPRETACIÓN ACTUAL (a validar con un fiscalista): truncar al centavo (50 centavos) y luego
+-- aplicar el CFF art. 20 párrafo décimo: 1 a 50 centavos bajan, o sea 0.00 pesos.
+def redondeo-sin-ajustar : evidence {isr-mensual-sin-ajustar (toU64 5050) ≡ valor (toU64 50) : Resultado} := refl
+def redondeo-a-pagar-0 : evidence {isr-mensual-a-pagar (toU64 5050) ≡ valor (toU64 0) : Resultado} := refl
+-- La lectura alternativa (redondear primero el medio centavo hacia arriba: 51 centavos) daría 1.00 peso:
+-- el ajustador, aislado, sube 51 centavos a 100. La diferencia es un peso.
+def redondeo-lectura-alternativa : evidence {ajustar-cff-20 (toU64 51) ≡ valor (toU64 100) : Resultado} := refl
+
+-- ------------------------------------------------------------------ retención del 113-J en el pago mensual
+-- Ayuda solo para pruebas: igualdad de Resultado como Bool (permite pruebas negativas).
+def igual-u64 : run Π (+ a : U64) → Π (+ b : U64) → Bool :=
+  λ (+ a : U64) → λ (+ b : U64) →
+    match (eqi a b) motive (λ _ → Bool)
+      | wtrue => true
+      | wfalse => false
+
+def mismo-resultado : run Π (+ a : Resultado) → Π (+ b : Resultado) → Bool :=
+  λ (+ a : Resultado) → λ (+ b : Resultado) →
+    match a motive (λ _ → Bool)
+      | valor x =>
+        (match b motive (λ _ → Bool)
+          | valor y =>
+            (igual-u64 x y)
+          | fuera => false
+          | desborde => false)
+      | fuera =>
+        (match b motive (λ _ → Bool)
+          | valor y => false
+          | fuera => true
+          | desborde => false)
+      | desborde =>
+        (match b motive (λ _ → Bool)
+          | valor y => false
+          | fuera => false
+          | desborde => true)
+
+-- 1.25 % de 100,000.00 pesos = 1,250.00 pesos
+def retencion-esperada : evidence {retencion-113J (toU64 10000000) ≡ valor (toU64 125000) : Resultado} := refl
+-- 100,000.00 pesos caen en 2.00 %: 2,000.00 pesos; menos 1,250.00 de retención: 750.00 a pagar
+def neto-con-retencion : evidence {isr-mensual-a-pagar-neto (toU64 10000000) (toU64 125000) ≡ valor (toU64 75000) : Resultado} := refl
+-- sin retención se paga la tabla completa
+def neto-sin-retencion : evidence {isr-mensual-a-pagar-neto (toU64 10000000) (toU64 0) ≡ valor (toU64 200000) : Resultado} := refl
+-- si la retención supera el impuesto: no hay pago y hay saldo a favor. 25,000.00 pesos: impuesto
+-- 250.00; retención 1.25 % = 312.50; saldo a favor 62.50
+def retencion-sobre-tabla-pago : evidence {isr-mensual-a-pagar-neto (toU64 2500000) (toU64 31250) ≡ valor (toU64 0) : Resultado} := refl
+def retencion-sobre-tabla-saldo : evidence {saldo-a-favor-mensual (toU64 2500000) (toU64 31250) ≡ valor (toU64 6250) : Resultado} := refl
+-- el ajuste va sobre el neto, no sobre el bruto: 83,333.33 pesos, bruto 1,249.99 (124,999 centavos),
+-- retención 999.48; neto 250.51 → sube a 251.00 (25,100). Ajustar el bruto (1,250.00) y restar daría 250.52.
+def ajuste-sobre-neto : evidence {isr-mensual-a-pagar-neto (toU64 8333333) (toU64 99948) ≡ valor (toU64 25100) : Resultado} := refl
+def ajuste-sobre-bruto-difiere : evidence {mismo-resultado (isr-mensual-a-pagar-neto (toU64 8333333) (toU64 99948)) (valor (toU64 25052)) ≡ false : Bool} := refl
+
+-- ------------------------------------------------------------------ PagoMensualConforme: plazo y retención
+-- Mes con retención, pagado el día 17: conforme.
+def mes-neto-17 : run HechosMes :=
+  hechos-mes mes-2026-01 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 17)
+def conforme-neto-17 : evidence PagoMensualConforme mes-neto-17 := (refl, (refl, refl))
+
+-- El mismo mes pagado el día 18: no conforme. El plazo da `false`, y la tercera componente de la
+-- especificación exigiría {false ≡ true}, que no tiene prueba.
+def mes-neto-18 : run HechosMes :=
+  hechos-mes mes-2026-01 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 18)
+def dia-17-cabe : evidence {cumple-plazo-dia-17 (toU64 17) ≡ true : Bool} := refl
+def dia-18-no-cabe : evidence {cumple-plazo-dia-17 (toU64 18) ≡ false : Bool} := refl
+def mes-18-fuera-de-plazo : evidence {cumple-plazo-dia-17 (dias-mes mes-neto-18) ≡ false : Bool} := refl
+-- Pagar dentro del propio mes (0 días) también cabe.
+def dia-0-cabe : evidence {cumple-plazo-dia-17 (toU64 0) ≡ true : Bool} := refl
+
+-- Declarar el impuesto bruto (sin restar la retención): lo que la especificación anterior daba por
+-- conforme. Ahora no lo es: lo declarado difiere del neto exigido.
+def mes-bruto-17 : run HechosMes :=
+  hechos-mes mes-2026-01 (toU64 10000000) (toU64 125000) (valor (toU64 200000)) pagado (toU64 17)
+def bruto-era-la-tabla-sola : evidence {declarado-mes mes-bruto-17 ≡ isr-mensual-a-pagar (ingresos-mes mes-bruto-17) : Resultado} := refl
+def bruto-no-es-el-neto : evidence {mismo-resultado (declarado-mes mes-bruto-17) (isr-mensual-a-pagar-neto (ingresos-mes mes-bruto-17) (retenido-mes mes-bruto-17)) ≡ false : Bool} := refl
 
 -- elegibilidad de juguete: persona física, 1,200,000.00 en el ejercicio anterior
 def elegible-fisica : evidence Elegible-113E fisica := refl
@@ -314,8 +411,8 @@ def hechos-del-periodo : run Π (+ p : Periodo) → HechosMes :=
   λ (+ p : Periodo) → hechos-de p
 
 def cumplimiento-periodos : evidence CumplimientoPeriodos meses :=
-  unfold tt (λ (_ : Unit) → ((estatus-pagado (head meses), declarado-igual-tabla (head meses)), cumplimiento-periodos-cola))
+  unfold tt (λ (_ : Unit) → (conforme (head meses), cumplimiento-periodos-cola))
 
 def cumplimiento-periodos-cola : evidence CumplimientoPeriodos (tail meses) :=
-  unfold tt (λ (_ : Unit) → ((estatus-pagado (head (tail meses)), declarado-igual-tabla (head (tail meses))), cumplimiento-periodos-cola))
+  unfold tt (λ (_ : Unit) → (conforme (head (tail meses)), cumplimiento-periodos-cola))
 

@@ -1,9 +1,12 @@
 -- resico_113E.muro — LISR art. 113-E (RESICO personas físicas), texto vigente en 2026
 -- (incorporado por el decreto DOF 12-11-2021; límite 3,500,000 pesos).
 --
--- spec     : elegibilidad (113-E párrafos 1, 2, 6 y 8) y causas de salida (párrafo 3).
--- run      : tabla mensual (113-E párrafo 5) en centavos y puntos base, con el
---            ajuste de pago del CFF art. 20, párrafo décimo.
+-- spec     : elegibilidad (113-E párrafos 1, 2, 6 y 8: ruta del p1 o ruta del p6) y causas de salida
+--            (párrafo 3, con 113-G y 113-I p1).
+-- run      : tabla mensual (113-E párrafo 5) en centavos y puntos base; retención del 113-J p2
+--            restada antes del ajuste de pago del CFF art. 20, párrafo décimo; plazo del día 17.
+-- No modelado: declaración anual (113-F), corrimiento a día hábil (CFF art. 12), base de CFDI
+-- cobrados sin IVA, calendario de la consecuencia de salida, regla 3.13.9 (bandera 12).
 -- coinducción: ν Historia con forma de flujo (índice Stream HechosMes) y
 --            ν CumplimientoMensual, la obligación mensual del 113-E párrafos 4 y 5.
 --
@@ -252,6 +255,46 @@ def isr-mensual-a-pagar : run Π (+ ingresos : U64) → Resultado :=
       | fuera => fuera
       | desborde => desborde
 
+-- ------------------------------------------------------------------ retención del 113-J
+-- 113-J p1: las personas morales que pagan a quien tributa en esta Sección retienen 1.25 % de los
+-- pagos, sin IVA (125 pb). Aquí se calcula el monto esperado, truncado al centavo (misma
+-- interpretación que la tabla); lo que cuenta en el pago mensual es lo efectivamente retenido,
+-- que es un hecho del mes (comprobante de retención), no este cálculo.
+def retencion-113J : run Π (+ pagos-de-morales : U64) → Resultado :=
+  λ (+ pagos-de-morales : U64) → aplicar (toU64 125) pagos-de-morales
+
+-- 113-J p2: la retención "será considerada en el pago mensual". Se resta del impuesto de la tabla
+-- ANTES del ajuste de pago del CFF art. 20 (el artículo ajusta "para efectuar su pago", es decir,
+-- el neto). Si lo retenido supera el impuesto del mes no hay pago (valor 0) y la diferencia es
+-- saldo a favor (regla 3.13.34 de la RMF permite pedir su devolución), que se expone aparte.
+def isr-mensual-neto-sin-ajustar : run Π (+ ingresos : U64) → Π (retenido : U64) → Resultado :=
+  λ (+ ingresos : U64) → λ (retenido : U64) →
+    match (isr-mensual-sin-ajustar ingresos) motive (λ _ → Resultado)
+      | valor x =>
+        (match (subc x retenido) motive (λ _ → Resultado)
+          | wsome n => valor n
+          | wnone => valor (toU64 0))
+      | fuera => fuera
+      | desborde => desborde
+
+def saldo-a-favor-mensual : run Π (+ ingresos : U64) → Π (retenido : U64) → Resultado :=
+  λ (+ ingresos : U64) → λ (retenido : U64) →
+    match (isr-mensual-sin-ajustar ingresos) motive (λ _ → Resultado)
+      | valor x =>
+        (match (subc retenido x) motive (λ _ → Resultado)
+          | wsome n => valor n
+          | wnone => valor (toU64 0))
+      | fuera => fuera
+      | desborde => desborde
+
+-- Pago mensual a efectuar: (tabla − retención), ajustado al peso (CFF art. 20 párrafo décimo).
+def isr-mensual-a-pagar-neto : run Π (+ ingresos : U64) → Π (retenido : U64) → Resultado :=
+  λ (+ ingresos : U64) → λ (retenido : U64) →
+    match (isr-mensual-neto-sin-ajustar ingresos retenido) motive (λ _ → Resultado)
+      | valor x => ajustar-cff-20 x
+      | fuera => fuera
+      | desborde => desborde
+
 -- ------------------------------------------------------------------ mes y obligación mensual
 data Estatus : Type where
   pagado  : Estatus
@@ -260,33 +303,68 @@ data Estatus : Type where
 data HechosMes : Type where
   hechos-mes : Π (+ periodo : Periodo)
              → Π (+ ingresos : U64)        -- ingresos amparados por CFDI efectivamente cobrados, sin IVA
+             → Π (+ retenido : U64)        -- retención del 113-J efectivamente practicada en el mes (centavos)
              → Π (+ declarado : Resultado) -- impuesto determinado en el pago mensual presentado
              → Π (+ estatus : Estatus)     -- si el pago mensual se presentó
+             → Π (+ dias : U64)            -- días naturales entre el último día del periodo y el pago
              → HechosMes
 
 def ingresos-mes : run Π (+ h : HechosMes) → U64 :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → U64)
-      | hechos-mes p i d e => i
+      | hechos-mes p i r d e t => i
+
+def retenido-mes : run Π (+ h : HechosMes) → U64 :=
+  λ (+ h : HechosMes) →
+    match h motive (λ _ → U64)
+      | hechos-mes p i r d e t => r
 
 def declarado-mes : run Π (+ h : HechosMes) → Resultado :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → Resultado)
-      | hechos-mes p i d e => d
+      | hechos-mes p i r d e t => d
 
 def estatus-mes : run Π (+ h : HechosMes) → Estatus :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → Estatus)
-      | hechos-mes p i d e => e
+      | hechos-mes p i r d e t => e
+
+def dias-mes : run Π (+ h : HechosMes) → U64 :=
+  λ (+ h : HechosMes) →
+    match h motive (λ _ → U64)
+      | hechos-mes p i r d e t => t
+
+-- Plazo: "a más tardar el día 17 del mes inmediato posterior" (113-E p4; 113-G fr. VI). Con `dias`
+-- contados desde el último día del periodo, pagar el día 17 del mes siguiente es dias = 17 (cabe);
+-- el día 18 es dias = 18 (no cabe); pagar dentro del propio mes (dias = 0) cabe.
+-- NO modelado: el corrimiento a día hábil si el 17 es inhábil (CFF art. 12) ni la regla 2.8.3.1 / 3.13.6
+-- de la RMF (ADSC en zonas rurales).
+def plazo-dia-17 : run U64 := toU64 17
+
+def cumple-plazo-dia-17 : run Π (+ dias : U64) → Bool :=
+  λ (+ dias : U64) →
+    match (lei dias (toU64 17)) motive (λ _ → Bool)
+      | wtrue => true
+      | wfalse => false
 
 -- p4: "calcularán y pagarán el impuesto en forma mensual a más tardar el día 17 del mes
 --      inmediato posterior a aquél al que corresponda el pago"
 -- p5: "determinarán los pagos mensuales considerando el total de los ingresos ...
 --      considerando la siguiente tabla"
--- Obligación de cada mes: el pago se presentó (pagado) y lo declarado coincide con la tabla.
+-- 113-J p2: la retención se considera en el pago mensual.
+-- Obligación de cada mes, tres condiciones:
+--   (1) el pago se presentó (estatus pagado);
+--   (2) lo declarado es el impuesto de la tabla menos la retención, ajustado al peso (CFF 20);
+--   (3) se pagó a más tardar el día 17 del mes siguiente.
+-- NO modelado, deliberadamente: la declaración anual de abril (113-E p4, 113-F, 113-G fr. VII; la
+-- regla 3.13.7 de la RMF releva de ella solo por ingresos del RESICO: bandera 4) y el acreditamiento
+-- de pagos mensuales y retenciones en esa anual (113-F p2). Tampoco se verifica que la base sea de
+-- CFDI efectivamente cobrados, sin IVA: `ingresos` es un hecho que se toma como ya cumplido.
 def PagoMensualConforme : spec Π (h : HechosMes) → Type :=
   λ (h : HechosMes) →
-    {estatus-mes h ≡ pagado : Estatus} × {declarado-mes h ≡ isr-mensual-a-pagar (ingresos-mes h) : Resultado}
+    {estatus-mes h ≡ pagado : Estatus}
+    × ({declarado-mes h ≡ isr-mensual-a-pagar-neto (ingresos-mes h) (retenido-mes h) : Resultado}
+       × {cumple-plazo-dia-17 (dias-mes h) ≡ true : Bool})
 
 -- Coinducción: una historia de meses es un flujo (el siguiente mes siempre llega).
 ν Historia (s : Stream HechosMes) : Type where
