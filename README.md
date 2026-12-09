@@ -2,25 +2,29 @@
 
 Formalización del derecho mexicano en [Muro](https://muro-lang.dev), inspirada en la formalización de la ley federal de EE.UU. en Lean de Lexifina.
 
-**Piloto:** Régimen Simplificado de Confianza (RESICO) para personas físicas — LISR arts. 113-E a 113-J, artículos relacionados de la LISR y el CFF, y las reglas 3.13 de la RMF 2026.
+**Piloto:** Régimen Simplificado de Confianza (RESICO) para personas físicas — LISR arts. 113-E a 113-J, artículos relacionados de la LISR y el CFF, la LIF 2026 (art. 25, fracción II) y las reglas 3.13 de la RMF 2026.
 
-**Versión: v1.0, alcance cerrado** (tag `v1.0`). Texto vigente en 2026. Verificado con **Muro 0.27.8**: `muro check muro/hechos.muro` y `muro emit muro/hechos.muro --backend elixir` (el `eqi` sobre campos de constructor se esquiva con `igual-u64`: [murolang/muro#435](https://github.com/murolang/muro/issues/435)). `python3 scripts/verificar_citas.py --md` comprueba las citas.
+**Versión: v1.1** (sobre el tag `v1.0`; el tag lo crea el dueño al fusionar). Texto vigente en 2026. Verificado con **Muro 0.27.8**: `muro check muro/hechos.muro` y `muro emit muro/hechos.muro --backend elixir` (la salida va a la salida estándar; el `eqi` sobre campos de constructor se esquiva con `igual-u64`: [murolang/muro#435](https://github.com/murolang/muro/issues/435)). `python3 scripts/verificar_citas.py --md` comprueba que cada fragmento entre comillas aparece en el corpus. No impide que los puntos suspensivos se coman el sintagma que hay que interpretar.
 
-## Alcance de v1.0
+## Alcance de v1.1
 
-Modelado, con cita verbatim y pruebas `refl` positivas y negativas: elegibilidad del 113-E (p1, p2, p6, p7 reingreso y p8 exclusiones) con los requisitos del 113-H; salida del p3 (113-G, 113-I p1); prohibición del 113-I p3 y exención agropecuaria (p9, p10) como predicados aparte; pago mensual (tabla del p5, retención del 113-J, ajuste del CFF 20); plazo del día 17 con la prórroga del CFF art. 12 sobre un calendario inyectado; y, en un bloque separado de la ley, las reglas 3.13.3 p1, 3.13.9 y 3.13.11 de la RMF 2026.
+Modelado, con cita verbatim y pruebas `refl` positivas y negativas: elegibilidad del 113-E (p1, p2, p6, p7 reingreso y p8 exclusiones) con los requisitos del 113-H; salida del p3 (113-G, 113-I p1); prohibición del 113-I p3 y exención agropecuaria (p9, p10) como predicados aparte, de modo que el pago mensual no exige la tabla del p5 sobre ingresos exentos por el p9; pago mensual (tabla del p5, retención del 113-J, ajuste del CFF 20); plazo del día 17 con la prórroga del CFF art. 12 sobre un calendario inyectado; y, en un bloque separado de la ley del 113-E, la LIF 2026 art. 25 fracción II (la base «solo el excedente» es ley del ejercicio) y las reglas 3.13.3 p1, 3.13.9, 3.13.11, 3.13.24, 3.13.25 y 3.13.26 de la RMF 2026. La 3.13.11 añade el mes y el CFDI, y el pago agropecuario resta el 113-J.
 
-Fuera de alcance: la declaración anual del 113-F y su acreditamiento; el texto de 2027 (tendrá su propio libro); la base de CFDI cobrados sin IVA; el cálculo de la anualización del p2; el mes y el régimen tras la salida; las reglas 3.13.4, 3.13.3 p2 y 3.13.10; los p4, p6 y p7 del CFF 12; y las definiciones externas (art. 90, regímenes preferentes, CFF 32-D, 69-B), que entran como hechos. Razones en `DESIGN.md`, sección 0.
+Fuera de alcance: la declaración anual del 113-F y su acreditamiento; el texto de 2027 (tendrá su propio libro); la base de CFDI cobrados sin IVA; el cálculo de la anualización del p2; el mes y el régimen tras la salida; el conteo de tres omisiones del 113-I p1, que llega decidido; las reglas 3.13.4, 3.13.3 p2, 3.13.9 p3 y 3.13.10; la tasa del impuesto que la regla 3.13.24 manda pagar por la enajenación del activo fijo; los p4, p6 y p7 del CFF 12; y las definiciones externas (art. 90, regímenes preferentes, CFF 32-D, 69-B), que entran como hechos. Razones en `DESIGN.md`, sección 0.
 
-**Interpretaciones abiertas** (para validar con un fiscalista): el truncado al centavo antes del ajuste del CFF 20, la lectura del p6 («únicamente» y la suma contra el límite) y el tramo de la tabla que aplica la regla 3.13.11 al excedente agropecuario. Otras decisiones de lectura, en `DESIGN.md` §2.2.
+**Interpretaciones** (para validar con un fiscalista): el truncado al centavo antes del ajuste del CFF 20 sigue abierto; la lectura del p6 es preferible, no una consecuencia del sintagma aislado, y la hace coherente la regla 3.13.4, que este libro no modela; el tramo con que la regla 3.13.11 grava el excedente agropecuario es preferible y está fijado por una prueba, no por el texto. Otras decisiones de lectura, en `DESIGN.md` §2.2.
 
-- `corpus/` — textos fuente descargados (Cámara de Diputados, DOF, SAT) con `SHA256SUMS`; incluye la Ley Orgánica de la PRODECON (`LOPDC.pdf`), que cita el escrito.
-- `articles/` — artículos y reglas extraídos verbatim en JSON (incluye `CFF/12.json`, cómputo de plazos, y `CFF/20.json`, redondeo de pago). Los artículos con reformas que rigen desde 2027 llevan `status: consolidado_con_reformas_vigentes_desde_2027-01-01`.
-- `graph/` — grafo de referencias (`graph.json`) y banderas (`flags.json`: 12 entradas, 11 activas y la 10 retirada como falso positivo; `flags_auto.json`).
-- `muro/` — `resico_113E.muro` (elegibilidad con 113-H y reingreso, salida, 113-I p3, agropecuarios, tabla mensual, retención, plazo con el CFF art. 12, obligación mensual coinductiva y, aparte, las reglas 3.13.3, 3.13.9 y 3.13.11 de la RMF) y `hechos.muro` (34 personas de juguete, cinco periodos con calendario real de 2026 y 127 pruebas). `muro/emitidos/` tiene el Elixir emitido y `comprobar.exs`, que lo ejecuta.
-- `scripts/` — parser y build (`cd scripts && python3 build.py`); `verificar_citas.py` (cada cita del código y de DESIGN contra `corpus/`); `gen_personas.py` y `gen_calendario.py` (bloques generados de `hechos.muro`); `agregar_cff12.py` y `agregar_cff20.py`.
+## Cambios desde v1.0
+
+Las revisiones `review/REVISION_CLOUD_V1.md` y `review/AUDITORIA_AFIRMACIONES.md` están aplicadas. Entra la LIF 2026 y se cierra la base del excedente agropecuario. `PagoMensualConforme` acepta la declaración en ceros del exclusivo exento. El pago de la regla 3.13.11 resta la retención del 113-J. Las reglas 3.13.24, 3.13.25 y 3.13.26 están en el bloque de reglas y en `flags.json`, que no es un inventario cerrado. El detalle y lo que no se aplicó están en `DESIGN.md`, sección 8.
+
+- `corpus/` — textos fuente descargados (Cámara de Diputados, DOF, SAT) con `SHA256SUMS`; incluye la LIF 2026 y la Ley Orgánica de la PRODECON (`LOPDC.pdf`), que cita el escrito.
+- `articles/` — artículos y reglas extraídos verbatim en JSON (incluye `LIF2026/25.json`, `CFF/12.json` y `CFF/20.json`). Los artículos con reformas que rigen desde 2027 llevan `status: consolidado_con_reformas_vigentes_desde_2027-01-01`.
+- `graph/` — grafo de referencias (`graph.json`: 210 nodos y 469 aristas; la cita de la regla 3.13.11 a la LIF art. 25 queda en `ok`) y banderas (`flags.json`: 15 entradas, 14 activas y la 10 retirada como falso positivo; no es un inventario cerrado; `flags_auto.json`).
+- `muro/` — `resico_113E.muro` y `hechos.muro` (41 personas de juguete, cinco periodos de 2026, un calendario sintético para la prórroga repetida del viernes, y 174 pruebas). `muro/emitidos/` tiene el Elixir emitido y `comprobar.exs`, que lo ejecuta (89 comprobaciones).
+- `scripts/` — parser y build (`cd scripts && python3 build.py`); `verificar_citas.py`; `gen_personas.py` y `gen_calendario.py`; `agregar_cff12.py` y `agregar_cff20.py`; `flags_manual.py`.
 - `DESIGN.md` — enfoque de codificación.
 - `difusion/` — borradores (artículo, hilo de X, escrito para PRODECON).
-- `review/` — revisión escéptica del piloto (`REVISION_GROK_XHIGH.md`) y el prompt con que se pidió (`PROMPT.md`).
+- `review/` — revisión escéptica previa (`REVISION_GROK_XHIGH.md`) y las dos revisiones de v1.0 (`REVISION_CLOUD_V1.md`, `AUDITORIA_AFIRMACIONES.md`), con sus prompts.
 
-Las banderas son observaciones formales armadas con un script de búsqueda dirigida; no todas son contradicciones y todas requieren revisión de un especialista fiscal.
+Las banderas son observaciones formales armadas con un script de búsqueda dirigida; no todas son contradicciones, no son la lista cerrada de tensiones del capítulo, y todas requieren revisión de un especialista fiscal.

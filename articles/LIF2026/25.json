@@ -1,0 +1,419 @@
+{
+  "id": "LIF:25",
+  "law": "LIF",
+  "article": "25",
+  "ejercicio": "2026",
+  "level": 0,
+  "status": "vigente",
+  "source": "corpus/doc_txt/LIF2026.txt (de corpus/LIF2026.doc, Cámara de Diputados; publicación original DOF 07-11-2025, corpus/reformas/LIF2026_orig_07nov25.pdf), línea 583",
+  "vigencia_nota": "Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2026. El encabezado del texto de la Cámara dice «TEXTO VIGENTE a partir del 01-01-2026». Nueva Ley publicada en el DOF el 7 de noviembre de 2025. La fracción II se cotejó, carácter por carácter salvo espacios, con el decreto original de esa fecha.",
+  "paragraph_count": 34,
+  "fracciones": [
+    "fI",
+    "fII",
+    "fIII",
+    "fIV",
+    "fIX",
+    "fV",
+    "fVI",
+    "fVII",
+    "fVIII",
+    "fX",
+    "fXI",
+    "fXII",
+    "fXIII",
+    "fXIV"
+  ],
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del impuesto sobre la renta y del impuesto al valor agregado, se estará a lo siguiente:",
+      "line": 583
+    },
+    {
+      "id": "fI",
+      "kind": "fraccion",
+      "text": "Para los efectos de los artículos 82, fracción IV, de la Ley del Impuesto sobre la Renta y 138 de su Reglamento, se considera que las organizaciones civiles y fideicomisos autorizados para recibir donativos deducibles en los términos de dicha ley, cumplen con el objeto social autorizado para estos efectos, cuando otorguen donativos a organizaciones civiles o fideicomisos que no cuenten con autorización para recibir donativos de conformidad con la Ley del Impuesto sobre la Renta y cuyo objeto exclusivo sea realizar labores de rescate y reconstrucción en casos de desastres naturales, siempre que se cumpla con los siguientes requisitos:",
+      "line": 584
+    },
+    {
+      "id": "fI.ia",
+      "kind": "inciso",
+      "text": "Tratándose de las organizaciones civiles y fideicomisos autorizados para recibir donativos, se deberá cumplir con lo siguiente:",
+      "line": 585
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "1. Contar con autorización vigente para recibir donativos al menos durante los 5 años previos al momento en que se realice la donación, y que durante ese periodo la autorización correspondiente no haya sido revocada o no renovada.",
+      "line": 586
+    },
+    {
+      "id": "p3",
+      "kind": "parrafo",
+      "text": "2. Haber obtenido ingresos en el ejercicio inmediato anterior cuando menos de 5 millones de pesos.",
+      "line": 587
+    },
+    {
+      "id": "p4",
+      "kind": "parrafo",
+      "text": "3. Auditar sus estados financieros.",
+      "line": 588
+    },
+    {
+      "id": "p5",
+      "kind": "parrafo",
+      "text": "4. Presentar un informe respecto de los donativos que se otorguen a organizaciones o fideicomisos que no tengan el carácter de donatarias autorizadas que se dediquen a realizar labores de rescate y reconstrucción ocasionados por desastres naturales.",
+      "line": 589
+    },
+    {
+      "id": "p6",
+      "kind": "parrafo",
+      "text": "5. No otorgar donativos a partidos políticos, sindicatos, instituciones religiosas o de gobierno.",
+      "line": 590
+    },
+    {
+      "id": "p7",
+      "kind": "parrafo",
+      "text": "6. Presentar un listado con el nombre, denominación o razón social y Registro Federal de Contribuyentes de las organizaciones civiles o fideicomisos que no cuenten con la autorización para recibir donativos a las cuales se les otorgó el donativo.",
+      "line": 591
+    },
+    {
+      "id": "p7.ib",
+      "kind": "inciso",
+      "text": "Tratándose de las organizaciones civiles y fideicomisos que no cuenten con autorización para recibir donativos, a que se refiere el párrafo primero de esta fracción, deberán cumplir con lo siguiente:",
+      "line": 592
+    },
+    {
+      "id": "p8",
+      "kind": "parrafo",
+      "text": "1. Estar inscritas en el Registro Federal de Contribuyentes.",
+      "line": 593
+    },
+    {
+      "id": "p9",
+      "kind": "parrafo",
+      "text": "2. Comprobar que han efectuado operaciones de atención de desastres, emergencias o contingencias por lo menos durante 3 años anteriores a la fecha de recepción del donativo.",
+      "line": 594
+    },
+    {
+      "id": "p10",
+      "kind": "parrafo",
+      "text": "3. No haber sido donataria autorizada a la que se le haya revocado o no renovado la autorización.",
+      "line": 595
+    },
+    {
+      "id": "p11",
+      "kind": "parrafo",
+      "text": "4. Ubicarse en alguno de los municipios o en las demarcaciones territoriales de la Ciudad de México, de las zonas afectadas por el desastre natural de que se trate.",
+      "line": 596
+    },
+    {
+      "id": "p12",
+      "kind": "parrafo",
+      "text": "5. Presentar un informe ante el Servicio de Administración Tributaria, en el que se detalle el uso y destino de los bienes o recursos recibidos, incluyendo una relación de los folios de los Comprobantes Fiscales Digitales por Internet y la documentación con la que compruebe la realización de las operaciones que amparan dichos comprobantes.",
+      "line": 597
+    },
+    {
+      "id": "p13",
+      "kind": "parrafo",
+      "text": "6. Devolver los remanentes de los recursos recibidos no utilizados para el fin que fueron otorgados a la donataria autorizada.",
+      "line": 598
+    },
+    {
+      "id": "p14",
+      "kind": "parrafo",
+      "text": "7. Hacer pública la información de los donativos recibidos en su página de Internet o, en caso de no contar con una, en la página de la donataria autorizada.",
+      "line": 599
+    },
+    {
+      "id": "p15",
+      "kind": "parrafo",
+      "text": "El Servicio de Administración Tributaria podrá emitir las reglas de carácter general para la aplicación de esta fracción;",
+      "line": 600
+    },
+    {
+      "id": "fII",
+      "kind": "fraccion",
+      "text": "Para los efectos del artículo 113-E, noveno párrafo, de la Ley del Impuesto sobre la Renta, las personas físicas que se dediquen exclusivamente a las actividades agrícolas, ganaderas, silvícolas o pesqueras, que tributen conforme a la Sección IV del Capítulo II del Título IV de la Ley del Impuesto sobre la Renta, cuyos ingresos en el ejercicio excedan de 900 mil pesos efectivamente cobrados, deben pagar el impuesto sobre la renta conforme a dicha Sección únicamente por el monto que exceda de dicho límite;",
+      "line": 601
+    },
+    {
+      "id": "fIII",
+      "kind": "fraccion",
+      "text": "En sustitución de los montos totales de los estímulos y de los montos a distribuir por persona contribuyente o proyecto de inversión a que se refieren los artículos 189, párrafo quinto, fracciones II, párrafo primero y III, y 190, párrafo cuarto, fracción II, de la Ley del Impuesto sobre la Renta, se aplicarán los siguientes:",
+      "line": 602
+    },
+    {
+      "id": "fIII.ia",
+      "kind": "inciso",
+      "text": "750 millones de pesos como monto total a distribuir entre los proyectos de inversión en la producción cinematográfica nacional, sin que exceda de 25 millones de pesos por cada persona contribuyente o proyecto de inversión;",
+      "line": 603
+    },
+    {
+      "id": "fIII.ib",
+      "kind": "inciso",
+      "text": "65 millones de pesos como monto total a distribuir entre los proyectos de inversión en la distribución de películas cinematográficas nacionales, sin que exceda de 3 millones de pesos por cada persona contribuyente o proyecto de inversión, y",
+      "line": 604
+    },
+    {
+      "id": "fIII.ic",
+      "kind": "inciso",
+      "text": "250 millones de pesos para los proyectos de inversión en la producción teatral nacional; en la edición y publicación de obras literarias nacionales; de artes visuales; danza; música en los campos específicos de dirección de orquesta, ejecución instrumental y vocal de la música de concierto, y jazz;",
+      "line": 605
+    },
+    {
+      "id": "fIV",
+      "kind": "fraccion",
+      "text": "Para efectos de lo dispuesto en el artículo 28 de la Ley del Impuesto sobre la Renta y Décimo Transitorio de la Ley de Protección al Ahorro Bancario, no serán deducibles las tres cuartas partes de las cuotas pagadas por las instituciones de banca múltiple, en términos del Título Segundo, Capítulo III, de la Ley de Protección al Ahorro Bancario;",
+      "line": 606
+    },
+    {
+      "id": "fV",
+      "kind": "fraccion",
+      "text": "En sustitución de lo dispuesto en el artículo 27, fracción XV, de la Ley del Impuesto sobre la Renta, las instituciones de crédito estarán a lo siguiente:",
+      "line": 607
+    },
+    {
+      "id": "fV.ia",
+      "kind": "inciso",
+      "text": "Que en el caso de pérdidas por créditos incobrables, estas se consideren realizadas en el mes en el que se consuma el plazo de prescripción, que corresponda, o antes si fuera notoria la imposibilidad práctica de cobro.",
+      "line": 608
+    },
+    {
+      "id": "fV.ib",
+      "kind": "inciso",
+      "text": "Para efectos de esta fracción, se considera que existe notoria imposibilidad práctica de cobro, entre otros, en los siguientes casos:",
+      "line": 609
+    },
+    {
+      "id": "p16",
+      "kind": "parrafo",
+      "text": "1. Tratándose de créditos cuya suerte principal al día de su vencimiento no exceda de treinta mil unidades de inversión, cuando en el plazo de un año contado a partir de que incurra en mora, no se hubiera logrado su cobro. En este caso, se considerarán incobrables en el mes en que se cumpla un año de haber incurrido en mora.",
+      "line": 610
+    },
+    {
+      "id": "p17",
+      "kind": "parrafo",
+      "text": "Cuando se tengan dos o más créditos con una misma persona física o moral de los señalados en el párrafo anterior, se deberá sumar la totalidad de los créditos otorgados para determinar si estos no exceden del monto a que se refiere dicho párrafo.",
+      "line": 611
+    },
+    {
+      "id": "p18",
+      "kind": "parrafo",
+      "text": "Lo dispuesto en este numeral será aplicable cuando la persona deudora del crédito de que se trate sea contribuyente que realiza actividades empresariales y la persona acreedora informe por escrito a la deudora de que se trate, que efectuará la deducción del crédito incobrable, a fin de que la deudora acumule el ingreso derivado de la deuda no cubierta en los términos de la Ley del Impuesto sobre la Renta. Las instituciones de crédito que apliquen lo dispuesto en este párrafo, deberán informar a más tardar el 15 de febrero de 2027 de los créditos incobrables que dedujeron en los términos de este párrafo en el ejercicio fiscal de 2026;",
+      "line": 612
+    },
+    {
+      "id": "p19",
+      "kind": "parrafo",
+      "text": "2. Tratándose de créditos cuya suerte principal al día de su vencimiento sea mayor a treinta mil unidades de inversión, cuando la persona acreedora obtenga resolución definitiva emitida por la autoridad competente, con la que demuestre haber agotado las gestiones de cobro o, en su caso, que fue imposible la ejecución de la resolución favorable y, además, se cumpla con lo establecido en el párrafo final del numeral anterior, y",
+      "line": 613
+    },
+    {
+      "id": "p20",
+      "kind": "parrafo",
+      "text": "3. Se compruebe que la persona deudora ha sido declarada en quiebra o concurso. En el primer supuesto, debe existir sentencia que declare concluida la quiebra por pago concursal o por falta de activos.",
+      "line": 614
+    },
+    {
+      "id": "p21",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 44 de la Ley del Impuesto sobre la Renta, las instituciones de crédito que deduzcan créditos por incobrables, los deberán considerar cancelados a más tardar en el mes de junio de 2026.",
+      "line": 615
+    },
+    {
+      "id": "p22",
+      "kind": "parrafo",
+      "text": "Tratándose de cuentas por cobrar que tengan una garantía hipotecaria, solamente será deducible el 50 por ciento del monto cuando se den los supuestos a que se refiere el numeral 2 del inciso b) de esta fracción. Cuando la persona deudora efectúe el pago del adeudo o se haga la aplicación del importe del remate a cubrir el adeudo, se hará la deducción del saldo de la cuenta por cobrar o en su caso la acumulación del importe recuperado;",
+      "line": 616
+    },
+    {
+      "id": "fVI",
+      "kind": "fraccion",
+      "text": "Las personas morales residentes en México o residentes en el extranjero con o sin establecimiento permanente en el país, así como las entidades o figuras jurídicas extranjeras que proporcionen, de manera directa o indirecta, el uso de plataformas tecnológicas, aplicaciones informáticas y similares, en sustitución de la tasa de retención a que se refiere el artículo 113-A, párrafo tercero, fracción III, de la Ley del Impuesto sobre la Renta, aplicarán la tasa del 2.5 por ciento.",
+      "line": 617
+    },
+    {
+      "id": "p23",
+      "kind": "parrafo",
+      "text": "Las personas morales que obtengan ingresos por concepto de enajenación de bienes y prestación de servicios a través de las plataformas a que se refiere el párrafo anterior, pagarán el impuesto sobre la renta por dichos ingresos, mediante retención que efectuarán los citados medios, aplicando una tasa del 2.5 por ciento sin deducción alguna. El impuesto retenido y pagado conforme a este párrafo podrá acreditarse contra el impuesto sobre la renta que corresponda pagar en los pagos provisionales o en la declaración del ejercicio.",
+      "line": 618
+    },
+    {
+      "id": "p24",
+      "kind": "parrafo",
+      "text": "Las personas morales a que se refiere el párrafo anterior deberán proporcionar su clave en el Registro Federal de Contribuyentes a las plataformas tecnológicas, aplicaciones informáticas y similares. En caso de no proporcionarla se les aplicará la tasa de retención del 20 por ciento en sustitución de la tasa del 2.5 por ciento.",
+      "line": 619
+    },
+    {
+      "id": "p25",
+      "kind": "parrafo",
+      "text": "Cuando las plataformas a que se refiere el párrafo primero de esta fracción realicen las retenciones a las personas morales a que se refiere el párrafo segundo de esta fracción, deberán cumplir con lo dispuesto en el artículo 113-C, fracciones II, III, IV, párrafo primero y V, de la Ley del Impuesto sobre la Renta, respecto de las operaciones realizadas por las citadas personas morales;",
+      "line": 620
+    },
+    {
+      "id": "fVII",
+      "kind": "fraccion",
+      "text": "Para efectos del artículo 27, fracción XX, de la Ley del Impuesto sobre la Renta, serán deducibles los libros que por deterioro u otras causas no imputables a la persona contribuyente hubieran perdido su valor, siempre que se deduzcan de los inventarios durante el ejercicio en que esto ocurra, y antes de llevar a cabo su destrucción, se ofrezcan en donación a las personas a que se refiere la fracción I, inciso a), del citado artículo, así como a las personas morales autorizadas para recibir donativos deducibles conforme a la Ley del Impuesto sobre la Renta, cuyo objeto sea la promoción y el fomento educativo, cultural, artístico, científico y tecnológico, la promoción y difusión de la literatura, la instauración y establecimiento de bibliotecas, así como el apoyo a las actividades de educación e investigación artísticas.",
+      "line": 621
+    },
+    {
+      "id": "p26",
+      "kind": "parrafo",
+      "text": "Se considera libro lo señalado en el artículo 2 de la Ley de Fomento para la Lectura y el Libro;",
+      "line": 622
+    },
+    {
+      "id": "fVIII",
+      "kind": "fraccion",
+      "text": "Para los efectos de los artículos 16, 18, fracción IX, 81, 134, 135 y 166, párrafo séptimo, fracción V, de la Ley del Impuesto sobre la Renta y 1o.-A de la Ley del Impuesto al Valor Agregado, las instituciones de financiamiento colectivo a que se refiere la Ley para Regular las Instituciones de Tecnología Financiera, a través de las que se realicen operaciones de financiamiento a que se refiere el artículo 16 de dicha ley, que den lugar al pago de intereses, deberán cumplir con lo siguiente:",
+      "line": 623
+    },
+    {
+      "id": "fVIII.ia",
+      "kind": "inciso",
+      "text": "Retener y enterar el impuesto sobre la renta, aplicando la tasa del 20 por ciento sobre el monto de los intereses nominales pagados a las personas físicas y morales de los Títulos II y III de la Ley del Impuesto sobre la Renta, que aportaron los recursos para las operaciones de financiamiento.",
+      "line": 624
+    },
+    {
+      "id": "p27",
+      "kind": "parrafo",
+      "text": "Cuando los intereses sean pagados a residentes en el extranjero, la tasa de retención del impuesto será la establecida en el artículo 166, párrafo séptimo, fracción V, de la Ley del Impuesto sobre la Renta. En este supuesto la retención se considerará como pago definitivo.",
+      "line": 625
+    },
+    {
+      "id": "p28",
+      "kind": "parrafo",
+      "text": "Asimismo, deberán proporcionar la información respecto de los intereses pagados, conforme a lo dispuesto en el artículo 55 de la Ley del Impuesto sobre la Renta.",
+      "line": 626
+    },
+    {
+      "id": "p29",
+      "kind": "parrafo",
+      "text": "La retención a que se refiere este inciso se enterará ante las oficinas autorizadas, a más tardar el día 17 del mes inmediato siguiente a aquel al que corresponda;",
+      "line": 627
+    },
+    {
+      "id": "p29.ib",
+      "kind": "inciso",
+      "text": "Retener a las personas que reciban el pago de intereses y enterar, el impuesto al valor agregado que corresponda a dichos pagos, sustituyéndolas en la obligación de pago y entero del mencionado impuesto. Dicha retención deberá efectuarse aplicando la tasa del 16 por ciento sobre el valor nominal de los intereses devengados.",
+      "line": 628
+    },
+    {
+      "id": "p30",
+      "kind": "parrafo",
+      "text": "Las instituciones de financiamiento colectivo efectuarán la retención del impuesto en el momento en el que paguen el interés a la persona que los cobre, el cual se enterará mediante declaración que se presentará en las oficinas autorizadas, conjuntamente con el pago del impuesto al valor agregado correspondiente al mes en el cual se efectúe la retención o, en su defecto, a más tardar el día 17 del mes siguiente a aquel en el que hubiese efectuado la retención, sin que contra el entero de la retención pueda realizarse acreditamiento, compensación o disminución alguna.",
+      "line": 629
+    },
+    {
+      "id": "p31",
+      "kind": "parrafo",
+      "text": "El impuesto retenido conforme a este inciso se considerará acreditable para la persona física o moral que pague los intereses, conforme al artículo 5o., fracción IV, de la Ley del Impuesto al Valor Agregado, siempre que se cumpla con los demás requisitos previstos en la citada ley.",
+      "line": 630
+    },
+    {
+      "id": "p32",
+      "kind": "parrafo",
+      "text": "Cuando se trate del pago de intereses de personas morales a personas físicas, dichas personas morales no estarán obligadas a cumplir con lo dispuesto en el artículo 1o.-A, fracción II, inciso a), de la Ley del Impuesto al Valor Agregado, siempre que por dichos pagos se efectúe la retención del impuesto en términos de este inciso, y",
+      "line": 631
+    },
+    {
+      "id": "p32.ic",
+      "kind": "inciso",
+      "text": "Expedir los comprobantes fiscales a las personas a quienes les retengan el impuesto sobre la renta y el impuesto al valor agregado, en los que se señale el monto de los intereses pagados y las retenciones efectuadas, a más tardar dentro de los 5 días siguientes al mes en el que se efectuó la retención;",
+      "line": 632
+    },
+    {
+      "id": "fIX",
+      "kind": "fraccion",
+      "text": "Los residentes en el extranjero sin establecimiento en México y los residentes en el país que proporcionen los servicios digitales a que se refiere el artículo 18-B, fracción II, de la Ley del Impuesto al Valor Agregado, cuando cobren el precio y el impuesto al valor agregado correspondiente a las operaciones de intermediación por cuenta de la persona enajenante de bienes, prestadora del servicio u otorgante del uso o goce temporal de bienes, en adición a las obligaciones establecidas en el artículo 18-J de dicha ley, deberán:",
+      "line": 633
+    },
+    {
+      "id": "fIX.ia",
+      "kind": "inciso",
+      "text": "Retener a las personas morales que enajenen bienes, presten servicios o concedan el uso o goce temporal de bienes, el impuesto al valor agregado, en términos de lo previsto en el artículo 18-J, fracción II, inciso a), párrafo primero, de la Ley del Impuesto al Valor Agregado;",
+      "line": 634
+    },
+    {
+      "id": "fIX.ib",
+      "kind": "inciso",
+      "text": "Retener el 100 por ciento del impuesto al valor agregado cobrado, tratándose de residentes en el extranjero sin establecimiento en México, que enajenen bienes en territorio nacional en términos del artículo 10 de la Ley del Impuesto al Valor Agregado;",
+      "line": 635
+    },
+    {
+      "id": "fIX.ic",
+      "kind": "inciso",
+      "text": "Retener el 100 por ciento del impuesto al valor agregado cobrado, tratándose de personas enajenantes de bienes, prestadoras de servicios u otorgantes del uso o goce temporal de bienes, cuando depositen los montos de las operaciones realizadas en cuentas bancarias o de depósito ubicadas en el extranjero;",
+      "line": 636
+    },
+    {
+      "id": "fIX.id",
+      "kind": "inciso",
+      "text": "Enterar la retención y expedir a cada persona a que se refieren los incisos a), b) y c) de la presente fracción, el comprobante fiscal digital por Internet de Retenciones e información de pagos, de conformidad con lo dispuesto en el artículo 18-J, fracción II, incisos b) y c), de la Ley del Impuesto al Valor Agregado, y",
+      "line": 637
+    },
+    {
+      "id": "fIX.ie",
+      "kind": "inciso",
+      "text": "Proporcionar la información de las personas a que se refieren los incisos a), b) y c) de la presente fracción, en términos de lo establecido en el artículo 18-J, fracción III, de la Ley del Impuesto al Valor Agregado, según corresponda.",
+      "line": 638
+    },
+    {
+      "id": "p33",
+      "kind": "parrafo",
+      "text": "Tratándose de los residentes en el extranjero sin establecimiento en México, además de lo previsto en el párrafo anterior, se deberá recabar y proporcionar la información relacionada con la identificación de dichas personas y de las operaciones celebradas con su intermediación, de conformidad con las reglas de carácter general que para tales efectos establezca el Servicio de Administración Tributaria;",
+      "line": 639
+    },
+    {
+      "id": "fX",
+      "kind": "fraccion",
+      "text": "Para efectos de los artículos 54, párrafo primero, y 135, de la Ley del Impuesto sobre la Renta, las instituciones que componen el sistema financiero que intervengan como intermediarias en operaciones de préstamo de títulos o valores, por las cuales no se considere que existe enajenación de bienes de conformidad con el artículo 14-A del Código Fiscal de la Federación y las reglas de carácter general emitidas por el Servicio de Administración Tributaria, en sustitución de la tasa establecida en el artículo 24 de esta Ley, aplicable sobre el monto del capital que dé lugar al pago de los intereses, efectuarán la retención y entero del impuesto a que se refieren dichos artículos, como pago provisional, aplicando la tasa del 9 por ciento sobre el monto de los intereses nominales definidos como premio convenido;",
+      "line": 640
+    },
+    {
+      "id": "fXI",
+      "kind": "fraccion",
+      "text": "Para efectos del artículo 87, párrafos quinto, sexto y décimo tercero, de la Ley del Impuesto sobre la Renta, los fondos de inversión en instrumentos de deuda y los fondos de inversión de renta variable que realicen operaciones de préstamo de títulos o valores en los términos de la fracción anterior, excluirán del cálculo del impuesto diario los intereses definidos como premio convenido, debiendo efectuar la retención del impuesto correspondiente a sus integrantes o accionistas por dichos intereses de conformidad con la fracción anterior y enterar el impuesto mensualmente, a más tardar el día 17 del mes siguiente al mes en que se devenguen dichos intereses;",
+      "line": 641
+    },
+    {
+      "id": "fXII",
+      "kind": "fraccion",
+      "text": "Para efectos de lo establecido en el artículo 205 de la Ley del Impuesto sobre la Renta, también se aplicará lo siguiente:",
+      "line": 642
+    },
+    {
+      "id": "fXII.ia",
+      "kind": "inciso",
+      "text": "La persona administradora de la figura jurídica extranjera podrá ser residente fiscal en México. En cuyo caso, dicha figura jurídica extranjera conservará la transparencia fiscal, y",
+      "line": 643
+    },
+    {
+      "id": "fXII.ib",
+      "kind": "inciso",
+      "text": "Tratándose de sociedades de inversión especializadas de fondos para el retiro, que sean integrantes o miembros de las figuras jurídicas extranjeras, podrán no aplicar lo dispuesto en la fracción VI de dicho artículo. Para estos efectos, las figuras jurídicas extranjeras conservarán la transparencia fiscal;",
+      "line": 644
+    },
+    {
+      "id": "fXIII",
+      "kind": "fraccion",
+      "text": "Para efectos del artículo 2o.-A, primer párrafo, fracción I, inciso j) de la Ley del Impuesto al Valor Agregado, se aplicará la tasa del 0 por ciento del impuesto al valor agregado a la enajenación de calzones y discos menstruales, reutilizables y desechables, para la gestión menstrual, y",
+      "line": 645
+    },
+    {
+      "id": "fXIV",
+      "kind": "fraccion",
+      "text": "Para los efectos de los artículos 1o. y 4o., de la Ley del Impuesto al Valor Agregado, no será acreditable el impuesto al valor agregado trasladado en la adquisición de bienes o prestación de servicios recibidos, ni el propio pagado en la importación, cuando dichos bienes o servicios se destinen para dar cumplimiento al contrato de seguro, y la indemnización consista en el resarcimiento de daños o la reposición del bien siniestrado, a través de terceros, conforme a la Ley Sobre el Contrato de Seguro.",
+      "line": 646
+    },
+    {
+      "id": "p34",
+      "kind": "parrafo",
+      "text": "El Servicio de Administración Tributaria podrá emitir las reglas de carácter general para la aplicación de este artículo.",
+      "line": 647
+    }
+  ]
+}

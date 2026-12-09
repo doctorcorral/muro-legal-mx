@@ -28,10 +28,10 @@ def limite-ingresos-centavos : run U64 := toU64 350000000
 ```
 
 ```
-def PagoMensualConforme : spec Π (h : HechosMes) → Type :=
-  λ (h : HechosMes) →
+def PagoMensualConforme : spec Π (c : Persona) → Π (h : HechosMes) → Type :=
+  λ (c : Persona) → λ (h : HechosMes) →
     {estatus-mes h ≡ pagado : Estatus}
-    × ({declarado-mes h ≡ isr-mensual-a-pagar-neto (ingresos-mes h) (retenido-mes h) : Resultado}
+    × ({declarado-mes h ≡ impuesto-mensual-debido c (ingresos-mes h) (retenido-mes h) : Resultado}
        × {cumple-plazo-113E-p4 h ≡ true : Bool})
 
 -- Coinducción: una historia de meses es un flujo (el siguiente mes siempre llega).
@@ -39,8 +39,9 @@ def PagoMensualConforme : spec Π (h : HechosMes) → Type :=
   uncons : Historia s → HechosMes × Historia (tail s)
 
 -- La obligación persiste: se cumple en el mes actual y sigue en los meses siguientes.
-ν CumplimientoMensual (s : Stream HechosMes) : Type where
-  uncons : CumplimientoMensual s → PagoMensualConforme (head s) × CumplimientoMensual (tail s)
+-- `c` es el contribuyente de toda la historia: el p9 se lee en él, no en el mes suelto.
+ν CumplimientoMensual (c : Persona) (s : Stream HechosMes) : Type where
+  uncons : CumplimientoMensual c s → PagoMensualConforme c (head s) × CumplimientoMensual c (tail s)
 ```
 
 El modelo (`resico_113E.muro`) declara como parámetros los hechos del contribuyente, así que se verifica a través de `hechos.muro`, que los suministra con datos de ejemplo: `muro check muro/hechos.muro` con Muro v0.27.8 responde "All terms check." (el archivo de la norma, solo, no pasa porque cada `param` lo suministra un archivo que lo importa).
@@ -52,18 +53,19 @@ Empecé por el RESICO de personas físicas, que es acotado y muy usado. El corpu
 - LISR, texto consolidado con última reforma DOF 13-11-2026 (en vigor el 1 de enero de 2027), y el decreto de 2021 que rige la Sección IV entre 2022 y 2026.
 - CFF, última reforma DOF 09-04-2026.
 - RMF 2026 (DOF 28-12-2025), capítulo 3.13.
+- LIF para el Ejercicio Fiscal de 2026 (DOF 07-11-2025), artículo 25.
 
-Con eso se construyó un grafo de 208 nodos y 469 referencias. Sobre él, un script de búsqueda dirigida (`scripts/flags_manual.py`) arma las banderas: 11 observaciones, cada una con cita textual y línea de la fuente oficial. No todas son contradicciones: varias son notas de vigencia o de estructura. Estos son cinco.
+Con eso se construyó un grafo de 210 nodos y 469 referencias. Sobre él, un script de búsqueda dirigida (`scripts/flags_manual.py`) arma las banderas: 14 observaciones activas, de 15 entradas (la 10 está retirada), cada una con cita textual y línea de la fuente oficial. No es un inventario cerrado. No todas son contradicciones: varias son notas de vigencia o de estructura. Estos son cinco.
 
 ## Cinco hallazgos
 
 **1. Cancelación del CFDI global.** El artículo 113-G, fracción V, segundo párrafo, de la LISR dice que el comprobante global "sólo podrá ser cancelado en el mes en que se emitió". La regla 3.13.29 de la RMF 2026 permite cancelarlo "a más tardar el último día del mes de abril correspondiente al ejercicio fiscal siguiente". La regla favorece al contribuyente y se funda además en el cuarto párrafo del artículo 29-A del CFF, que permite cancelar hasta el mes de la declaración anual (con aceptación de quien recibe el comprobante); pero se aparta del «sólo» que fija la LISR. La propia ley faculta al SAT a establecer por reglas «la forma y los medios» de la cancelación; es discutible que eso alcance al plazo.
 
-**2. La declaración anual.** El artículo 113-F dice que los contribuyentes del RESICO "están obligados a presentar su declaración anual en el mes de abril del año siguiente", y el 113-G, fracción VII, lo repite como obligación. La regla 3.13.7 considera definitivo el pago mensual, "por lo que quedarán relevados de presentar la declaración anual", pero solo "por los ingresos que correspondan al Régimen Simplificado de Confianza" (no por salarios o intereses), y los copropietarios de las reglas 3.13.20 y 3.13.21 pueden optar por presentarla. Es una simplificación razonable, pero una regla dispensa una obligación legal; además, el artículo 113-I, primer párrafo, saca del régimen a los contribuyentes que "no presenten su declaración anual", así que quien sigue la regla queda, en una lectura literal de la ley, en ese supuesto.
+**2. La declaración anual.** El artículo 113-F dice que los contribuyentes del RESICO "están obligados a presentar su declaración anual en el mes de abril del año siguiente", y el 113-G, fracción VII, lo repite como obligación. La regla 3.13.7 considera definitivo el pago mensual, "por lo que quedarán relevados de presentar la declaración anual", pero solo "por los ingresos que correspondan al Régimen Simplificado de Confianza". Quien además obtenga ingresos de los Capítulos I y VI del Título IV sigue obligado a determinar por separado el impuesto anual de esos capítulos (regla 3.13.8). Salarios e intereses son ejemplos de esos capítulos, no su lista. Los copropietarios de las reglas 3.13.20 y 3.13.21 pueden optar por presentarla. Es una simplificación razonable, pero una regla dispensa una obligación legal; además, el artículo 113-I, primer párrafo, pone en la causal de salida a quien "no presenten su declaración anual", así que quien sigue la regla queda, en una lectura literal de la ley, en ese supuesto. Si el relevo impide contar la omisión como incumplimiento es lo que hay que resolver.
 
-**3. Agropecuarios que rebasan el monto exento.** El 113-E dice que, al exceder el monto, "se deberá pagar el impuesto conforme al Título IV, Capítulo II, Sección IV" en los términos que determinen las reglas del SAT. La regla 3.13.11 limita el pago "únicamente por los ingresos obtenidos que excedan de dicho límite". La ley delega en las reglas, y la regla también cita el artículo 25, fracción II, de la Ley de Ingresos de la Federación, que no está en este corpus. Por eso el hallazgo queda marcado para revisión humana y no como error.
+**3. Agropecuarios que rebasan el monto exento.** El 113-E dice que, al exceder el monto, "se deberá pagar el impuesto conforme al Título IV, Capítulo II, Sección IV" en los términos que determinen las reglas del SAT. No hay contradicción: la LIF 2026, artículo 25, fracción II, ordena pagar conforme a la sección únicamente por el excedente de 900 mil pesos, y la regla 3.13.11 detalla el mes y el CFDI. La LIF es ley del ejercicio; no escribe esa base en el 113-E de 2027.
 
-**4. Las cantidades de 2027 (el más urgente).** El decreto publicado en el DOF el 13-11-2026 sube el tope del RESICO de tres millones quinientos mil pesos a "cinco millones de pesos", y el monto exento agropecuario de novecientos mil pesos a "un millón de pesos", a partir del 1 de enero de 2027. La regla 3.13.4 de la RMF 2026 trae escrita la cantidad "$3’500,000.00", y las reglas 3.13.10 y 3.13.11, "$900,000.00". Hoy son correctas. Si la RMF 2027, que normalmente se publica a finales de diciembre, repite esos montos, las reglas quedarán desfasadas respecto de la ley desde el primer día de su vigencia.
+**4. Las cantidades de 2027 (el más urgente).** El decreto publicado en el DOF el 13-11-2026 sube el tope del RESICO de tres millones quinientos mil pesos a "cinco millones de pesos", y el monto exento agropecuario de novecientos mil pesos a "un millón de pesos", a partir del 1 de enero de 2027. La regla 3.13.4 de la RMF 2026 trae escrita la cantidad "$3’500,000.00", y las reglas 3.13.10 y 3.13.11, "$900,000.00". Hoy son correctas. La RMF del ejercicio siguiente se ha publicado, en años recientes, en los últimos días de diciembre. Este corpus, cerrado el 9 de diciembre de 2026, no incluye la de 2027. Si esa resolución repite esos montos, las reglas quedarán desfasadas respecto de la ley desde el primer día de su vigencia. La LIF 2026 trae también «900 mil» en el artículo 25, fracción II, y tampoco pasa a 2027.
 
 **5. ¿Pagos definitivos o no? (prospectivo)** Desde el 1 de enero de 2027, el párrafo tercero del 113-E añade que, cuando los ingresos exceden el tope, "los pagos efectuados en los meses transcurridos se considerarán pagos definitivos". La regla 3.13.5, fracción II, de la RMF 2026 regula el caso de "Los contribuyentes que no consideren como definitivos los pagos efectuados en el Régimen Simplificado de Confianza". La RMF 2026 rige hasta el 31 de diciembre de 2026, así que hoy no hay choque: lo habría solo si la RMF 2027 repite esa fracción, y entonces la opción chocaría con la oración nueva, al menos en el supuesto de exceso de ingresos, que es donde la ley la coloca. Si esa oración alcanza también a los otros supuestos de salida es una lectura discutible.
 
@@ -71,7 +73,7 @@ La herramienta también señala lo que *no* es una contradicción. La retención
 
 ## Lo importante: atrapar el error antes de que se publique
 
-La RMF 2027 todavía no sale, así que es el momento ideal para correr el linter. Si las reglas nuevas se revisan contra la LISR de 2027 antes de publicarse, el hallazgo 4 se corrige cambiando dos cifras. Después de publicadas, cada inconsistencia se vuelve una consulta, una aclaración o un litigio. Por eso el modelo está versionado por vigencia: el 113-E tiene un texto para 2022-2026 y otro desde 2027.
+Este corpus, cerrado el 9 de diciembre de 2026, no incluye la RMF 2027, así que es el momento de correr el linter antes de que salga. Si las reglas nuevas se revisan contra la LISR de 2027 antes de publicarse, el hallazgo 4 se corrige en tres lugares: la cifra de la regla 3.13.4 y los $900,000.00 de las reglas 3.13.10 y 3.13.11. Después de publicadas, cada inconsistencia se vuelve una consulta, una aclaración o un litigio. Por eso los textos están partidos por vigencia: el 113-E del decreto del 12-11-2021 rige de 2022 a 2026 y el del decreto del 13-11-2026 rige desde el 1 de enero de 2027. El libro de Muro solo formaliza el texto de 2026; el de 2027 queda fuera de este alcance.
 
 ## Siguientes pasos
 

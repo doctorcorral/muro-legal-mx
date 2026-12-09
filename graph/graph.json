@@ -1242,6 +1242,21 @@
       "law": "LISR",
       "level": 1,
       "status": "vigente"
+    },
+    {
+      "id": "LIF:25",
+      "law": "LIF",
+      "level": 1,
+      "status": "vigente",
+      "ejercicio": "2026",
+      "source": "articles/LIF2026/25.json"
+    },
+    {
+      "id": "LIF:25:fII",
+      "law": "LIF",
+      "level": 1,
+      "kind": "fraccion",
+      "ejercicio": "2026"
     }
   ],
   "edges": [
@@ -2484,7 +2499,7 @@
       "citing_text": "y 25, fracción II de la LIF",
       "to": "LIF:25",
       "check": [
-        "fuera_de_corpus"
+        "ok"
       ]
     },
     {

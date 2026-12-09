@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Genera en muro/hechos.muro el calendario inyectado del CFF art. 12 para los periodos de juguete.
-Días inhábiles: sábados, domingos y las fechas del CFF art. 12 p1 que caen en 2026 o enero de 2027
+Días inhábiles de los cinco meses de 2026: sábados, domingos y las fechas del CFF art. 12 p1
 (1-ene, primer lunes de febrero, tercer lunes de marzo, 1 y 5 de mayo, 16-sep, tercer lunes de
-noviembre, 25-dic; el 1-dic sexenal no toca en 2026). No incluye vacaciones (p2: para declaraciones
-y pagos son hábiles) ni cierres de oficinas (p5), que el SAT da a conocer; no se inventa ninguno.
+noviembre, 25-dic; el 1-dic sexenal no toca en 2026). Esos meses no incluyen vacaciones (p2: para
+declaraciones y pagos son hábiles) ni cierres de oficinas. `mes-prorroga-viernes` es aparte: no es
+una fecha de 2026; marca un cierre el día 17 para fijar la prórroga repetida del viernes.
 `d` = días naturales desde el último día del periodo; se escribe la ventana 17..37 que usa el modelo."""
 import datetime as D, calendar, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,6 +32,12 @@ for y, m in PERIODOS:
     v = [d for d, f in dias if f.weekday() == 4]
     out.append(f'-- {nombre(y, m)}: d=17 es {base + D.timedelta(17)} ({(base + D.timedelta(17)).strftime("%A")}); inhábiles d={i}; viernes d={v}')
     inh.append((nombre(y, m), lista(i))); vie.append((nombre(y, m), lista(v)))
+# Calendario sintético. No corresponde a un mes de 2026: d=17 es inhábil (oficinas cerradas),
+# d=18 es viernes hábil, d=19 y 20 son fin de semana y d=21 es hábil. Sirve para fijar la prórroga
+# repetida del viernes ante banco (CFF 12 p5), que en 2026 no se actualiza en ningún día 17 del RESICO.
+out.append('-- mes-prorroga-viernes: sintético, no es un mes de 2026; d=17 inhábil, d=18 viernes, d=21 hábil')
+inh.append(('mes-prorroga-viernes', lista([17, 19, 20, 26, 27, 33, 34])))
+vie.append(('mes-prorroga-viernes', lista([18, 25, 32])))
 for fn, rows in (('es-dia-inhabil-cff-12', inh), ('es-viernes', vie)):
     out += ['', f'def {fn} : run Π (+ p : Periodo) → Π (+ d : U64) → Bool :=', '  λ (+ p : Periodo) → λ (+ d : U64) →',
             '    match p motive (λ _ → Bool)'] + [f'      | {n} => {e}' for n, e in rows]

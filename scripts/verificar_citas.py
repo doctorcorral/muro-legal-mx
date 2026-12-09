@@ -14,7 +14,8 @@ def norm(t): return re.sub(r'\s+', ' ', t.replace('’', "'")).strip()
 def leer(fs): return ' '.join(norm(open(os.path.join(ROOT, f), encoding='utf-8', errors='replace').read()) for f in fs)
 corpus = ''
 for f in ['corpus/reformas/LISR_ref07_12nov21.txt',
-          'corpus/doc_txt/CFF.txt', 'corpus/rmf/rmf_3_13_clean.txt', 'corpus/rmf/RMF2026_raw.txt']:
+          'corpus/doc_txt/CFF.txt', 'corpus/doc_txt/LIF2026.txt',
+          'corpus/rmf/rmf_3_13_clean.txt', 'corpus/rmf/RMF2026_raw.txt']:
     corpus += ' ' + norm(open(os.path.join(ROOT, f), encoding='utf-8', errors='replace').read())
 MD = '--md' in sys.argv
 if MD: sys.argv.remove('--md')
