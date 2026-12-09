@@ -3,7 +3,7 @@
   "law": "LISR",
   "article": "113-E",
   "level": 0,
-  "status": "vigente",
+  "status": "consolidado_con_reformas_vigentes_desde_2027-01-01",
   "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 3090",
   "paragraph_count": 10,
   "units": [
@@ -14,7 +14,8 @@
       "line": 3090,
       "notes": [
         "Párrafo reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "p2",
@@ -29,7 +30,8 @@
       "line": 3095,
       "notes": [
         "Párrafo reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "p4",
@@ -77,7 +79,8 @@
       "after_paragraph": 5,
       "notes": [
         "Tabla reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "p6",
@@ -92,7 +95,8 @@
       "line": 3114,
       "notes": [
         "Párrafo reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "p8",
@@ -131,7 +135,8 @@
       "line": 3127,
       "notes": [
         "Párrafo reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "p10",
@@ -272,5 +277,6 @@
         "line": 279
       }
     ]
-  }
+  },
+  "status_nota": "El texto de este archivo es el consolidado de la Cámara de Diputados e incluye reformas del decreto DOF 13-11-2026, que entran en vigor el 2027-01-01. Las unidades con \"vigente_desde\": \"2027-01-01\" NO están en vigor en 2026; el texto en vigor del 2022-01-01 al 2026-12-31 está en \"version_2022_2026\"."
 }

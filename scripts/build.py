@@ -43,10 +43,20 @@ RESICO = ['113-E', '113-F', '113-G', '113-H', '113-I', '113-J']
 PF_RULES = [r for r in RMF if r not in ('3.13.15.', '3.13.16.', '3.13.27.', '3.13.28.', '3.13.31.', '3.13.35.')]
 
 # ------------------------------------------------------------- artículos nivel 0
+VIG27 = re.compile(r'(reform|adicion|derog).*13-11-2026', re.I)
 def art_json(law, aid, art, level, extra=None):
     o = {'id': f'{law}:{aid}', 'law': law, 'article': aid, 'level': level, 'status': art['status'],
          'source': SRC[law] + f', línea {art["line"]}', 'paragraph_count': art['paragraph_count'], 'units': art['units']}
     if extra: o.update(extra)
+    # Unidades que el decreto DOF 13-11-2026 reforma, adiciona o deroga: rigen desde 2027-01-01.
+    marcadas = [u for u in o['units'] if any(VIG27.search(n) for n in u.get('notes', []))]
+    if marcadas:
+        for u in marcadas: u['vigente_desde'] = '2027-01-01'
+        o['status'] = 'consolidado_con_reformas_vigentes_desde_2027-01-01'
+        o['status_nota'] = ('El texto de este archivo es el consolidado de la Cámara de Diputados e incluye reformas del decreto DOF 13-11-2026, '
+                            'que entran en vigor el 2027-01-01. Las unidades con "vigente_desde": "2027-01-01" NO están en vigor en 2026'
+                            + ('; el texto en vigor del 2022-01-01 al 2026-12-31 está en "version_2022_2026".' if 'version_2022_2026' in o else
+                               '; el texto que rige en 2026 para esas unidades no está en este repositorio.'))
     return o
 
 for aid in RESICO:

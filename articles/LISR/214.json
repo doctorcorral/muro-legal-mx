@@ -3,7 +3,7 @@
   "law": "LISR",
   "article": "214",
   "level": 1,
-  "status": "vigente",
+  "status": "consolidado_con_reformas_vigentes_desde_2027-01-01",
   "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 5481",
   "paragraph_count": 6,
   "units": [
@@ -14,7 +14,8 @@
       "line": 5481,
       "notes": [
         "Párrafo reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "p2",
@@ -49,5 +50,6 @@
         "Artículo adicionado DOF 12-11-2021"
       ]
     }
-  ]
+  ],
+  "status_nota": "El texto de este archivo es el consolidado de la Cámara de Diputados e incluye reformas del decreto DOF 13-11-2026, que entran en vigor el 2027-01-01. Las unidades con \"vigente_desde\": \"2027-01-01\" NO están en vigor en 2026; el texto que rige en 2026 para esas unidades no está en este repositorio."
 }

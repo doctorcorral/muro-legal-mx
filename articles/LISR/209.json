@@ -3,7 +3,7 @@
   "law": "LISR",
   "article": "209",
   "level": 1,
-  "status": "vigente",
+  "status": "consolidado_con_reformas_vigentes_desde_2027-01-01",
   "source": "corpus/doc_txt/LISR.txt (de corpus/LISR.doc), línea 5285",
   "paragraph_count": 3,
   "units": [
@@ -32,7 +32,8 @@
       "line": 5291,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apA.fII",
@@ -41,7 +42,8 @@
       "line": 5294,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apA.fIII",
@@ -50,7 +52,8 @@
       "line": 5297,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apA.fIV",
@@ -77,7 +80,8 @@
       "line": 5306,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fI.ib",
@@ -86,7 +90,8 @@
       "line": 5309,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fII",
@@ -101,7 +106,8 @@
       "line": 5314,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fII.ib",
@@ -110,7 +116,8 @@
       "line": 5317,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fII.ic",
@@ -119,7 +126,8 @@
       "line": 5320,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fII.id",
@@ -128,7 +136,8 @@
       "line": 5323,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fII.ie",
@@ -137,7 +146,8 @@
       "line": 5326,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fIII",
@@ -146,7 +156,8 @@
       "line": 5329,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fIV",
@@ -155,7 +166,8 @@
       "line": 5332,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fV",
@@ -170,7 +182,8 @@
       "line": 5337,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fV.ib",
@@ -179,7 +192,8 @@
       "line": 5340,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fVI",
@@ -188,7 +202,8 @@
       "line": 5343,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fVII",
@@ -197,7 +212,8 @@
       "line": 5346,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fVIII",
@@ -206,7 +222,8 @@
       "line": 5349,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fIX",
@@ -227,7 +244,8 @@
       "line": 5356,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fX.ib",
@@ -236,7 +254,8 @@
       "line": 5359,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fX.ic",
@@ -245,7 +264,8 @@
       "line": 5362,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fX.id",
@@ -254,7 +274,8 @@
       "line": 5365,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fX.ie",
@@ -263,7 +284,8 @@
       "line": 5368,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fXI",
@@ -278,7 +300,8 @@
       "line": 5373,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fXI.ib",
@@ -287,7 +310,8 @@
       "line": 5376,
       "notes": [
         "Inciso reformado DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apB.fXII",
@@ -308,7 +332,8 @@
       "line": 5383,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC",
@@ -323,7 +348,8 @@
       "line": 5388,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fII",
@@ -332,7 +358,8 @@
       "line": 5391,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fIII",
@@ -341,7 +368,8 @@
       "line": 5394,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fIV",
@@ -350,7 +378,8 @@
       "line": 5397,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fV",
@@ -359,7 +388,8 @@
       "line": 5400,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fVI",
@@ -368,7 +398,8 @@
       "line": 5403,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fVII",
@@ -377,7 +408,8 @@
       "line": 5406,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fVIII",
@@ -386,7 +418,8 @@
       "line": 5409,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fIX",
@@ -395,7 +428,8 @@
       "line": 5412,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fX",
@@ -404,7 +438,8 @@
       "line": 5415,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fXI",
@@ -413,7 +448,8 @@
       "line": 5418,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fXII",
@@ -422,7 +458,8 @@
       "line": 5421,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fXIII",
@@ -431,7 +468,8 @@
       "line": 5424,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "apC.fXIV",
@@ -440,7 +478,8 @@
       "line": 5427,
       "notes": [
         "Fracción reformada DOF 13-11-2026"
-      ]
+      ],
+      "vigente_desde": "2027-01-01"
     },
     {
       "id": "p3",
@@ -451,5 +490,6 @@
         "Artículo adicionado DOF 12-11-2021"
       ]
     }
-  ]
+  ],
+  "status_nota": "El texto de este archivo es el consolidado de la Cámara de Diputados e incluye reformas del decreto DOF 13-11-2026, que entran en vigor el 2027-01-01. Las unidades con \"vigente_desde\": \"2027-01-01\" NO están en vigor en 2026; el texto que rige en 2026 para esas unidades no está en este repositorio."
 }

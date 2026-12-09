@@ -3,7 +3,7 @@
 --
 -- spec     : elegibilidad (113-E párrafos 1, 2, 6 y 8) y causas de salida (párrafo 3).
 -- run      : tabla mensual (113-E párrafo 5) en centavos y puntos base, con el
---            ajuste de pago del CFF art. 20, párrafo 7.
+--            ajuste de pago del CFF art. 20, párrafo décimo.
 -- coinducción: ν Historia con forma de flujo (índice Stream HechosMes) y
 --            ν CumplimientoMensual, la obligación mensual del 113-E párrafos 4 y 5.
 --
@@ -145,7 +145,7 @@ def isr-mensual-sin-ajustar : run Π (+ ingresos : U64) → Resultado :=
       | wsome pb => aplicar pb ingresos
       | wnone => fuera
 
--- CFF art. 20, párrafo 7: "las que contengan cantidades que incluyan de 1 hasta 50
+-- CFF art. 20, párrafo décimo (el séptimo es el de medios de pago): "las que contengan cantidades que incluyan de 1 hasta 50
 -- centavos se ajusten a la unidad inmediata anterior y las que contengan cantidades
 -- de 51 a 99 centavos, se ajusten a la unidad inmediata superior."
 def ajustar-por-resto : run Π (+ pesos : U64) → Π (centavos : U64) → Resultado :=

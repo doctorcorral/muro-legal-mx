@@ -106,7 +106,7 @@ def tabla-tope : evidence {isr-mensual-a-pagar (toU64 350000000) ≡ valor (toU6
 -- por encima del tope de la tabla: fuera
 def tabla-fuera : evidence {isr-mensual-a-pagar (toU64 350000001) ≡ fuera : Resultado} := refl
 
--- CFF art. 20: 1 a 50 centavos al inferior; 51 a 99 al superior
+-- CFF art. 20, párrafo décimo: 1 a 50 centavos al inferior; 51 a 99 al superior
 def ajuste-50 : evidence {ajustar-cff-20 (toU64 12350) ≡ valor (toU64 12300) : Resultado} := refl
 def ajuste-51 : evidence {ajustar-cff-20 (toU64 12351) ≡ valor (toU64 12400) : Resultado} := refl
 
