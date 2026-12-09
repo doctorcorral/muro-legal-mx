@@ -3,7 +3,7 @@
 **1/8**
 Según su anuncio, Lexifina formalizó el derecho federal de EE.UU. en Lean y lo usó como linter para hallar errores lógicos en la ley: x.com/lexifinadotcom/status/2129733723381706938
 
-Hice un piloto con la ley fiscal mexicana (RESICO: LISR 113-E a 113-J + RMF 2026) en Muro. Esto encontré 🧵
+Hice un piloto con la ley fiscal mexicana (RESICO: LISR 113-E a 113-J, CFF y LIF 2026, más la RMF 2026) en Muro. Esto encontré 🧵
 
 **2/8**
 Por qué Muro (muro-lang.dev): separa spec (qué significa), evidence (prueba) y run (lo que se ejecuta). Y tiene coinducción: una obligación mensual es un flujo infinito que se cumple este mes *y* sigue el siguiente. El modelo, junto con sus hechos de ejemplo, pasa `muro check`.
@@ -26,12 +26,10 @@ RMF 3.13.7: el pago mensual "será definitivo, por lo que quedarán relevados de
 Es una facilidad a favor del contribuyente, pero una regla dispensa una obligación de ley. El 113-I, primer párrafo, pone en la causal de salida a quien no presenta la declaración anual. Quien sigue la regla cae en ese texto en una lectura literal; si el relevo impide contar la omisión como incumplimiento es lo que hay que resolver.
 
 **6/8**
-El más urgente: desde el 1-ene-2027 (DOF 13-11-2026) el tope del RESICO pasa de 3.5 a 5 millones y el exento agropecuario de 900 mil a 1 millón.
-
-La regla 3.13.4 de la RMF 2026 trae escrito $3’500,000.00; las reglas 3.13.10 y 3.13.11, $900,000.00.
+El más urgente: desde el 1-ene-2027 cambian los topes de la LISR, y la LIF 2026, art. 25, fracción II, que ordena pagar solo el excedente de 900 mil, también es ley del ejercicio. La 3.13.4 trae $3’500,000.00; la 3.13.10 y la 3.13.11, $900,000.00.
 
 **7/8**
-La RMF del ejercicio siguiente se ha publicado, en años recientes, en los últimos días de diciembre. Este corpus, cerrado el 9-12-2026, no la incluye. Es el momento de revisarla contra la ley de 2027, antes de que salga.
+La RMF 2026 se publicó el 28 de diciembre de 2025. Este corpus no trae las de años anteriores ni la de 2027, y cerrado el 9 de diciembre de 2026 no incluye esta última. Es el momento de revisarla contra la ley de 2027, antes de que salga.
 
 También: si la RMF 2027 repite la regla 3.13.5 fr. II (no considerar definitivos los pagos), chocaría con la oración que el 113-E p3 añade desde 2027 para el exceso de ingresos (los pagos "se considerarán pagos definitivos"). La RMF 2026 rige hasta el 31-dic-2026: es un riesgo prospectivo, no un choque de hoy.
 

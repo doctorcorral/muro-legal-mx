@@ -1541,6 +1541,8 @@ data Periodo : Type where
   mes-2026-04 : Periodo   -- se paga en mayo: el 17 es domingo, el 18 lunes
   mes-2026-09 : Periodo   -- se paga en octubre: el 17 es sábado, el 18 domingo, el 19 lunes
   mes-prorroga-viernes : Periodo   -- sintético, no es un mes de 2026: d=17 inhábil y d=18 viernes; ante banco el plazo llega a d=21
+  mes-festivo-p1 : Periodo       -- sintético: d=17 es fecha del CFF 12 p1 en día de semana; el plazo corre al 18
+  mes-sin-dia-habil : Periodo    -- sintético: ningún día de 17 a 37 cierra; el buscador devuelve 37
 
 -- BEGIN calendario (generado por scripts/gen_calendario.py; no editar a mano)
 -- Días inhábiles de los cinco meses de 2026: sábados, domingos y las fechas del CFF art. 12 p1
@@ -1550,6 +1552,8 @@ data Periodo : Type where
 -- mes-2026-04: d=17 es 2026-05-17 (Sunday); inhábiles d=[17, 23, 24, 30, 31, 37]; viernes d=[22, 29, 36]
 -- mes-2026-09: d=17 es 2026-10-17 (Saturday); inhábiles d=[17, 18, 24, 25, 31, 32]; viernes d=[23, 30, 37]
 -- mes-prorroga-viernes: sintético, no es un mes de 2026; d=17 inhábil, d=18 viernes, d=21 hábil
+-- mes-festivo-p1: sintético; d=17 inhábil por fecha del p1, d=18 hábil y no es viernes
+-- mes-sin-dia-habil: sintético; d=17..37 inhábiles. No es un calendario de 2026.
 
 def es-dia-inhabil-cff-12 : run Π (+ p : Periodo) → Π (+ d : U64) → Bool :=
   λ (+ p : Periodo) → λ (+ d : U64) →
@@ -1560,6 +1564,8 @@ def es-dia-inhabil-cff-12 : run Π (+ p : Periodo) → Π (+ d : U64) → Bool :
       | mes-2026-04 => or (igual-u64 d (toU64 17)) (or (igual-u64 d (toU64 23)) (or (igual-u64 d (toU64 24)) (or (igual-u64 d (toU64 30)) (or (igual-u64 d (toU64 31)) (igual-u64 d (toU64 37))))))
       | mes-2026-09 => or (igual-u64 d (toU64 17)) (or (igual-u64 d (toU64 18)) (or (igual-u64 d (toU64 24)) (or (igual-u64 d (toU64 25)) (or (igual-u64 d (toU64 31)) (igual-u64 d (toU64 32))))))
       | mes-prorroga-viernes => or (igual-u64 d (toU64 17)) (or (igual-u64 d (toU64 19)) (or (igual-u64 d (toU64 20)) (or (igual-u64 d (toU64 26)) (or (igual-u64 d (toU64 27)) (or (igual-u64 d (toU64 33)) (igual-u64 d (toU64 34)))))))
+      | mes-festivo-p1 => or (igual-u64 d (toU64 17)) (or (igual-u64 d (toU64 19)) (or (igual-u64 d (toU64 20)) (or (igual-u64 d (toU64 26)) (or (igual-u64 d (toU64 27)) (or (igual-u64 d (toU64 33)) (igual-u64 d (toU64 34)))))))
+      | mes-sin-dia-habil => or (igual-u64 d (toU64 17)) (or (igual-u64 d (toU64 18)) (or (igual-u64 d (toU64 19)) (or (igual-u64 d (toU64 20)) (or (igual-u64 d (toU64 21)) (or (igual-u64 d (toU64 22)) (or (igual-u64 d (toU64 23)) (or (igual-u64 d (toU64 24)) (or (igual-u64 d (toU64 25)) (or (igual-u64 d (toU64 26)) (or (igual-u64 d (toU64 27)) (or (igual-u64 d (toU64 28)) (or (igual-u64 d (toU64 29)) (or (igual-u64 d (toU64 30)) (or (igual-u64 d (toU64 31)) (or (igual-u64 d (toU64 32)) (or (igual-u64 d (toU64 33)) (or (igual-u64 d (toU64 34)) (or (igual-u64 d (toU64 35)) (or (igual-u64 d (toU64 36)) (igual-u64 d (toU64 37)))))))))))))))))))))
 
 def es-viernes : run Π (+ p : Periodo) → Π (+ d : U64) → Bool :=
   λ (+ p : Periodo) → λ (+ d : U64) →
@@ -1570,6 +1576,8 @@ def es-viernes : run Π (+ p : Periodo) → Π (+ d : U64) → Bool :=
       | mes-2026-04 => or (igual-u64 d (toU64 22)) (or (igual-u64 d (toU64 29)) (igual-u64 d (toU64 36)))
       | mes-2026-09 => or (igual-u64 d (toU64 23)) (or (igual-u64 d (toU64 30)) (igual-u64 d (toU64 37)))
       | mes-prorroga-viernes => or (igual-u64 d (toU64 18)) (or (igual-u64 d (toU64 25)) (igual-u64 d (toU64 32)))
+      | mes-festivo-p1 => or (igual-u64 d (toU64 25)) (igual-u64 d (toU64 32))
+      | mes-sin-dia-habil => false
 -- END calendario
 
 -- ------------------------------------------------------------------ flujos de meses de juguete
@@ -1582,6 +1590,8 @@ def ingresos-del-periodo : run Π (+ p : Periodo) → U64 :=
       | mes-2026-04 => toU64 2500000
       | mes-2026-09 => toU64 2500000
       | mes-prorroga-viernes => toU64 2500000
+      | mes-festivo-p1 => toU64 2500000
+      | mes-sin-dia-habil => toU64 2500000
 
 -- retención del 113-J: en la historia de juguete no hubo retención (todo de personas físicas)
 def retenido-del-periodo : run Π (+ p : Periodo) → U64 :=
@@ -1599,6 +1609,8 @@ def dias-del-periodo : run Π (+ p : Periodo) → U64 :=
       | mes-2026-04 => toU64 18
       | mes-2026-09 => toU64 19
       | mes-prorroga-viernes => toU64 21
+      | mes-festivo-p1 => toU64 18
+      | mes-sin-dia-habil => toU64 18
 
 def banco-del-periodo : run Π (+ p : Periodo) → Bool :=
   λ (+ p : Periodo) → true
@@ -1610,7 +1622,7 @@ def estatus-del-periodo : run Π (+ p : Periodo) → Estatus :=
   λ (+ p : Periodo) → pagado
 
 def hechos-de : run Π (+ p : Periodo) → HechosMes :=
-  λ (+ p : Periodo) → hechos-mes p (ingresos-del-periodo p) (retenido-del-periodo p) (declarado-del-periodo p) (estatus-del-periodo p) (dias-del-periodo p) (banco-del-periodo p)
+  λ (+ p : Periodo) → hechos-mes p (ingresos-del-periodo p) (retenido-del-periodo p) (declarado-del-periodo p) (estatus-del-periodo p) (dias-del-periodo p) (banco-del-periodo p) (toU64 0) (toU64 0) (toU64 0)
 
 def meses : run Stream Periodo :=
   unfold mes-2026-01 (λ (p : Periodo) → (p, mes-2026-02))
@@ -1623,27 +1635,54 @@ def estatus-pagado : evidence Π (+ p : Periodo) → {estatus-del-periodo p ≡ 
   λ (+ p : Periodo) → refl
 
 -- La historia de juguete es de `fisica`, que el p9 no exenta: lo debido es la tabla neta.
-def declarado-igual-tabla : evidence Π (+ p : Periodo) → {declarado-del-periodo p ≡ impuesto-mensual-debido fisica (ingresos-del-periodo p) (retenido-del-periodo p) : Resultado} :=
+def declarado-igual-tabla : evidence Π (+ p : Periodo) → {declarado-del-periodo p ≡ impuesto-mensual-rmf-2026 fisica (ingresos-del-periodo p) (venta-mes (hechos-de p)) (retenido-del-periodo p) : Resultado} :=
   λ (+ p : Periodo) → refl
 
-def en-plazo : evidence Π (+ p : Periodo) → {cumple-plazo-113E-p4 (hechos-de p) ≡ true : Bool} :=
+-- `mes-sin-dia-habil` no está en plazo. Los demás periodos de juguete sí.
+def plazo-que-corresponde : run Π (+ p : Periodo) → Bool :=
   λ (+ p : Periodo) →
-    match p motive (λ (x : Periodo) → {cumple-plazo-113E-p4 (hechos-de x) ≡ true : Bool})
+    match p motive (λ _ → Bool)
+      | mes-2026-01 => true
+      | mes-2026-02 => true
+      | mes-2026-03 => true
+      | mes-2026-04 => true
+      | mes-2026-09 => true
+      | mes-prorroga-viernes => true
+      | mes-festivo-p1 => true
+      | mes-sin-dia-habil => false
+
+def mismos-bool : run Π (+ a : Bool) → Π (+ b : Bool) → Bool :=
+  λ (+ a : Bool) → λ (+ b : Bool) →
+    match a motive (λ _ → Bool)
+      | true =>
+        (match b motive (λ _ → Bool)
+          | true => true
+          | false => false)
+      | false =>
+        (match b motive (λ _ → Bool)
+          | true => false
+          | false => true)
+
+def en-plazo : evidence Π (+ p : Periodo) → {mismos-bool (cumple-plazo-113E-p4 (hechos-de p)) (plazo-que-corresponde p) ≡ true : Bool} :=
+  λ (+ p : Periodo) →
+    match p motive (λ (x : Periodo) → {mismos-bool (cumple-plazo-113E-p4 (hechos-de x)) (plazo-que-corresponde x) ≡ true : Bool})
       | mes-2026-01 => refl
       | mes-2026-02 => refl
       | mes-2026-03 => refl
       | mes-2026-04 => refl
       | mes-2026-09 => refl
       | mes-prorroga-viernes => refl
+      | mes-festivo-p1 => refl
+      | mes-sin-dia-habil => refl
 
-def conforme : evidence Π (+ p : Periodo) → PagoMensualConforme fisica (hechos-de p) :=
-  λ (+ p : Periodo) → (estatus-pagado p, (declarado-igual-tabla p, en-plazo p))
+def pago-enero : evidence PagoMensualConforme fisica (hechos-de mes-2026-01) := (refl, (refl, refl))
+def pago-febrero : evidence PagoMensualConforme fisica (hechos-de mes-2026-02) := (refl, (refl, refl))
 
 def cumplimiento-historia : evidence CumplimientoMensual fisica historia-meses :=
-  unfold tt (λ (_ : Unit) → (conforme mes-2026-01, cumplimiento-historia-cola))
+  unfold tt (λ (_ : Unit) → (pago-enero, cumplimiento-historia-cola))
 
 def cumplimiento-historia-cola : evidence CumplimientoMensual fisica (tail historia-meses) :=
-  unfold tt (λ (_ : Unit) → (conforme mes-2026-02, cumplimiento-historia-cola))
+  unfold tt (λ (_ : Unit) → (pago-febrero, cumplimiento-historia-cola))
 
 -- ------------------------------------------------------------------ pruebas cerradas de la tabla (fronteras de tramo)
 -- 25,000.00 pesos = 2,500,000 centavos → 1.00% = 250.00 pesos = 25,000 centavos → ajustado 250.00
@@ -1724,13 +1763,13 @@ def ajuste-sobre-bruto-difiere : evidence {mismo-resultado (isr-mensual-a-pagar-
 -- ------------------------------------------------------------------ PagoMensualConforme: plazo y retención
 -- Mes con retención, pagado el día 17: conforme.
 def mes-neto-17 : run HechosMes :=
-  hechos-mes mes-2026-01 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 17) true
+  hechos-mes mes-2026-01 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 17) true (toU64 0) (toU64 0) (toU64 0)
 def conforme-neto-17 : evidence PagoMensualConforme fisica mes-neto-17 := (refl, (refl, refl))
 
 -- El mismo mes pagado el día 18: no conforme. El plazo da `false`, y la tercera componente de la
 -- especificación exigiría {false ≡ true}, que no tiene prueba.
 def mes-neto-18 : run HechosMes :=
-  hechos-mes mes-2026-01 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 18) true
+  hechos-mes mes-2026-01 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 18) true (toU64 0) (toU64 0) (toU64 0)
 def dia-17-cabe : evidence {cumple-plazo-dia-17 (toU64 17) ≡ true : Bool} := refl
 def dia-18-no-cabe : evidence {cumple-plazo-dia-17 (toU64 18) ≡ false : Bool} := refl
 def mes-18-fuera-de-plazo : evidence {cumple-plazo-dia-17 (dias-mes mes-neto-18) ≡ false : Bool} := refl
@@ -1740,7 +1779,7 @@ def dia-0-cabe : evidence {cumple-plazo-dia-17 (toU64 0) ≡ true : Bool} := ref
 -- Declarar el impuesto bruto (sin restar la retención): lo que la especificación anterior daba por
 -- conforme. Ahora no lo es: lo declarado difiere del neto exigido.
 def mes-bruto-17 : run HechosMes :=
-  hechos-mes mes-2026-01 (toU64 10000000) (toU64 125000) (valor (toU64 200000)) pagado (toU64 17) true
+  hechos-mes mes-2026-01 (toU64 10000000) (toU64 125000) (valor (toU64 200000)) pagado (toU64 17) true (toU64 0) (toU64 0) (toU64 0)
 def bruto-era-la-tabla-sola : evidence {declarado-mes mes-bruto-17 ≡ isr-mensual-a-pagar (ingresos-mes mes-bruto-17) : Resultado} := refl
 def bruto-no-es-el-neto : evidence {mismo-resultado (declarado-mes mes-bruto-17) (isr-mensual-a-pagar-neto (ingresos-mes mes-bruto-17) (retenido-mes mes-bruto-17)) ≡ false : Bool} := refl
 
@@ -1770,22 +1809,22 @@ def salario-socia-no-elegible : evidence {puede-optar-113E fisica-salario-socia 
 -- consecuencia «a partir del mes siguiente» se separa del booleano.
 def no-sale-en-tope : evidence {sale-de-resico-113E-p3 fisica-tope ≡ false : Bool} := refl
 def sale-sobre-tope : evidence {sale-de-resico-113E-p3 fisica-sobre-tope ≡ true : Bool} := refl
-def causa-exceso : evidence {causa-salida-113E-p3 fisica-sobre-tope ≡ exceso-ingresos : CausaSalida} := refl
+def causa-exceso : evidence {causa-salida-113E-p3 fisica-sobre-tope ≡ causas true false false : CausaSalida} := refl
 def momento-exceso : evidence {momento-de-salida-113E-p3 (causa-salida-113E-p3 fisica-sobre-tope) ≡ desde-mes-siguiente-al-exceso : MomentoSalida} := refl
-def causa-113G : evidence {causa-salida-113E-p3 fisica-incumple-113G ≡ incumplimiento-113G : CausaSalida} := refl
+def causa-113G : evidence {causa-salida-113E-p3 fisica-incumple-113G ≡ causas false true false : CausaSalida} := refl
 def momento-113G : evidence {momento-de-salida-113E-p3 (causa-salida-113E-p3 fisica-incumple-113G) ≡ mes-no-fijado-por-el-p3 : MomentoSalida} := refl
-def causa-113I : evidence {causa-salida-113E-p3 fisica-113I-p1 ≡ declaraciones-113I : CausaSalida} := refl
-def sin-causa : evidence {causa-salida-113E-p3 fisica ≡ ninguna : CausaSalida} := refl
+def causa-113I : evidence {causa-salida-113E-p3 fisica-113I-p1 ≡ causas false false true : CausaSalida} := refl
+def sin-causa : evidence {causa-salida-113E-p3 fisica ≡ causas false false false : CausaSalida} := refl
 
 
 def hechos-del-periodo : run Π (+ p : Periodo) → HechosMes :=
   λ (+ p : Periodo) → hechos-de p
 
 def cumplimiento-periodos : evidence CumplimientoPeriodos fisica meses :=
-  unfold tt (λ (_ : Unit) → (conforme (head meses), cumplimiento-periodos-cola))
+  unfold tt (λ (_ : Unit) → (pago-enero, cumplimiento-periodos-cola))
 
 def cumplimiento-periodos-cola : evidence CumplimientoPeriodos fisica (tail meses) :=
-  unfold tt (λ (_ : Unit) → (conforme (head (tail meses)), cumplimiento-periodos-cola))
+  unfold tt (λ (_ : Unit) → (pago-febrero, cumplimiento-periodos-cola))
 
 -- ================================================================== v1.0: pruebas del alcance cerrado
 -- Cada par: un caso que cumple (positivo) y uno que no (negativo, `≡ false`). Las personas aíslan un
@@ -1883,30 +1922,30 @@ def c-enero-18-no : evidence {cumple-plazo-113E-p4 mes-neto-18 ≡ false : Bool}
 -- abril: el 17 de mayo es domingo → lunes 18; pagar el 18 cumple, el 19 no
 def c-abril-18 : evidence {ultimo-dia-del-plazo-113E-p4 mes-2026-04 true ≡ toU64 18 : U64} := refl
 def mes-abril-18 : run HechosMes :=
-  hechos-mes mes-2026-04 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 18) true
+  hechos-mes mes-2026-04 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 18) true (toU64 0) (toU64 0) (toU64 0)
 def c-abril-18-conforme : evidence PagoMensualConforme fisica mes-abril-18 := (refl, (refl, refl))
 def mes-abril-19 : run HechosMes :=
-  hechos-mes mes-2026-04 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 19) true
+  hechos-mes mes-2026-04 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 19) true (toU64 0) (toU64 0) (toU64 0)
 def c-abril-19-no : evidence {cumple-plazo-113E-p4 mes-abril-19 ≡ false : Bool} := refl
 -- septiembre: el 17 de octubre es sábado y el 18 domingo → lunes 19
 def c-sept-19 : evidence {ultimo-dia-del-plazo-113E-p4 mes-2026-09 false ≡ toU64 19 : U64} := refl
 def mes-sept-19 : run HechosMes :=
-  hechos-mes mes-2026-09 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 19) false
+  hechos-mes mes-2026-09 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 19) false (toU64 0) (toU64 0) (toU64 0)
 def c-sept-19-conforme : evidence PagoMensualConforme fisica mes-sept-19 := (refl, (refl, refl))
 def mes-sept-20 : run HechosMes :=
-  hechos-mes mes-2026-09 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 20) false
+  hechos-mes mes-2026-09 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 20) false (toU64 0) (toU64 0) (toU64 0)
 def c-sept-20-no : evidence {cumple-plazo-113E-p4 mes-sept-20 ≡ false : Bool} := refl
 -- marzo: el 17 de abril es viernes hábil. Ante banco se prorroga al lunes 20; si no, vence el 17.
 def c-marzo-banco-20 : evidence {ultimo-dia-del-plazo-113E-p4 mes-2026-03 true ≡ toU64 20 : U64} := refl
 def c-marzo-sin-banco-17 : evidence {ultimo-dia-del-plazo-113E-p4 mes-2026-03 false ≡ toU64 17 : U64} := refl
 def mes-marzo-20-banco : run HechosMes :=
-  hechos-mes mes-2026-03 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 20) true
+  hechos-mes mes-2026-03 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 20) true (toU64 0) (toU64 0) (toU64 0)
 def c-marzo-20-banco-conforme : evidence PagoMensualConforme fisica mes-marzo-20-banco := (refl, (refl, refl))
 def mes-marzo-18-sin-banco : run HechosMes :=
-  hechos-mes mes-2026-03 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 18) false
+  hechos-mes mes-2026-03 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 18) false (toU64 0) (toU64 0) (toU64 0)
 def c-marzo-18-sin-banco-no : evidence {cumple-plazo-113E-p4 mes-marzo-18-sin-banco ≡ false : Bool} := refl
 def mes-marzo-21-banco : run HechosMes :=
-  hechos-mes mes-2026-03 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 21) true
+  hechos-mes mes-2026-03 (toU64 10000000) (toU64 125000) (valor (toU64 75000)) pagado (toU64 21) true (toU64 0) (toU64 0) (toU64 0)
 def c-marzo-21-banco-no : evidence {cumple-plazo-113E-p4 mes-marzo-21-banco ≡ false : Bool} := refl
 
 -- ------------------------------------------------------------------ 113-E p2 (inicio de actividades)
@@ -1927,7 +1966,7 @@ def p8-fisica-no-excluida : evidence {no-excluido-113E-p8 fisica ≡ true : Bool
 -- ------------------------------------------------------------------ p9: la tabla no se exige sobre el ingreso exento
 -- 100,000.00 pesos (bajo 900,000.00), exclusivo, declaración en ceros, pagada el día 17.
 def mes-agro-bajo-cero : run HechosMes :=
-  hechos-mes mes-2026-01 (toU64 10000000) (toU64 0) (valor (toU64 0)) pagado (toU64 17) true
+  hechos-mes mes-2026-01 (toU64 10000000) (toU64 0) (valor (toU64 0)) pagado (toU64 17) true (toU64 10000000) (toU64 0) (toU64 0)
 def agro-bajo-impuesto-cero : evidence {impuesto-mensual-debido fisica-agro-bajo (toU64 10000000) (toU64 0) ≡ valor (toU64 0) : Resultado} := refl
 def agro-bajo-ceros : evidence PagoMensualConforme fisica-agro-bajo mes-agro-bajo-cero := (refl, (refl, refl))
 -- negativo: declarar la tabla (2.00 % = 2,000.00) no es el impuesto del p9
@@ -1936,12 +1975,34 @@ def agro-bajo-tabla-no : evidence {mismo-resultado (valor (toU64 200000)) (impue
 def agro-no-exento-cero-no : evidence {mismo-resultado (valor (toU64 0)) (impuesto-mensual-debido fisica (toU64 10000000) (toU64 0)) ≡ false : Bool} := refl
 -- en el tope inclusive (900,000.00 exactos) la declaración en ceros también conforma
 def mes-agro-exenta-cero : run HechosMes :=
-  hechos-mes mes-2026-01 (toU64 2500000) (toU64 0) (valor (toU64 0)) pagado (toU64 17) true
+  hechos-mes mes-2026-01 (toU64 2500000) (toU64 0) (valor (toU64 0)) pagado (toU64 17) true (toU64 2500000) (toU64 0) (toU64 0)
 def agro-exenta-ceros : evidence PagoMensualConforme fisica-agro-exenta mes-agro-exenta-cero := (refl, (refl, refl))
 -- negativo de plazo: la declaración en ceros pagada el día 18 de un martes 17 no está en plazo
 def mes-agro-bajo-tarde : run HechosMes :=
-  hechos-mes mes-2026-01 (toU64 10000000) (toU64 0) (valor (toU64 0)) pagado (toU64 18) true
+  hechos-mes mes-2026-01 (toU64 10000000) (toU64 0) (valor (toU64 0)) pagado (toU64 18) true (toU64 10000000) (toU64 0) (toU64 0)
 def agro-bajo-tarde-no : evidence {cumple-plazo-113E-p4 mes-agro-bajo-tarde ≡ false : Bool} := refl
+
+-- fisica-agro-activo: 800,000.00 de actividad y 100,000.00 de venta en el ejercicio.
+-- El cero vale para la actividad. La venta paga la tabla del p5 (interpretación abierta).
+def mes-activo-agro-cero : run HechosMes :=
+  hechos-mes mes-2026-01 (toU64 10000000) (toU64 0) (valor (toU64 0)) pagado (toU64 17) true (toU64 10000000) (toU64 0) (toU64 0)
+def activo-agro-ceros : evidence PagoMensualConforme fisica-agro-activo mes-activo-agro-cero := (refl, (refl, refl))
+def activo-agro-ceros-ley-no : evidence {mismo-resultado (valor (toU64 0)) (impuesto-mensual-debido fisica-agro-activo (toU64 10000000) (toU64 0)) ≡ false : Bool} := refl
+def mes-activo-venta-cero : run HechosMes :=
+  hechos-mes mes-2026-01 (toU64 10000000) (toU64 0) (valor (toU64 0)) pagado (toU64 17) true (toU64 0) (toU64 10000000) (toU64 0)
+def activo-venta-ceros-no : evidence {mismo-resultado (declarado-mes mes-activo-venta-cero) (impuesto-mensual-rmf-2026 fisica-agro-activo (ingresos-mes mes-activo-venta-cero) (venta-mes mes-activo-venta-cero) (retenido-mes mes-activo-venta-cero)) ≡ false : Bool} := refl
+def mes-activo-venta-tabla : run HechosMes :=
+  hechos-mes mes-2026-01 (toU64 10000000) (toU64 0) (valor (toU64 200000)) pagado (toU64 17) true (toU64 0) (toU64 10000000) (toU64 0)
+def activo-venta-tabla-si : evidence PagoMensualConforme fisica-agro-activo mes-activo-venta-tabla := (refl, (refl, refl))
+
+-- fisica-agro-pension: la pensión del art. 93 fr. IV no es base del mes. El cero conforma.
+-- Si ese monto se carga como venta, el cero ya no conforma.
+def mes-pension-cero : run HechosMes :=
+  hechos-mes mes-2026-01 (toU64 8000000) (toU64 0) (valor (toU64 0)) pagado (toU64 17) true (toU64 8000000) (toU64 0) (toU64 1000000)
+def pension-ceros : evidence PagoMensualConforme fisica-agro-pension mes-pension-cero := (refl, (refl, refl))
+def mes-pension-como-venta : run HechosMes :=
+  hechos-mes mes-2026-01 (toU64 8000000) (toU64 0) (valor (toU64 0)) pagado (toU64 17) true (toU64 8000000) (toU64 1000000) (toU64 0)
+def pension-como-venta-no : evidence {mismo-resultado (declarado-mes mes-pension-como-venta) (impuesto-mensual-rmf-2026 fisica-agro-pension (ingresos-mes mes-pension-como-venta) (venta-mes mes-pension-como-venta) (retenido-mes mes-pension-como-venta)) ≡ false : Bool} := refl
 
 -- ------------------------------------------------------------------ 113-J en el pago agropecuario que ya excedió
 -- 890,000.00 previos + 20,000.00 pagados por una persona moral. Base 10,000.00 al 1.00 % = 100.00.
@@ -1962,8 +2023,11 @@ def b-ya-excedido-estricto-no-regrava : evidence {mismo-resultado (base-mensual-
 -- ------------------------------------------------------------------ p10 con total 0, y prioridad del p3
 def a-cero-exclusiva : evidence {se-dedica-exclusivamente-113E-p10 fisica-agro-cero ≡ true : Bool} := refl
 def a-cero-exenta : evidence {exento-113E-p9 fisica-agro-cero ≡ true : Bool} := refl
-def causa-exceso-oculta-113G : evidence {causa-salida-113E-p3 fisica-exceso-y-113G ≡ exceso-ingresos : CausaSalida} := refl
-def causa-exceso-113G-sigue : evidence {incumple-obligaciones-113G fisica-exceso-y-113G ≡ true : Bool} := refl
+-- El exceso no apaga al 113-G: las dos causas quedan, y el p7 veta el retorno.
+def causa-exceso-y-113G : evidence {causa-salida-113E-p3 fisica-exceso-y-113G ≡ causas true true false : CausaSalida} := refl
+def causa-exceso-113G-sigue : evidence {salida-incluye-incumplimiento-113E-p3 fisica-exceso-y-113G ≡ true : Bool} := refl
+def causa-solo-exceso-no-veta : evidence {reingreso-vedado-por-estas-causas fisica-sobre-tope ≡ false : Bool} := refl
+def causa-ambas-vetan-p7 : evidence {reingreso-vedado-por-estas-causas fisica-exceso-y-113G ≡ true : Bool} := refl
 def sale-exceso-y-113G : evidence {sale-de-resico-113E-p3 fisica-exceso-y-113G ≡ true : Bool} := refl
 
 -- ------------------------------------------------------------------ reglas 3.13.24, 3.13.25 y 3.13.26
@@ -1980,14 +2044,16 @@ def rmf-31325-regla-si : evidence {puede-aplicar-p9-p10-3-13-25 fisica-agro-pens
 def rmf-31325-exenta : evidence {exento-actividad-3-13-25 fisica-agro-pension ≡ true : Bool} := refl
 def rmf-31325-no : evidence {puede-aplicar-p9-p10-3-13-25 fisica-agro-pension-no ≡ false : Bool} := refl
 def rmf-31325-sin-pension : evidence {puede-aplicar-p9-p10-3-13-25 fisica-agro-exenta ≡ false : Bool} := refl
-def rmf-31326-sin-leyenda : evidence {releva-retencion-3-13-26 fisica-agro-exenta ≡ false : Bool} := refl
-def rmf-31326-bajo-si : evidence {releva-retencion-3-13-26 fisica-agro-bajo ≡ true : Bool} := refl
-def rmf-31326-excedido-no : evidence {releva-retencion-3-13-26 fisica-agro-sobre ≡ false : Bool} := refl
-def rmf-31326-activo-si : evidence {releva-retencion-3-13-26 fisica-agro-activo ≡ true : Bool} := refl
-def rmf-31326-activo-no : evidence {releva-retencion-3-13-26 fisica-agro-activo-no ≡ false : Bool} := refl
-def rmf-31326-pension-si : evidence {releva-retencion-3-13-26 fisica-agro-pension ≡ true : Bool} := refl
-def rmf-31326-retencion-cero : evidence {retencion-esperada-3-13-26 fisica-agro-bajo (toU64 2000000) ≡ valor (toU64 0) : Resultado} := refl
-def rmf-31326-retencion-excedido : evidence {retencion-esperada-3-13-26 fisica-agro-sobre (toU64 2000000) ≡ valor (toU64 25000) : Resultado} := refl
+def rmf-31326-sin-leyenda : evidence {releva-retencion-actividad-3-13-26 fisica-agro-exenta ≡ false : Bool} := refl
+def rmf-31326-bajo-si : evidence {releva-retencion-actividad-3-13-26 fisica-agro-bajo ≡ true : Bool} := refl
+def rmf-31326-excedido-no : evidence {releva-retencion-actividad-3-13-26 fisica-agro-sobre ≡ false : Bool} := refl
+-- La actividad de fisica-agro-activo sí se releva. La venta del activo, no.
+def rmf-31326-activo-si : evidence {releva-retencion-actividad-3-13-26 fisica-agro-activo ≡ true : Bool} := refl
+def rmf-31326-activo-venta-no : evidence {retencion-esperada-3-13-26 fisica-agro-activo (toU64 0) (toU64 2000000) ≡ valor (toU64 25000) : Resultado} := refl
+def rmf-31326-activo-no : evidence {releva-retencion-actividad-3-13-26 fisica-agro-activo-no ≡ false : Bool} := refl
+def rmf-31326-pension-si : evidence {releva-retencion-actividad-3-13-26 fisica-agro-pension ≡ true : Bool} := refl
+def rmf-31326-retencion-cero : evidence {retencion-esperada-3-13-26 fisica-agro-bajo (toU64 2000000) (toU64 0) ≡ valor (toU64 0) : Resultado} := refl
+def rmf-31326-retencion-excedido : evidence {retencion-esperada-3-13-26 fisica-agro-sobre (toU64 2000000) (toU64 0) ≡ valor (toU64 25000) : Resultado} := refl
 
 -- ------------------------------------------------------------------ prórroga repetida del viernes, y día que no cierra
 -- Ante banco el viernes 18 no cierra: el plazo llega al lunes 21. Pagar el sábado 19 todavía
@@ -1995,13 +2061,24 @@ def rmf-31326-retencion-excedido : evidence {retencion-esperada-3-13-26 fisica-a
 def c-prorroga-banco-21 : evidence {ultimo-dia-del-plazo-113E-p4 mes-prorroga-viernes true ≡ toU64 21 : U64} := refl
 def c-prorroga-sin-banco-18 : evidence {ultimo-dia-del-plazo-113E-p4 mes-prorroga-viernes false ≡ toU64 18 : U64} := refl
 def mes-prorroga-19-banco : run HechosMes :=
-  hechos-mes mes-prorroga-viernes (toU64 2500000) (toU64 0) (valor (toU64 25000)) pagado (toU64 19) true
+  hechos-mes mes-prorroga-viernes (toU64 2500000) (toU64 0) (valor (toU64 25000)) pagado (toU64 19) true (toU64 0) (toU64 0) (toU64 0)
 def c-prorroga-19-banco-si : evidence {cumple-plazo-113E-p4 mes-prorroga-19-banco ≡ true : Bool} := refl
 def mes-prorroga-19-sin-banco : run HechosMes :=
-  hechos-mes mes-prorroga-viernes (toU64 2500000) (toU64 0) (valor (toU64 25000)) pagado (toU64 19) false
+  hechos-mes mes-prorroga-viernes (toU64 2500000) (toU64 0) (valor (toU64 25000)) pagado (toU64 19) false (toU64 0) (toU64 0) (toU64 0)
 def c-prorroga-19-sin-banco-no : evidence {cumple-plazo-113E-p4 mes-prorroga-19-sin-banco ≡ false : Bool} := refl
 def mes-prorroga-22-banco : run HechosMes :=
-  hechos-mes mes-prorroga-viernes (toU64 2500000) (toU64 0) (valor (toU64 25000)) pagado (toU64 22) true
+  hechos-mes mes-prorroga-viernes (toU64 2500000) (toU64 0) (valor (toU64 25000)) pagado (toU64 22) true (toU64 0) (toU64 0) (toU64 0)
 def c-prorroga-22-banco-no : evidence {cumple-plazo-113E-p4 mes-prorroga-22-banco ≡ false : Bool} := refl
 def c-enero-17-si-cierra : evidence {cierra-plazo mes-2026-01 true (toU64 17) ≡ true : Bool} := refl
 def c-enero-21-no-cierra : evidence {cierra-plazo mes-2026-01 true (toU64 21) ≡ false : Bool} := refl
+-- Festivo del párrafo primero: d=17 inhábil y el plazo corre al 18. Pagar el 19 ya no cabe.
+def c-festivo-p1-18 : evidence {ultimo-dia-del-plazo-113E-p4 mes-festivo-p1 true ≡ toU64 18 : U64} := refl
+def c-festivo-p1-sin-banco-18 : evidence {ultimo-dia-del-plazo-113E-p4 mes-festivo-p1 false ≡ toU64 18 : U64} := refl
+def mes-festivo-19 : run HechosMes :=
+  hechos-mes mes-festivo-p1 (toU64 2500000) (toU64 0) (valor (toU64 25000)) pagado (toU64 19) true (toU64 0) (toU64 0) (toU64 0)
+def c-festivo-19-no : evidence {cumple-plazo-113E-p4 mes-festivo-19 ≡ false : Bool} := refl
+-- Ventana sin día hábil: el buscador devuelve 37 y ese día no cierra, así que el pago no es oportuno.
+def c-sin-dia-37 : evidence {ultimo-dia-del-plazo-113E-p4 mes-sin-dia-habil true ≡ toU64 37 : U64} := refl
+def c-sin-dia-37-sin-banco : evidence {ultimo-dia-del-plazo-113E-p4 mes-sin-dia-habil false ≡ toU64 37 : U64} := refl
+def c-sin-dia-no-oportuno : evidence {cumple-plazo-113E-p4 (hechos-de mes-sin-dia-habil) ≡ false : Bool} := refl
+def c-sin-dia-no-cierra : evidence {cierra-plazo mes-sin-dia-habil true (toU64 37) ≡ false : Bool} := refl

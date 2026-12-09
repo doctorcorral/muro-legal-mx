@@ -29,7 +29,7 @@ Las observaciones son **inconsistencias formales** entre textos normativos, dete
 
 ## III. Oportunidad
 
-El decreto publicado en el DOF el 13-11-2026 modifica, a partir del 1 de enero de 2027, el límite de ingresos del RESICO, que pasa de tres millones quinientos mil pesos a cinco millones de pesos, y el monto exento para actividades agrícolas, ganaderas, silvícolas o pesqueras, que pasa de novecientos mil pesos a un millón de pesos. Varias reglas de la RMF 2026 contienen las cantidades anteriores escritas expresamente. La RMF del ejercicio siguiente se ha publicado, en años recientes, en los últimos días de diciembre. Este corpus, cerrado el 9 de diciembre de 2026, no incluye la de 2027. Hoy existe la oportunidad de corregir esas cifras antes de su publicación.
+El decreto publicado en el DOF el 13-11-2026 modifica, a partir del 1 de enero de 2027, el límite de ingresos del RESICO, que pasa de tres millones quinientos mil pesos a cinco millones de pesos, y el monto exento para actividades agrícolas, ganaderas, silvícolas o pesqueras, que pasa de novecientos mil pesos a un millón de pesos. Varias reglas de la RMF 2026 contienen las cantidades anteriores escritas expresamente. La RMF 2026 se publicó el 28 de diciembre de 2025. Este corpus no trae las de años anteriores ni la de 2027, y cerrado el 9 de diciembre de 2026 no incluye esta última. Hoy existe la oportunidad de corregir esas cifras antes de su publicación.
 
 ## IV. Hallazgos
 

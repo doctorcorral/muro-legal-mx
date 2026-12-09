@@ -38,6 +38,14 @@ for y, m in PERIODOS:
 out.append('-- mes-prorroga-viernes: sintético, no es un mes de 2026; d=17 inhábil, d=18 viernes, d=21 hábil')
 inh.append(('mes-prorroga-viernes', lista([17, 19, 20, 26, 27, 33, 34])))
 vie.append(('mes-prorroga-viernes', lista([18, 25, 32])))
+# d=17 es una fecha del párrafo primero del CFF 12 en día de semana (no viernes). El plazo se corre al 18.
+out.append('-- mes-festivo-p1: sintético; d=17 inhábil por fecha del p1, d=18 hábil y no es viernes')
+inh.append(('mes-festivo-p1', lista([17, 19, 20, 26, 27, 33, 34])))
+vie.append(('mes-festivo-p1', lista([25, 32])))
+# Ningún día de 17 a 37 cierra. El buscador devuelve 37 y ese día tampoco cierra.
+out.append('-- mes-sin-dia-habil: sintético; d=17..37 inhábiles. No es un calendario de 2026.')
+inh.append(('mes-sin-dia-habil', lista(list(range(17, 38)))))
+vie.append(('mes-sin-dia-habil', 'false'))
 for fn, rows in (('es-dia-inhabil-cff-12', inh), ('es-viernes', vie)):
     out += ['', f'def {fn} : run Π (+ p : Periodo) → Π (+ d : U64) → Bool :=', '  λ (+ p : Periodo) → λ (+ d : U64) →',
             '    match p motive (λ _ → Bool)'] + [f'      | {n} => {e}' for n, e in rows]
