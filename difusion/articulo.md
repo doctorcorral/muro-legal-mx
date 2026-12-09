@@ -31,7 +31,7 @@ def limite-ingresos-centavos : run U64 := toU64 350000000
 def PagoMensualConforme : spec Π (c : Persona) → Π (h : HechosMes) → Type :=
   λ (c : Persona) → λ (h : HechosMes) →
     {estatus-mes h ≡ pagado : Estatus}
-    × ({declarado-mes h ≡ impuesto-mensual-debido c (ingresos-mes h) (retenido-mes h) : Resultado}
+    × ({declarado-mes h ≡ impuesto-mensual-rmf-2026 c (ingresos-mes h) (venta-mes h) (retenido-mes h) : Resultado}
        × {cumple-plazo-113E-p4 h ≡ true : Bool})
 
 -- Coinducción: una historia de meses es un flujo (el siguiente mes siempre llega).
@@ -65,11 +65,11 @@ Con eso se construyó un grafo de 210 nodos y 469 referencias. Sobre él, un scr
 
 **3. Agropecuarios que rebasan el monto exento.** El 113-E dice que, al exceder el monto, "se deberá pagar el impuesto conforme al Título IV, Capítulo II, Sección IV" en los términos que determinen las reglas del SAT. No hay contradicción: la LIF 2026, artículo 25, fracción II, ordena pagar conforme a la sección únicamente por el excedente de 900 mil pesos, y la regla 3.13.11 detalla el mes y el CFDI. La LIF es ley del ejercicio; no escribe esa base en el 113-E de 2027.
 
-**4. Las cantidades de 2027 (el más urgente).** El decreto publicado en el DOF el 13-11-2026 sube el tope del RESICO de tres millones quinientos mil pesos a "cinco millones de pesos", y el monto exento agropecuario de novecientos mil pesos a "un millón de pesos", a partir del 1 de enero de 2027. La regla 3.13.4 de la RMF 2026 trae escrita la cantidad "$3’500,000.00", y las reglas 3.13.10 y 3.13.11, "$900,000.00". Hoy son correctas. La RMF del ejercicio siguiente se ha publicado, en años recientes, en los últimos días de diciembre. Este corpus, cerrado el 9 de diciembre de 2026, no incluye la de 2027. Si esa resolución repite esos montos, las reglas quedarán desfasadas respecto de la ley desde el primer día de su vigencia. La LIF 2026 trae también «900 mil» en el artículo 25, fracción II, y tampoco pasa a 2027.
+**4. Las cantidades de 2027 (el más urgente).** El decreto publicado en el DOF el 13-11-2026 sube el tope del RESICO de tres millones quinientos mil pesos a "cinco millones de pesos", y el monto exento agropecuario de novecientos mil pesos a "un millón de pesos", a partir del 1 de enero de 2027. La regla 3.13.4 de la RMF 2026 trae escrita la cantidad "$3’500,000.00", y las reglas 3.13.10 y 3.13.11, "$900,000.00". Hoy son correctas. La RMF 2026 se publicó el 28 de diciembre de 2025. Este corpus no trae las de años anteriores ni la de 2027, y cerrado el 9 de diciembre de 2026 no incluye esta última. Si esa resolución repite esos montos, las reglas quedarán desfasadas respecto de la ley desde el primer día de su vigencia. La LIF 2026 trae también «900 mil» en el artículo 25, fracción II, y tampoco pasa a 2027.
 
 **5. ¿Pagos definitivos o no? (prospectivo)** Desde el 1 de enero de 2027, el párrafo tercero del 113-E añade que, cuando los ingresos exceden el tope, "los pagos efectuados en los meses transcurridos se considerarán pagos definitivos". La regla 3.13.5, fracción II, de la RMF 2026 regula el caso de "Los contribuyentes que no consideren como definitivos los pagos efectuados en el Régimen Simplificado de Confianza". La RMF 2026 rige hasta el 31 de diciembre de 2026, así que hoy no hay choque: lo habría solo si la RMF 2027 repite esa fracción, y entonces la opción chocaría con la oración nueva, al menos en el supuesto de exceso de ingresos, que es donde la ley la coloca. Si esa oración alcanza también a los otros supuestos de salida es una lectura discutible.
 
-La herramienta también señala lo que *no* es una contradicción. La retención del 1.25% del artículo 113-J es mayor que las tasas del 1.00% y 1.10% de los dos primeros tramos de la tabla mensual. La retención solo se hace sobre pagos de personas morales; en esos casos, y en los dos primeros tramos, puede generar saldos a favor, pero la regla 3.13.34 prevé su devolución, así que el linter lo reporta como observación estructural y no como error. Un buen linter tiene que distinguir esos casos.
+La herramienta también señala lo que *no* es una contradicción. La retención del 1.25% del artículo 113-J es mayor que las tasas del 1.00% y 1.10% de los dos primeros tramos de la tabla mensual, y solo se hace sobre pagos de personas morales. Si la base de la retención no excede la base del párrafo quinto, el saldo a favor queda en esos dos tramos. Si la base retenida es mayor, el saldo puede aparecer en cualquier tramo. La regla 3.13.34 prevé la devolución, así que el linter lo reporta como observación estructural y no como error. Un buen linter tiene que distinguir esos casos.
 
 ## Lo importante: atrapar el error antes de que se publique
 
@@ -88,4 +88,4 @@ El objetivo no es exhibir a nadie. Es que la ley y sus reglas digan lo mismo, pa
 
 ---
 
-*Fuentes: LISR (Cámara de Diputados, última reforma DOF 13-11-2026); decreto de reforma a la LISR, DOF 12-11-2021; decreto de reforma a la LISR, DOF 13-11-2026; CFF (última reforma DOF 09-04-2026); RMF 2026, DOF 28-12-2025. Las citas son textuales.*
+*Fuentes: LISR (Cámara de Diputados, última reforma DOF 13-11-2026); decreto de reforma a la LISR, DOF 12-11-2021; decreto de reforma a la LISR, DOF 13-11-2026; CFF (última reforma DOF 09-04-2026); RMF 2026, DOF 28-12-2025; LIF para el Ejercicio Fiscal de 2026, DOF 07-11-2025, artículo 25, fracción II. Las citas son textuales.*

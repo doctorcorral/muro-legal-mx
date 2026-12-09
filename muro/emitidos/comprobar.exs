@@ -38,13 +38,23 @@ c.("3.13.24 no", H.se_dedica_exclusivamente_3_13_24(:fisica_agro_activo_no), :fa
 c.("3.13.24 p9 no cubre activo", H.enajenacion_activos_cubierta_por_p9_3_13_24(), :false)
 c.("3.13.25 si", H.puede_aplicar_p9_p10_3_13_25(:fisica_agro_pension), :true)
 c.("3.13.25 no", H.puede_aplicar_p9_p10_3_13_25(:fisica_agro_pension_no), :false)
-c.("3.13.26 bajo", H.releva_retencion_3_13_26(:fisica_agro_bajo), :true)
-c.("3.13.26 excedido", H.releva_retencion_3_13_26(:fisica_agro_sobre), :false)
-c.("3.13.26 sin leyenda", H.releva_retencion_3_13_26(:fisica_agro_exenta), :false)
-c.("retencion esperada excedido", H.retencion_esperada_3_13_26(:fisica_agro_sobre, 2000000), {:valor, 25000})
-c.("causa exceso oculta 113G", H.causa_salida_113E_p3(:fisica_exceso_y_113G), :exceso_ingresos)
+c.("3.13.26 bajo", H.releva_retencion_actividad_3_13_26(:fisica_agro_bajo), :true)
+c.("3.13.26 excedido", H.releva_retencion_actividad_3_13_26(:fisica_agro_sobre), :false)
+c.("3.13.26 sin leyenda", H.releva_retencion_actividad_3_13_26(:fisica_agro_exenta), :false)
+c.("3.13.26 activo actividad", H.releva_retencion_actividad_3_13_26(:fisica_agro_activo), :true)
+c.("retencion actividad exenta", H.retencion_esperada_3_13_26(:fisica_agro_bajo, 2000000, 0), {:valor, 0})
+c.("retencion venta no relevada", H.retencion_esperada_3_13_26(:fisica_agro_activo, 0, 2000000), {:valor, 25000})
+c.("retencion esperada excedido", H.retencion_esperada_3_13_26(:fisica_agro_sobre, 2000000, 0), {:valor, 25000})
+c.("cero agro de activo", H.impuesto_mensual_rmf_2026(:fisica_agro_activo, 10000000, 0, 0), {:valor, 0})
+c.("tabla de la venta", H.impuesto_mensual_rmf_2026(:fisica_agro_activo, 10000000, 10000000, 0), {:valor, 200000})
+c.("ley no exenta al activo", H.impuesto_mensual_debido(:fisica_agro_activo, 10000000, 0), {:valor, 200000})
+c.("cero con pension", H.impuesto_mensual_rmf_2026(:fisica_agro_pension, 8000000, 0, 0), {:valor, 0})
+c.("pension cargada como venta", H.impuesto_mensual_rmf_2026(:fisica_agro_pension, 8000000, 1000000, 0), {:valor, 10000})
+c.("causas exceso y 113G", H.causa_salida_113E_p3(:fisica_exceso_y_113G), {:causas, :true, :true, :false})
+c.("p7 veta si hay incumplimiento", H.reingreso_vedado_por_estas_causas(:fisica_exceso_y_113G), :true)
 for {p, b, w} <- [{:mes_2026_01, :true, 17}, {:mes_2026_04, :true, 18}, {:mes_2026_09, :false, 19}, {:mes_2026_03, :true, 20}, {:mes_2026_03, :false, 17},
-                {:mes_prorroga_viernes, :true, 21}, {:mes_prorroga_viernes, :false, 18}] do
+                {:mes_prorroga_viernes, :true, 21}, {:mes_prorroga_viernes, :false, 18},
+                {:mes_festivo_p1, :true, 18}, {:mes_sin_dia_habil, :true, 37}] do
   c.("ultimo_dia #{p} banco=#{b}", H.ultimo_dia_del_plazo_113E_p4(p, b), w)
 end
 for {n, w} <- [mes_neto_18: :false, mes_abril_18: :true, mes_abril_19: :false, mes_sept_19: :true, mes_sept_20: :false,

@@ -85,10 +85,13 @@ param presento-aclaracion-SOC-ACC-3-13-9 : run Π (+ c : Persona) → Bool  -- r
 param opta-por-totalidad-actividades-3-13-3 : run Π (+ c : Persona) → Bool -- regla 3.13.3 p1
 -- Regla 3.13.24: enajenación de activos fijos, o de activos fijos y terrenos, afectos a la actividad.
 param ingresos-enajenacion-activos-fijos-afectos-centavos : run Π (+ c : Persona) → U64
--- Regla 3.13.25: jubilaciones, pensiones y haberes de retiro del art. 93, fracción IV.
+-- Regla 3.13.25 y art. 93 fr. IV: jubilaciones y pensiones cuyo monto diario no excede de quince
+-- veces el salario mínimo general. El excedente de ese tope se paga en los términos del Título IV
+-- y no entra en este parámetro ni en el cero del pago mensual: la fracción no da
+-- la tasa de ese excedente dentro de la Sección IV, y el salario mínimo diario no está en el 113-E.
 param ingresos-art-93-fr-IV-centavos : run Π (+ c : Persona) → U64
--- Regla 3.13.26: el CFDI trae en Descripción la leyenda de exención del 113-E p9. El texto llega
--- resuelto; no se lee el comprobante.
+-- Regla 3.13.26: el CFDI trae en el campo "Descripcion" (así, sin acento, en el DOF) la leyenda de
+-- exención del 113-E p9. El texto llega resuelto; no se lee el comprobante.
 param cfdi-senala-exencion-113E-p9 : run Π (+ c : Persona) → Bool
 -- CFF art. 12: calendario inyectado. `d` son los días naturales contados desde el último día del
 -- periodo p (d = 17 es el día 17 del mes siguiente). No se inventan días: los da otro libro.
@@ -282,8 +285,8 @@ def SinTratamientosConjuntos-113I-p3 : spec Π (c : Persona) → Type :=
 -- p10: "se considera que los contribuyentes se dedican exclusivamente a las actividades agrícolas,
 --      ganaderas, silvícolas o pesqueras cuando el total de sus ingresos representan el 100% por
 --      estas actividades."
--- No es elegibilidad: es el tratamiento de quien ya está en la Sección. La base del excedente no la
--- fija la ley (la delega a reglas): está en el bloque RMF (regla 3.13.11).
+-- No es elegibilidad: es el tratamiento de quien ya está en la Sección. La base «únicamente por el
+-- monto que exceda» la fija la LIF 2026, art. 25, fracción II. La regla 3.13.11 añade el mes y el CFDI.
 def limite-exencion-agropecuaria-centavos : run U64 := toU64 90000000
 
 -- p10: 100 % = los ingresos agropecuarios son el total. Con total 0 el porcentaje no está definido;
@@ -310,36 +313,26 @@ def paga-excedente-113E-p9 : run Π (+ c : Persona) → Bool :=
 -- «excedan»: solo lo estrictamente mayor al límite. «Los ingresos a que se refiere este artículo»
 -- se modela con el parámetro `ingresos-resico-ejercicio-centavos` (el piloto no decide si entra
 -- también el conjunto del p6).
--- Lectura de prioridad, no el texto: la disyunción del p3 es inclusiva (`sale-de-resico-113E-p3`
--- es verdadera si hay cualquiera). `causa-salida-113E-p3` devuelve una sola causa y el exceso gana:
--- si el ingreso ya pasó el tope, no se leen el 113-G ni el 113-I. Quien salió por las dos queda en
--- la veda del p7 solo si `salio-antes-por-incumplimiento` llega en verdadero; esta función no lo
--- enciende (DESIGN.md §2.2).
+-- La disyunción es inclusiva: las tres causas se leen siempre. El exceso no apaga al 113-G ni al 113-I.
 data CausaSalida : Type where
-  ninguna              : CausaSalida
-  exceso-ingresos      : CausaSalida
-  incumplimiento-113G  : CausaSalida
-  declaraciones-113I   : CausaSalida   -- 113-I p1 solamente
+  causas : Π (+ exceso : Bool) → Π (+ por-113G : Bool) → Π (+ por-113I : Bool) → CausaSalida
 
 def causa-salida-113E-p3 : run Π (+ c : Persona) → CausaSalida :=
   λ (+ c : Persona) →
     match (caber (ingresos-resico-ejercicio-centavos c) limite-ingresos-centavos) motive (λ _ → CausaSalida)
-      | true =>
-        (match (incumple-obligaciones-113G c) motive (λ _ → CausaSalida)
-          | true => incumplimiento-113G
-          | false =>
-            (match (supuesto-113I-p1 c) motive (λ _ → CausaSalida)
-              | true => declaraciones-113I
-              | false => ninguna))
-      | false => exceso-ingresos
+      | true => causas false (incumple-obligaciones-113G c) (supuesto-113I-p1 c)
+      | false => causas true (incumple-obligaciones-113G c) (supuesto-113I-p1 c)
 
 def sale-de-resico-113E-p3 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
     match (causa-salida-113E-p3 c) motive (λ _ → Bool)
-      | ninguna => false
-      | exceso-ingresos => true
-      | incumplimiento-113G => true
-      | declaraciones-113I => true
+      | causas e g i => or e (or g i)
+
+-- El p7 veda el retorno si la salida incluye incumplimiento, aunque también haya exceso.
+def salida-incluye-incumplimiento-113E-p3 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match (causa-salida-113E-p3 c) motive (λ _ → Bool)
+      | causas e g i => or g i
 
 -- La consecuencia: pagar conforme a la Sección I o al Capítulo III «a partir del mes siguiente a la
 -- fecha en que tales ingresos excedan la referida cantidad». Esa frase está pegada al exceso de
@@ -350,13 +343,23 @@ data MomentoSalida : Type where
   desde-mes-siguiente-al-exceso : MomentoSalida   -- p3, texto literal
   mes-no-fijado-por-el-p3      : MomentoSalida   -- 113-G y 113-I: ver regla 3.13.5 (RMF)
 
+-- Si hay exceso, la frase del mes siguiente se aplica a ese exceso aunque concurran otras causas.
+-- Si solo hay 113-G o 113-I, el p3 no trae otra fecha (lectura, sección 2.2 del diseño).
 def momento-de-salida-113E-p3 : run Π (+ k : CausaSalida) → MomentoSalida :=
   λ (+ k : CausaSalida) →
     match k motive (λ _ → MomentoSalida)
-      | ninguna => sin-salida
-      | exceso-ingresos => desde-mes-siguiente-al-exceso
-      | incumplimiento-113G => mes-no-fijado-por-el-p3
-      | declaraciones-113I => mes-no-fijado-por-el-p3
+      | causas e g i =>
+        (match e motive (λ _ → MomentoSalida)
+          | true => desde-mes-siguiente-al-exceso
+          | false =>
+            (match (or g i) motive (λ _ → MomentoSalida)
+              | true => mes-no-fijado-por-el-p3
+              | false => sin-salida))
+
+-- Si estas causas fueran el antecedente del p7: el incumplimiento veta el retorno aunque haya exceso.
+-- Quien solo excedió sigue en la vía de retorno del p7. Quien no salió no tiene veda.
+def reingreso-vedado-por-estas-causas : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → salida-incluye-incumplimiento-113E-p3 c
 
 -- ------------------------------------------------------------------ tabla mensual (113-E p5, texto 2026)
 -- Tasas en puntos base: 1.00% = 100 pb; 10000 pb = 100%.
@@ -484,42 +487,60 @@ data HechosMes : Type where
              → Π (+ estatus : Estatus)     -- si el pago mensual se presentó
              → Π (+ dias : U64)            -- días naturales entre el último día del periodo y el pago
              → Π (+ banco : Bool)          -- el pago se hizo ante una institución de crédito autorizada (CFF 12 p5)
+             → Π (+ agro-mes : U64)        -- del mes: ingresos de la actividad agropecuaria, sin la venta ni la pensión
+             → Π (+ venta-mes : U64)       -- del mes: enajenación de activos fijos afectos (3.13.24, segundo párrafo)
+             → Π (+ pension-mes : U64)     -- del mes: art. 93 fr. IV dentro del tope diario; no es base del p5
              → HechosMes
 
 def ingresos-mes : run Π (+ h : HechosMes) → U64 :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → U64)
-      | hechos-mes p i r d e t b => i
+      | hechos-mes p i r d e t b ag ve pe => i
 
 def retenido-mes : run Π (+ h : HechosMes) → U64 :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → U64)
-      | hechos-mes p i r d e t b => r
+      | hechos-mes p i r d e t b ag ve pe => r
 
 def declarado-mes : run Π (+ h : HechosMes) → Resultado :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → Resultado)
-      | hechos-mes p i r d e t b => d
+      | hechos-mes p i r d e t b ag ve pe => d
 
 def estatus-mes : run Π (+ h : HechosMes) → Estatus :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → Estatus)
-      | hechos-mes p i r d e t b => e
+      | hechos-mes p i r d e t b ag ve pe => e
 
 def periodo-mes : run Π (+ h : HechosMes) → Periodo :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → Periodo)
-      | hechos-mes p i r d e t b => p
+      | hechos-mes p i r d e t b ag ve pe => p
 
 def banco-mes : run Π (+ h : HechosMes) → Bool :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → Bool)
-      | hechos-mes p i r d e t b => b
+      | hechos-mes p i r d e t b ag ve pe => b
 
 def dias-mes : run Π (+ h : HechosMes) → U64 :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → U64)
-      | hechos-mes p i r d e t b => t
+      | hechos-mes p i r d e t b ag ve pe => t
+
+def agro-mes : run Π (+ h : HechosMes) → U64 :=
+  λ (+ h : HechosMes) →
+    match h motive (λ _ → U64)
+      | hechos-mes p i r d e t b ag ve pe => ag
+
+def venta-mes : run Π (+ h : HechosMes) → U64 :=
+  λ (+ h : HechosMes) →
+    match h motive (λ _ → U64)
+      | hechos-mes p i r d e t b ag ve pe => ve
+
+def pension-mes : run Π (+ h : HechosMes) → U64 :=
+  λ (+ h : HechosMes) →
+    match h motive (λ _ → U64)
+      | hechos-mes p i r d e t b ag ve pe => pe
 
 -- Plazo: "a más tardar el día 17 del mes inmediato posterior" (113-E p4; 113-G fr. VI). Con `dias`
 -- contados desde el último día del periodo, pagar el día 17 del mes siguiente es dias = 17; pagar
@@ -657,10 +678,19 @@ def impuesto-mensual-debido : run Π (+ c : Persona) → Π (+ ingresos : U64) �
       | true => isr-mensual-a-pagar-neto (toU64 0) retenido
       | false => isr-mensual-a-pagar-neto ingresos retenido
 
-def PagoMensualConforme : spec Π (c : Persona) → Π (h : HechosMes) → Type :=
+-- Pago de la ley sola: solo el p9 del 113-E, sin las reglas 3.13.24 y 3.13.25.
+def PagoMensualConforme-Ley : spec Π (c : Persona) → Π (h : HechosMes) → Type :=
   λ (c : Persona) → λ (h : HechosMes) →
     {estatus-mes h ≡ pagado : Estatus}
     × ({declarado-mes h ≡ impuesto-mensual-debido c (ingresos-mes h) (retenido-mes h) : Resultado}
+       × {cumple-plazo-113E-p4 h ≡ true : Bool})
+
+-- Pago de ley más RMF 2026. El cero de la actividad usa también la 3.13.24 y la 3.13.25.
+-- La venta del activo afecto no entra en ese cero: se grava aparte (bloque de reglas).
+def PagoMensualConforme : spec Π (c : Persona) → Π (h : HechosMes) → Type :=
+  λ (c : Persona) → λ (h : HechosMes) →
+    {estatus-mes h ≡ pagado : Estatus}
+    × ({declarado-mes h ≡ impuesto-mensual-rmf-2026 c (ingresos-mes h) (venta-mes h) (retenido-mes h) : Resultado}
        × {cumple-plazo-113E-p4 h ≡ true : Bool})
 
 -- Coinducción: una historia de meses es un flujo (el siguiente mes siempre llega).
@@ -683,7 +713,8 @@ param hechos-del-periodo : run Π (+ p : Periodo) → HechosMes
   uncons : CumplimientoPeriodos c ps → PagoMensualConforme c (hechos-del-periodo (head ps)) × CumplimientoPeriodos c (tail ps)
 
 -- ================================================================== LIF 2026 y RMF 2026
--- Bloque aparte: estas definiciones usan la ley; la ley del 113-E no usa ninguna de ellas.
+-- Bloque aparte de la elegibilidad. `Elegible-113E` y `PagoMensualConforme-Ley` no llaman a estas
+-- reglas. `PagoMensualConforme` sí usa `impuesto-mensual-rmf-2026`: es el pago de ley más RMF.
 -- `Elegible-113E` es la ley sola; `Elegible-113E-RMF-2026` es la ley más las reglas de elegibilidad.
 -- La base «únicamente por el monto que exceda» no es una facilidad huérfana de ley: está en la
 -- LIF 2026, art. 25, fracción II. La regla 3.13.11 añade el mes y el CFDI. Las reglas 3.13.24,
@@ -833,21 +864,52 @@ def exento-actividad-3-13-25 : run Π (+ c : Persona) → Bool :=
     and (puede-aplicar-p9-p10-3-13-25 c)
         (caber (ingresos-agropecuarios-ejercicio-centavos c) limite-exencion-agropecuaria-centavos)
 
--- ------------------------------------------------------------------ regla 3.13.26
--- "quedarán relevadas de efectuar la retención del 1.25%" siempre que los ingresos "se encuentren
--- exentos" en el 113-E p9 y el CFDI señale la leyenda. Quien ya excedió no está relevado.
--- El exento de las reglas 3.13.24 y 3.13.25 también cuenta: esas reglas permiten aplicar el p9.
-def exento-para-3-13-26 : run Π (+ c : Persona) → Bool :=
+-- ------------------------------------------------------------------ regla 3.13.26, por operación
+-- "realicen operaciones derivadas de estas actividades" y "siempre que dichos ingresos se encuentren
+-- exentos". El relevo es de esos pagos, no de la persona entera. La enajenación del activo afecto
+-- no está exenta (3.13.24, segundo párrafo): ese pago no se releva.
+-- La actividad está exenta por el p9 de la ley o por la 3.13.24 o la 3.13.25, y el CFDI de esa
+-- operación trae la leyenda. Quien ya excedió no está relevado.
+def actividad-exenta-para-el-pago : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
     or (exento-113E-p9 c)
        (or (exento-actividad-3-13-24 c) (exento-actividad-3-13-25 c))
 
-def releva-retencion-3-13-26 : run Π (+ c : Persona) → Bool :=
+def releva-retencion-actividad-3-13-26 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
-    and (exento-para-3-13-26 c) (cfdi-senala-exencion-113E-p9 c)
+    and (actividad-exenta-para-el-pago c) (cfdi-senala-exencion-113E-p9 c)
 
-def retencion-esperada-3-13-26 : run Π (+ c : Persona) → Π (+ pagos-de-morales : U64) → Resultado :=
-  λ (+ c : Persona) → λ (+ pagos-de-morales : U64) →
-    match (releva-retencion-3-13-26 c) motive (λ _ → Resultado)
-      | true => valor (toU64 0)
-      | false => retencion-113J pagos-de-morales
+-- INTERPRETACIÓN ABIERTA. La regla 3.13.24 dice que por la enajenación "se deberá pagar el impuesto
+-- correspondiente" y no nombra tasa. Quien sigue en la Sección IV paga el ISR de esa sección: la
+-- tabla mensual del 113-E p5 sobre el monto de la venta, no sobre la actividad exenta ni sobre la
+-- pensión del art. 93 fr. IV. Si la actividad no está exenta, la base vuelve a ser `ingresos` del p5.
+def impuesto-mensual-rmf-2026 : run Π (+ c : Persona) → Π (+ ingresos : U64) → Π (+ venta : U64) → Π (+ retenido : U64) → Resultado :=
+  λ (+ c : Persona) → λ (+ ingresos : U64) → λ (+ venta : U64) → λ (+ retenido : U64) →
+    match (actividad-exenta-para-el-pago c) motive (λ _ → Resultado)
+      | true => isr-mensual-a-pagar-neto venta retenido
+      | false => isr-mensual-a-pagar-neto ingresos retenido
+
+def PagoMensualConforme-RMF-2026 : spec Π (c : Persona) → Π (h : HechosMes) → Type :=
+  λ (c : Persona) → λ (h : HechosMes) →
+    PagoMensualConforme c h
+
+-- Retención esperada, partida. `pagos-actividad` se releva si cabe el relevo. `pagos-venta` nunca.
+def retencion-partida-3-13-26 : run Π (+ releva-actividad : Bool) → Π (+ pagos-actividad : U64) → Π (+ pagos-venta : U64) → Resultado :=
+  λ (+ releva-actividad : Bool) → λ (+ pagos-actividad : U64) → λ (+ pagos-venta : U64) →
+    match (match releva-actividad motive (λ _ → Resultado)
+            | true => valor (toU64 0)
+            | false => retencion-113J pagos-actividad) motive (λ _ → Resultado)
+      | valor a =>
+        (match (retencion-113J pagos-venta) motive (λ _ → Resultado)
+          | valor v =>
+            (match (sumar a v) motive (λ _ → Resultado)
+              | suma t => valor t
+              | desborde-suma => desborde)
+          | fuera => fuera
+          | desborde => desborde)
+      | fuera => fuera
+      | desborde => desborde
+
+def retencion-esperada-3-13-26 : run Π (+ c : Persona) → Π (+ pagos-actividad : U64) → Π (+ pagos-venta : U64) → Resultado :=
+  λ (+ c : Persona) → λ (+ pagos-actividad : U64) → λ (+ pagos-venta : U64) →
+    retencion-partida-3-13-26 (releva-retencion-actividad-3-13-26 c) pagos-actividad pagos-venta
