@@ -22,9 +22,29 @@ for {p, e, x} <- [{:fisica_agro_exenta, :true, :false}, {:fisica_agro_sobre, :fa
 end
 for {pr, m, b, i} <- [{0, 90000000, 0, 0}, {0, 90000001, 1, 0}, {89000000, 2000000, 1000000, 10000}, {90000000, 3000000, 3000000, 33000}] do
   c.("base_3_13_11 #{pr} #{m}", H.base_mensual_agropecuaria_3_13_11(pr, m), {:valor, b})
-  c.("isr_3_13_11 #{pr} #{m}", H.isr_mensual_agropecuario_3_13_11(pr, m), {:valor, i})
+  c.("isr_3_13_11 #{pr} #{m}", H.isr_mensual_agropecuario_3_13_11(pr, m, 0), {:valor, i})
 end
-for {p, b, w} <- [{:mes_2026_01, :true, 17}, {:mes_2026_04, :true, 18}, {:mes_2026_09, :false, 19}, {:mes_2026_03, :true, 20}, {:mes_2026_03, :false, 17}] do
+c.("isr retenido 250 sobre cruce", H.isr_mensual_agropecuario_3_13_11(89000000, 2000000, 25000), {:valor, 0})
+c.("saldo retenido 250 sobre cruce", H.saldo_a_favor_agropecuario_3_13_11(89000000, 2000000, 25000), {:valor, 15000})
+c.("base tramo cruzado", H.base_mensual_agropecuaria_3_13_11(89000000, 3500000), {:valor, 2500000})
+c.("isr tramo por la base", H.isr_mensual_agropecuario_3_13_11(89000000, 3500000, 0), {:valor, 25000})
+c.("base ya excedido estricto", H.base_mensual_agropecuaria_3_13_11(90000001, 3000000), {:valor, 3000000})
+c.("impuesto exento bajo", H.impuesto_mensual_debido(:fisica_agro_bajo, 10000000, 0), {:valor, 0})
+c.("impuesto no exento", H.impuesto_mensual_debido(:fisica, 10000000, 0), {:valor, 200000})
+c.("exclusivo cero", H.se_dedica_exclusivamente_113E_p10(:fisica_agro_cero), :true)
+c.("3.13.24 ley no", H.se_dedica_exclusivamente_113E_p10(:fisica_agro_activo), :false)
+c.("3.13.24 regla si", H.se_dedica_exclusivamente_3_13_24(:fisica_agro_activo), :true)
+c.("3.13.24 no", H.se_dedica_exclusivamente_3_13_24(:fisica_agro_activo_no), :false)
+c.("3.13.24 p9 no cubre activo", H.enajenacion_activos_cubierta_por_p9_3_13_24(), :false)
+c.("3.13.25 si", H.puede_aplicar_p9_p10_3_13_25(:fisica_agro_pension), :true)
+c.("3.13.25 no", H.puede_aplicar_p9_p10_3_13_25(:fisica_agro_pension_no), :false)
+c.("3.13.26 bajo", H.releva_retencion_3_13_26(:fisica_agro_bajo), :true)
+c.("3.13.26 excedido", H.releva_retencion_3_13_26(:fisica_agro_sobre), :false)
+c.("3.13.26 sin leyenda", H.releva_retencion_3_13_26(:fisica_agro_exenta), :false)
+c.("retencion esperada excedido", H.retencion_esperada_3_13_26(:fisica_agro_sobre, 2000000), {:valor, 25000})
+c.("causa exceso oculta 113G", H.causa_salida_113E_p3(:fisica_exceso_y_113G), :exceso_ingresos)
+for {p, b, w} <- [{:mes_2026_01, :true, 17}, {:mes_2026_04, :true, 18}, {:mes_2026_09, :false, 19}, {:mes_2026_03, :true, 20}, {:mes_2026_03, :false, 17},
+                {:mes_prorroga_viernes, :true, 21}, {:mes_prorroga_viernes, :false, 18}] do
   c.("ultimo_dia #{p} banco=#{b}", H.ultimo_dia_del_plazo_113E_p4(p, b), w)
 end
 for {n, w} <- [mes_neto_18: :false, mes_abril_18: :true, mes_abril_19: :false, mes_sept_19: :true, mes_sept_20: :false,
