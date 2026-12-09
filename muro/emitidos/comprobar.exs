@@ -1,0 +1,38 @@
+# Ejecuta el Elixir emitido por `muro emit muro/hechos.muro --backend elixir` (Muro 0.27.8) y compara
+# con lo que fijan las pruebas `refl` de hechos.muro. Uso:
+#   elixir -r <repo de muro>/lib/muro/word.ex -r muro/emitidos/hechos.ex muro/emitidos/comprobar.exs
+alias Hechos, as: H
+c = fn name, got, want -> IO.puts("#{if got == want, do: "OK ", else: "MAL"} #{name}: #{inspect(got)}") ; if got != want, do: System.halt(1) end
+for {p, w} <- [fisica: :true, moral: :false, fisica_tope: :true, fisica_sobre_tope: :false, fisica_socia: :false,
+               fisica_salario_tope: :true, fisica_salario_sobre: :false, fisica_inactiva_rfc: :false, fisica_reanuda_tope: :true,
+               fisica_reanuda_sobre: :false, fisica_sin_32D: :false, fisica_69B: :false, fisica_salio_incumplimiento: :false,
+               fisica_salio_exceso_vuelve: :true, fisica_salio_exceso_sin_corriente: :false, fisica_salio_exceso_sobre: :false,
+               fisica_salio_ambos: :false, fisica_estimulo: :true, fisica_agro_exenta: :true, fisica_socia_3139: :false,
+               fisica_parcial_3133: :true, fisica_inicia_tope: :true, fisica_inicia_sobre: :false, fisica_parte_relacionada: :false,
+               fisica_extranjera_ep: :false, fisica_rfp: :false, fisica_art94: :false] do
+  c.("puede_optar_113E #{p}", H.puede_optar_113E(p), w)
+end
+for {p, w} <- [fisica: :true, fisica_socia_3139: :true, fisica_socia_3139_sin_aclaracion: :false, fisica_parte_relacionada_3139: :false,
+               fisica_socia: :false, fisica_parcial_3133: :false, fisica_69B: :false] do
+  c.("puede_optar_113E_rmf_2026 #{p}", H.puede_optar_113E_rmf_2026(p), w)
+end
+c.("cumple_113I_p3 fisica_estimulo", H.cumple_113I_p3(:fisica_estimulo), :false)
+for {p, e, x} <- [{:fisica_agro_exenta, :true, :false}, {:fisica_agro_sobre, :false, :true}, {:fisica_agro_99, :false, :false}] do
+  c.("exento_113E_p9 #{p}", H.exento_113E_p9(p), e); c.("paga_excedente_113E_p9 #{p}", H.paga_excedente_113E_p9(p), x)
+end
+for {pr, m, b, i} <- [{0, 90000000, 0, 0}, {0, 90000001, 1, 0}, {89000000, 2000000, 1000000, 10000}, {90000000, 3000000, 3000000, 33000}] do
+  c.("base_3_13_11 #{pr} #{m}", H.base_mensual_agropecuaria_3_13_11(pr, m), {:valor, b})
+  c.("isr_3_13_11 #{pr} #{m}", H.isr_mensual_agropecuario_3_13_11(pr, m), {:valor, i})
+end
+for {p, b, w} <- [{:mes_2026_01, :true, 17}, {:mes_2026_04, :true, 18}, {:mes_2026_09, :false, 19}, {:mes_2026_03, :true, 20}, {:mes_2026_03, :false, 17}] do
+  c.("ultimo_dia #{p} banco=#{b}", H.ultimo_dia_del_plazo_113E_p4(p, b), w)
+end
+for {n, w} <- [mes_neto_18: :false, mes_abril_18: :true, mes_abril_19: :false, mes_sept_19: :true, mes_sept_20: :false,
+               mes_marzo_20_banco: :true, mes_marzo_18_sin_banco: :false, mes_marzo_21_banco: :false] do
+  c.("cumple_plazo_113E_p4 #{n}", H.cumple_plazo_113E_p4(apply(H, n, [])), w)
+end
+for {i, w} <- [{2500000, {:valor, 25000}}, {8333333, {:valor, 125000}}, {20833334, {:valor, 520800}}, {350000000, {:valor, 8750000}}, {350000001, :fuera}] do
+  c.("isr_mensual_a_pagar #{i}", H.isr_mensual_a_pagar(i), w)
+end
+c.("neto 83,333.33 - 999.48", H.isr_mensual_a_pagar_neto(8333333, 99948), {:valor, 25100})
+IO.puts("todo bien")

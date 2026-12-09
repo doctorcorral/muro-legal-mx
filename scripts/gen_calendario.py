@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Genera en muro/hechos.muro el calendario inyectado del CFF art. 12 para los periodos de juguete.
+Días inhábiles: sábados, domingos y las fechas del CFF art. 12 p1 que caen en 2026 o enero de 2027
+(1-ene, primer lunes de febrero, tercer lunes de marzo, 1 y 5 de mayo, 16-sep, tercer lunes de
+noviembre, 25-dic; el 1-dic sexenal no toca en 2026). No incluye vacaciones (p2: para declaraciones
+y pagos son hábiles) ni cierres de oficinas (p5), que el SAT da a conocer; no se inventa ninguno.
+`d` = días naturales desde el último día del periodo; se escribe la ventana 17..37 que usa el modelo."""
+import datetime as D, calendar, os, re
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+F = os.path.join(ROOT, 'muro', 'hechos.muro')
+PERIODOS = [(2026, 1), (2026, 2), (2026, 3), (2026, 4), (2026, 9)]
+def nth_monday(y, m, n):
+    d = D.date(y, m, 1); d += D.timedelta((7 - d.weekday()) % 7); return d + D.timedelta(7 * (n - 1))
+FERIADOS = set()
+for y in (2026, 2027):
+    FERIADOS |= {D.date(y, 1, 1), nth_monday(y, 2, 1), nth_monday(y, 3, 3), D.date(y, 5, 1), D.date(y, 5, 5),
+                 D.date(y, 9, 16), nth_monday(y, 11, 3), D.date(y, 12, 25)}
+def nombre(y, m): return f'mes-{y}-{m:02d}'
+def ultimo(y, m): return D.date(y, m, calendar.monthrange(y, m)[1])
+def lista(ds):
+    if not ds: return 'false'
+    e = f'igual-u64 d (toU64 {ds[-1]})'
+    for x in reversed(ds[:-1]): e = f'or (igual-u64 d (toU64 {x})) ({e})'
+    return e
+out = ['-- BEGIN calendario (generado por scripts/gen_calendario.py; no editar a mano)', '-- ' + __doc__.split('\n')[1]]
+inh, vie = [], []
+for y, m in PERIODOS:
+    base = ultimo(y, m)
+    dias = [(d, base + D.timedelta(d)) for d in range(17, 38)]
+    i = [d for d, f in dias if f.weekday() >= 5 or f in FERIADOS]
+    v = [d for d, f in dias if f.weekday() == 4]
+    out.append(f'-- {nombre(y, m)}: d=17 es {base + D.timedelta(17)} ({(base + D.timedelta(17)).strftime("%A")}); inhábiles d={i}; viernes d={v}')
+    inh.append((nombre(y, m), lista(i))); vie.append((nombre(y, m), lista(v)))
+for fn, rows in (('es-dia-inhabil-cff-12', inh), ('es-viernes', vie)):
+    out += ['', f'def {fn} : run Π (+ p : Periodo) → Π (+ d : U64) → Bool :=', '  λ (+ p : Periodo) → λ (+ d : U64) →',
+            '    match p motive (λ _ → Bool)'] + [f'      | {n} => {e}' for n, e in rows]
+out.append('-- END calendario')
+blk = '\n'.join(out)
+src = open(F, encoding='utf-8').read()
+if '-- BEGIN calendario' in src:
+    src = re.sub(r'-- BEGIN calendario.*?-- END calendario', lambda m: blk, src, flags=re.S)
+else:
+    a = src.index('-- ------------------------------------------------------------------ flujos de meses de juguete')
+    src = src[:a] + blk + '\n\n' + src[a:]
+open(F, 'w', encoding='utf-8').write(src)
+print(blk[:1500])

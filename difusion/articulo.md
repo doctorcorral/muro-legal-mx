@@ -32,7 +32,7 @@ def PagoMensualConforme : spec Π (h : HechosMes) → Type :=
   λ (h : HechosMes) →
     {estatus-mes h ≡ pagado : Estatus}
     × ({declarado-mes h ≡ isr-mensual-a-pagar-neto (ingresos-mes h) (retenido-mes h) : Resultado}
-       × {cumple-plazo-dia-17 (dias-mes h) ≡ true : Bool})
+       × {cumple-plazo-113E-p4 h ≡ true : Bool})
 
 -- Coinducción: una historia de meses es un flujo (el siguiente mes siempre llega).
 ν Historia (s : Stream HechosMes) : Type where
@@ -43,7 +43,7 @@ def PagoMensualConforme : spec Π (h : HechosMes) → Type :=
   uncons : CumplimientoMensual s → PagoMensualConforme (head s) × CumplimientoMensual (tail s)
 ```
 
-El modelo (`resico_113E.muro`) declara como parámetros los hechos del contribuyente, así que se verifica a través de `hechos.muro`, que los suministra con datos de ejemplo: `muro check muro/hechos.muro` con Muro v0.27.1 responde "All terms check." (el archivo de la norma, solo, no pasa porque cada `param` lo suministra un archivo que lo importa).
+El modelo (`resico_113E.muro`) declara como parámetros los hechos del contribuyente, así que se verifica a través de `hechos.muro`, que los suministra con datos de ejemplo: `muro check muro/hechos.muro` con Muro v0.27.8 responde "All terms check." (el archivo de la norma, solo, no pasa porque cada `param` lo suministra un archivo que lo importa).
 
 ## El piloto
 
@@ -65,7 +65,7 @@ Con eso se construyó un grafo de 208 nodos y 469 referencias. Sobre él, un scr
 
 **4. Las cantidades de 2027 (el más urgente).** El decreto publicado en el DOF el 13-11-2026 sube el tope del RESICO de tres millones quinientos mil pesos a "cinco millones de pesos", y el monto exento agropecuario de novecientos mil pesos a "un millón de pesos", a partir del 1 de enero de 2027. La regla 3.13.4 de la RMF 2026 trae escrita la cantidad "$3’500,000.00", y las reglas 3.13.10 y 3.13.11, "$900,000.00". Hoy son correctas. Si la RMF 2027, que normalmente se publica a finales de diciembre, repite esos montos, las reglas quedarán desfasadas respecto de la ley desde el primer día de su vigencia.
 
-**5. ¿Pagos definitivos o no? (prospectivo)** Desde el 1 de enero de 2027, el párrafo tercero del 113-E añade que, cuando los ingresos exceden el tope, "los pagos efectuados en los meses transcurridos se considerarán pagos definitivos". La regla 3.13.5, fracción II, de la RMF 2026 regula el caso de "los contribuyentes que no consideren como definitivos los pagos efectuados en el Régimen Simplificado de Confianza". La RMF 2026 rige hasta el 31 de diciembre de 2026, así que hoy no hay choque: lo habría solo si la RMF 2027 repite esa fracción, y entonces la opción chocaría con la oración nueva, al menos en el supuesto de exceso de ingresos, que es donde la ley la coloca. Si esa oración alcanza también a los otros supuestos de salida es una lectura discutible.
+**5. ¿Pagos definitivos o no? (prospectivo)** Desde el 1 de enero de 2027, el párrafo tercero del 113-E añade que, cuando los ingresos exceden el tope, "los pagos efectuados en los meses transcurridos se considerarán pagos definitivos". La regla 3.13.5, fracción II, de la RMF 2026 regula el caso de "Los contribuyentes que no consideren como definitivos los pagos efectuados en el Régimen Simplificado de Confianza". La RMF 2026 rige hasta el 31 de diciembre de 2026, así que hoy no hay choque: lo habría solo si la RMF 2027 repite esa fracción, y entonces la opción chocaría con la oración nueva, al menos en el supuesto de exceso de ingresos, que es donde la ley la coloca. Si esa oración alcanza también a los otros supuestos de salida es una lectura discutible.
 
 La herramienta también señala lo que *no* es una contradicción. La retención del 1.25% del artículo 113-J es mayor que las tasas del 1.00% y 1.10% de los dos primeros tramos de la tabla mensual. La retención solo se hace sobre pagos de personas morales; en esos casos, y en los dos primeros tramos, puede generar saldos a favor, pero la regla 3.13.34 prevé su devolución, así que el linter lo reporta como observación estructural y no como error. Un buen linter tiene que distinguir esos casos.
 

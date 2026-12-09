@@ -1,16 +1,22 @@
 -- resico_113E.muro — LISR art. 113-E (RESICO personas físicas), texto vigente en 2026
--- (incorporado por el decreto DOF 12-11-2021; límite 3,500,000 pesos).
+-- (incorporado por el decreto DOF 12-11-2021; límite 3,500,000 pesos). Alcance v1.0: ver DESIGN.md §0.
 --
--- spec     : elegibilidad (113-E párrafos 1, 2, 6 y 8: ruta del p1 o ruta del p6) y causas de salida
---            (párrafo 3, con 113-G y 113-I p1).
--- run      : tabla mensual (113-E párrafo 5) en centavos y puntos base; retención del 113-J p2
---            restada antes del ajuste de pago del CFF art. 20, párrafo décimo; plazo del día 17.
--- No modelado: declaración anual (113-F), corrimiento a día hábil (CFF art. 12), base de CFDI
--- cobrados sin IVA, calendario de la consecuencia de salida, regla 3.13.9 (bandera 12).
+-- LEY (LISR y CFF):
+--   spec : elegibilidad (113-E p1, p2, p6, p7 y p8; 113-H fr. I a IV): ruta del p1 o del p6;
+--          causas de salida (113-E p3, con 113-G y 113-I p1); prohibición del 113-I p3 (aparte);
+--          exención agropecuaria (113-E p9 y p10, aparte: no es elegibilidad).
+--   run  : tabla mensual (113-E p5) en centavos y puntos base; retención del 113-J p2 restada antes
+--          del ajuste de pago del CFF art. 20 p10; plazo del día 17 (113-E p4) con la prórroga del
+--          CFF art. 12 p5 sobre un calendario inyectado (param).
+-- RMF 2026 (reglas, jerarquía inferior, en bloque aparte al final de la elegibilidad):
+--   3.13.3 p1 (totalidad de actividades), 3.13.9 (excepción al 113-E p8 fr. I) y 3.13.11 (base
+--   agropecuaria sobre el excedente). La ley no depende de las reglas; las reglas usan la ley.
+-- No modelado: declaración anual (113-F) y su acreditamiento, texto 2027, base de CFDI cobrados
+--   sin IVA, mes de la consecuencia de salida, reglas 3.13.3 p2 y 3.13.4 (ver DESIGN.md §0).
 -- coinducción: ν Historia con forma de flujo (índice Stream HechosMes) y
 --            ν CumplimientoMensual, la obligación mensual del 113-E párrafos 4 y 5.
 --
--- Los hechos del contribuyente (¿es persona física?, ingresos, etc.) no los
+-- Los hechos del contribuyente (¿es persona física?, ingresos, calendario, etc.) no los
 -- decide la norma: son `param` que suministra otro libro (hechos.muro).
 
 import "std:bool.muro"
@@ -35,8 +41,11 @@ param inicia-actividades : run Π (+ c : Persona) → Bool
 param ingresos-estimados-anualizados-centavos : run Π (+ c : Persona) → U64
 -- p6: ingresos de los Capítulos I y VI del Título IV en el ejercicio inmediato anterior
 param ingresos-capitulos-I-VI-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64
--- p8 fracciones I a IV
-param es-socio-accionista-integrante-o-parte-relacionada : run Π (+ c : Persona) → Bool
+-- p8 fracciones I a IV. La fr. I tiene dos supuestos ("Sean socios, accionistas o integrantes de
+-- personas morales o cuando sean partes relacionadas en los términos del artículo 90"): se separan
+-- porque la regla 3.13.9 exceptúa solo el primero.
+param es-socio-accionista-o-integrante-de-persona-moral : run Π (+ c : Persona) → Bool
+param es-parte-relacionada-art-90 : run Π (+ c : Persona) → Bool
 param residente-extranjero-con-establecimiento-permanente : run Π (+ c : Persona) → Bool
 param ingresos-regimenes-fiscales-preferentes : run Π (+ c : Persona) → Bool
 param percibe-ingresos-art-94-fr-III-IV-V-VI : run Π (+ c : Persona) → Bool
@@ -47,6 +56,30 @@ param incumple-obligaciones-113G : run Π (+ c : Persona) → Bool
 -- pagos mensuales en un año calendario, consecutivos o no, o no presentar la declaración anual.
 -- No incluye la suspensión en el RFC del 113-I p2.
 param supuesto-113I-p1 : run Π (+ c : Persona) → Bool
+-- 113-E p7 (texto 2026): antecedente de salida del régimen y condiciones para volver.
+param salio-antes-por-incumplimiento : run Π (+ c : Persona) → Bool   -- dejó de tributar "por el incumplimiento de sus obligaciones fiscales"
+param salio-antes-por-exceso : run Π (+ c : Persona) → Bool           -- dejó de tributar por haber "excedido el monto de tres millones quinientos mil pesos"
+param ingresos-obtenidos-ejercicio-anterior-p7-centavos : run Π (+ c : Persona) → U64  -- "los ingresos obtenidos en el ejercicio inmediato anterior"
+param estuvo-al-corriente-p7 : run Π (+ c : Persona) → Bool          -- "hayan estado al corriente en el cumplimiento de sus obligaciones fiscales"
+-- 113-H fracciones I a IV
+param activo-en-rfc : run Π (+ c : Persona) → Bool                    -- fr. I
+param reanuda-actividades : run Π (+ c : Persona) → Bool              -- fr. II, "En el caso de reanudación de actividades"
+param ingresos-cfdi-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64  -- fr. II, "ingresos amparados en comprobantes fiscales digitales por Internet"
+param al-corriente-32D : run Π (+ c : Persona) → Bool                 -- fr. III
+param en-listado-69B-p4 : run Π (+ c : Persona) → Bool                -- fr. IV
+-- 113-I p3
+param aplica-otros-tratamientos-con-beneficios-o-estimulos : run Π (+ c : Persona) → Bool
+-- 113-E p9 y p10: ingresos del ejercicio (efectivamente cobrados)
+param ingresos-totales-ejercicio-centavos : run Π (+ c : Persona) → U64
+param ingresos-agropecuarios-ejercicio-centavos : run Π (+ c : Persona) → U64
+-- RMF 2026 (no son ley): hechos que solo usan las reglas
+param en-supuesto-regla-3-13-9 : run Π (+ c : Persona) → Bool         -- alguna de las fracciones I a IV de la regla
+param presento-aclaracion-SOC-ACC-3-13-9 : run Π (+ c : Persona) → Bool  -- regla 3.13.9 p2
+param opta-por-totalidad-actividades-3-13-3 : run Π (+ c : Persona) → Bool -- regla 3.13.3 p1
+-- CFF art. 12: calendario inyectado. `d` son los días naturales contados desde el último día del
+-- periodo p (d = 17 es el día 17 del mes siguiente). No se inventan días: los da otro libro.
+param es-dia-inhabil-cff-12 : run Π (+ p : Periodo) → Π (+ d : U64) → Bool   -- p1 (sábados, domingos y fechas listadas) o p5 (oficinas cerradas)
+param es-viernes : run Π (+ p : Periodo) → Π (+ d : U64) → Bool
 
 -- ------------------------------------------------------------------ resultados numéricos
 data Resultado : Type where
@@ -64,6 +97,14 @@ def sumar : run Π (+ a : U64) → Π (b : U64) → Suma :=
       | wsome s => suma s
       | wnone => desborde-suma
 
+-- Igualdad de U64 como Bool. Existe como función aparte porque `muro emit` (0.27.1 y 0.27.8) falla
+-- con `eqi` directo sobre campos ligados por un match a un constructor: murolang/muro#435.
+def igual-u64 : run Π (+ a : U64) → Π (+ b : U64) → Bool :=
+  λ (+ a : U64) → λ (+ b : U64) →
+    match (eqi a b) motive (λ _ → Bool)
+      | wtrue => true
+      | wfalse => false
+
 def caber : run Π (+ a : U64) → Π (b : U64) → Bool :=
   λ (+ a : U64) → λ (b : U64) →
     match (lei a b) motive (λ _ → Bool)
@@ -75,13 +116,31 @@ def caber : run Π (+ a : U64) → Π (b : U64) → Bool :=
 def limite-ingresos-centavos : run U64 := toU64 350000000
 
 -- ------------------------------------------------------------------ elegibilidad: run (evaluable) y spec (significado)
+-- p1: "Los contribuyentes personas físicas que realicen únicamente actividades empresariales,
+--      profesionales u otorguen el uso o goce temporal de bienes, podrán optar por pagar el impuesto
+--      sobre la renta en los términos establecidos en esta Sección, siempre que la totalidad de sus
+--      ingresos propios de la actividad o las actividades señaladas que realicen, obtenidos en el
+--      ejercicio inmediato anterior, no hubieran excedido de la cantidad de tres millones quinientos mil pesos."
+-- p8: "No podrán aplicar lo previsto en esta Sección las personas físicas a que se refiere el primer
+--      párrafo de este artículo en los supuestos siguientes:"
+--   fr. I "Sean socios, accionistas o integrantes de personas morales o cuando sean partes relacionadas
+--          en los términos del artículo 90 de esta Ley."
+--   fr. II "Sean residentes en el extranjero que tengan uno o varios establecimientos permanentes en el país."
+--   fr. III "Cuenten con ingresos sujetos a regímenes fiscales preferentes."
+--   fr. IV "Perciban los ingresos a que se refieren las fracciones III, IV, V y VI del artículo 94 de esta Ley."
 def no-excluido-113E-p8 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
-    and (not (es-socio-accionista-integrante-o-parte-relacionada c))
+    and (not (es-socio-accionista-o-integrante-de-persona-moral c))
+      (and (not (es-parte-relacionada-art-90 c))
       (and (not (residente-extranjero-con-establecimiento-permanente c))
         (and (not (ingresos-regimenes-fiscales-preferentes c))
-             (not (percibe-ingresos-art-94-fr-III-IV-V-VI c))))
+             (not (percibe-ingresos-art-94-fr-III-IV-V-VI c)))))
 
+-- p2: "Los contribuyentes a que se refiere el párrafo anterior que inicien actividades, podrán optar
+--      por pagar el impuesto conforme a lo establecido en esta Sección, cuando estimen que sus ingresos
+--      del ejercicio no excederán del límite establecido en el párrafo anterior."  La anualización
+--      ("dividirán los ingresos manifestados entre el número de días que comprende el periodo y el
+--      resultado se multiplicará por 365") llega ya hecha en `ingresos-estimados-anualizados-centavos`.
 def cumple-limite-113E-p1 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
     match (inicia-actividades c) motive (λ _ → Bool)
@@ -92,12 +151,16 @@ def cumple-limite-113E-p1 : run Π (+ c : Persona) → Bool :=
 -- en su lectura literal: un contribuyente con salarios no pasa por aquí), ingresos propios del
 -- ejercicio anterior dentro del límite (o estimación anualizada si inicia actividades, p2) y
 -- ninguna exclusión del p8.
-def puede-optar-113E-p1 : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) →
+-- `sin-exclusion` es el veredicto del p8: el de la ley (`no-excluido-113E-p8`) o el que resulta de la
+-- regla 3.13.9 (bloque RMF, abajo). Así la ruta es la misma y solo cambia quién decide la exclusión.
+def ruta-113E-p1 : run Π (+ c : Persona) → Π (+ sin-exclusion : Bool) → Bool :=
+  λ (+ c : Persona) → λ (+ sin-exclusion : Bool) →
     and (es-persona-fisica c)
       (and (realiza-unicamente-actividades-113E-p1 c)
-        (and (cumple-limite-113E-p1 c)
-             (no-excluido-113E-p8 c)))
+        (and (cumple-limite-113E-p1 c) sin-exclusion))
+
+def puede-optar-113E-p1 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → ruta-113E-p1 c (no-excluido-113E-p8 c)
 
 -- p6: "también podrán aplicar lo dispuesto en esta Sección cuando además obtengan
 --      ingresos de los señalados en los Capítulos I y VI del Título IV ..., siempre que
@@ -117,22 +180,110 @@ def cumple-limite-113E-p6 : run Π (+ c : Persona) → Bool :=
 
 -- Ruta del p6: persona física, actividades únicas aparte de los Capítulos I y VI, suma dentro del
 -- límite y las mismas exclusiones del p8 (no se saltan por tener salarios).
-def puede-optar-113E-p6 : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) →
+def ruta-113E-p6 : run Π (+ c : Persona) → Π (+ sin-exclusion : Bool) → Bool :=
+  λ (+ c : Persona) → λ (+ sin-exclusion : Bool) →
     and (es-persona-fisica c)
       (and (realiza-unicamente-actividades-113E-aparte-de-cap-I-VI c)
-        (and (cumple-limite-113E-p6 c)
-             (no-excluido-113E-p8 c)))
+        (and (cumple-limite-113E-p6 c) sin-exclusion))
 
--- Puede optar por la ruta del p1 o por la del p6.
+def puede-optar-113E-p6 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → ruta-113E-p6 c (no-excluido-113E-p8 c)
+
+-- 113-H: "Los contribuyentes que opten por pagar el impuesto sobre la renta en términos de esta
+-- Sección, deberán cumplir con lo siguiente:" fr. I "Encontrarse activos en el Registro Federal de
+-- Contribuyentes."; fr. II "En el caso de reanudación de actividades, que en el ejercicio inmediato
+-- anterior, los ingresos amparados en comprobantes fiscales digitales por Internet no hayan excedido
+-- de tres millones quinientos mil pesos."; fr. III "Encontrarse al corriente en el cumplimiento de
+-- sus obligaciones fiscales de conformidad con lo previsto en el artículo 32-D del Código Fiscal de
+-- la Federación."; fr. IV "No encontrarse en el listado de contribuyentes publicados por el Servicio
+-- de Administración Tributaria en términos del artículo 69-B, cuarto párrafo del Código Fiscal de la
+-- Federación."  Son requisitos de quien opta: entran en la elegibilidad (ambas rutas).
+def cumple-113H-fr-II : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match (reanuda-actividades c) motive (λ _ → Bool)
+      | true => caber (ingresos-cfdi-ejercicio-anterior-centavos c) limite-ingresos-centavos
+      | false => true
+
+def cumple-113H : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (activo-en-rfc c)
+      (and (cumple-113H-fr-II c)
+        (and (al-corriente-32D c)
+             (not (en-listado-69B-p4 c))))
+
+-- 113-E p7 (texto 2026): "Cuando los contribuyentes dejen de tributar conforme a esta Sección, por el
+-- incumplimiento de sus obligaciones fiscales, en ningún caso podrán volver a tributar en los términos
+-- de la misma. Tratándose de aquellos contribuyentes que hayan excedido el monto de tres millones
+-- quinientos mil pesos a que se refiere el primer párrafo de este artículo, podrán volver a tributar
+-- conforme a esta Sección, siempre que los ingresos obtenidos en el ejercicio inmediato anterior a
+-- aquél de que se trate, no excedan de tres millones quinientos mil pesos y hayan estado al corriente
+-- en el cumplimiento de sus obligaciones fiscales."
+-- La veda por incumplimiento gana si hay ambos antecedentes ("en ningún caso"). Quien nunca salió
+-- no tiene restricción del p7.
+def cumple-reingreso-113E-p7 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match (salio-antes-por-incumplimiento c) motive (λ _ → Bool)
+      | true => false
+      | false =>
+        (match (salio-antes-por-exceso c) motive (λ _ → Bool)
+          | true => and (caber (ingresos-obtenidos-ejercicio-anterior-p7-centavos c) limite-ingresos-centavos)
+                        (estuvo-al-corriente-p7 c)
+          | false => true)
+
+-- Puede optar (ley): ruta del p1 o del p6, y además el 113-H y el p7.
 def puede-optar-113E : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) → or (puede-optar-113E-p1 c) (puede-optar-113E-p6 c)
+  λ (+ c : Persona) →
+    and (or (puede-optar-113E-p1 c) (puede-optar-113E-p6 c))
+      (and (cumple-113H c) (cumple-reingreso-113E-p7 c))
 
 -- La especificación: qué significa "puede optar" según el 113-E. Es un tipo;
 -- una prueba de él es evidencia de que el contribuyente es elegible.
 def Elegible-113E : spec Π (c : Persona) → Type :=
   λ (c : Persona) →
     {puede-optar-113E c ≡ true : Bool}
+
+-- ------------------------------------------------------------------ 113-I p3 (aparte: ni elegibilidad ni salida)
+-- "Los contribuyentes que tributen en esta Sección no podrán aplicar conjuntamente otros
+--  tratamientos fiscales que otorguen beneficios o estímulos."
+-- Es una prohibición para quien ya tributa en la Sección; la ley no la pone como requisito para optar
+-- ni como causa de salida (el 113-E p3 cita el 113-I solo en lo "relativo a las declaraciones").
+def cumple-113I-p3 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → not (aplica-otros-tratamientos-con-beneficios-o-estimulos c)
+
+def SinTratamientosConjuntos-113I-p3 : spec Π (c : Persona) → Type :=
+  λ (c : Persona) → {cumple-113I-p3 c ≡ true : Bool}
+
+-- ------------------------------------------------------------------ agropecuarios (113-E p9 y p10, aparte)
+-- p9: "Las personas físicas que se dediquen exclusivamente a las actividades agrícolas, ganaderas,
+--      silvícolas o pesqueras, cuyos ingresos en el ejercicio no excedan de novecientos mil pesos
+--      efectivamente cobrados, no pagarán el impuesto sobre la renta por los ingresos provenientes de
+--      dichas actividades. En caso de que los referidos ingresos excedan dicho monto, a partir de la
+--      declaración mensual correspondiente se deberá pagar el impuesto conforme al Título IV,
+--      Capítulo II, Sección IV de esta Ley, en los términos que se determine mediante reglas de
+--      carácter general que al efecto emita el Servicio de Administración Tributaria."
+-- p10: "se considera que los contribuyentes se dedican exclusivamente a las actividades agrícolas,
+--      ganaderas, silvícolas o pesqueras cuando el total de sus ingresos representan el 100% por
+--      estas actividades."
+-- No es elegibilidad: es el tratamiento de quien ya está en la Sección. La base del excedente no la
+-- fija la ley (la delega a reglas): está en el bloque RMF (regla 3.13.11).
+def limite-exencion-agropecuaria-centavos : run U64 := toU64 90000000
+
+-- p10: 100 % = los ingresos agropecuarios son el total. Con total 0 el porcentaje no está definido;
+-- el modelo lo trata como exclusivo, sin efecto porque no hay ingresos que gravar.
+def se-dedica-exclusivamente-113E-p10 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    igual-u64 (ingresos-agropecuarios-ejercicio-centavos c) (ingresos-totales-ejercicio-centavos c)
+
+def exento-113E-p9 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (se-dedica-exclusivamente-113E-p10 c)
+        (caber (ingresos-agropecuarios-ejercicio-centavos c) limite-exencion-agropecuaria-centavos)
+
+-- "En caso de que los referidos ingresos excedan dicho monto": exclusivo y estrictamente mayor.
+def paga-excedente-113E-p9 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (se-dedica-exclusivamente-113E-p10 c)
+        (not (caber (ingresos-agropecuarios-ejercicio-centavos c) limite-exencion-agropecuaria-centavos))
 
 -- p3: "en caso de que los ingresos a que se refiere este artículo excedan de tres
 --      millones quinientos mil pesos en cualquier momento del año de tributación, o se
@@ -263,7 +414,7 @@ def isr-mensual-a-pagar : run Π (+ ingresos : U64) → Resultado :=
 def retencion-113J : run Π (+ pagos-de-morales : U64) → Resultado :=
   λ (+ pagos-de-morales : U64) → aplicar (toU64 125) pagos-de-morales
 
--- 113-J p2: la retención "será considerada en el pago mensual". Se resta del impuesto de la tabla
+-- 113-J p2: "El impuesto retenido en los términos de este artículo será considerado en el pago mensual". Se resta del impuesto de la tabla
 -- ANTES del ajuste de pago del CFF art. 20 (el artículo ajusta "para efectuar su pago", es decir,
 -- el neto). Si lo retenido supera el impuesto del mes no hay pago (valor 0) y la diferencia es
 -- saldo a favor (regla 3.13.34 de la RMF permite pedir su devolución), que se expone aparte.
@@ -307,38 +458,47 @@ data HechosMes : Type where
              → Π (+ declarado : Resultado) -- impuesto determinado en el pago mensual presentado
              → Π (+ estatus : Estatus)     -- si el pago mensual se presentó
              → Π (+ dias : U64)            -- días naturales entre el último día del periodo y el pago
+             → Π (+ banco : Bool)          -- el pago se hizo ante una institución de crédito autorizada (CFF 12 p5)
              → HechosMes
 
 def ingresos-mes : run Π (+ h : HechosMes) → U64 :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → U64)
-      | hechos-mes p i r d e t => i
+      | hechos-mes p i r d e t b => i
 
 def retenido-mes : run Π (+ h : HechosMes) → U64 :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → U64)
-      | hechos-mes p i r d e t => r
+      | hechos-mes p i r d e t b => r
 
 def declarado-mes : run Π (+ h : HechosMes) → Resultado :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → Resultado)
-      | hechos-mes p i r d e t => d
+      | hechos-mes p i r d e t b => d
 
 def estatus-mes : run Π (+ h : HechosMes) → Estatus :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → Estatus)
-      | hechos-mes p i r d e t => e
+      | hechos-mes p i r d e t b => e
+
+def periodo-mes : run Π (+ h : HechosMes) → Periodo :=
+  λ (+ h : HechosMes) →
+    match h motive (λ _ → Periodo)
+      | hechos-mes p i r d e t b => p
+
+def banco-mes : run Π (+ h : HechosMes) → Bool :=
+  λ (+ h : HechosMes) →
+    match h motive (λ _ → Bool)
+      | hechos-mes p i r d e t b => b
 
 def dias-mes : run Π (+ h : HechosMes) → U64 :=
   λ (+ h : HechosMes) →
     match h motive (λ _ → U64)
-      | hechos-mes p i r d e t => t
+      | hechos-mes p i r d e t b => t
 
 -- Plazo: "a más tardar el día 17 del mes inmediato posterior" (113-E p4; 113-G fr. VI). Con `dias`
--- contados desde el último día del periodo, pagar el día 17 del mes siguiente es dias = 17 (cabe);
--- el día 18 es dias = 18 (no cabe); pagar dentro del propio mes (dias = 0) cabe.
--- NO modelado: el corrimiento a día hábil si el 17 es inhábil (CFF art. 12) ni la regla 2.8.3.1 / 3.13.6
--- de la RMF (ADSC en zonas rurales).
+-- contados desde el último día del periodo, pagar el día 17 del mes siguiente es dias = 17; pagar
+-- dentro del propio mes (dias = 0) cabe. `cumple-plazo-dia-17` es la comparación sin calendario.
 def plazo-dia-17 : run U64 := toU64 17
 
 def cumple-plazo-dia-17 : run Π (+ dias : U64) → Bool :=
@@ -346,6 +506,99 @@ def cumple-plazo-dia-17 : run Π (+ dias : U64) → Bool :=
     match (lei dias (toU64 17)) motive (λ _ → Bool)
       | wtrue => true
       | wfalse => false
+
+-- CFF art. 12 (texto en corpus/doc_txt/CFF.txt):
+--   p1: "En los plazos fijados en días no se contarán los sábados, los domingos ni el 1o. de enero; ..."
+--   p2: "Tampoco se contarán en dichos plazos, los días en que tengan vacaciones generales las
+--        autoridades fiscales federales, excepto cuando se trate de plazos para la presentación de
+--        declaraciones y pago de contribuciones, exclusivamente, en cuyos casos esos días se consideran
+--        hábiles."  (las vacaciones NO corren el día 17: el calendario inyectado no debe marcarlas)
+--   p3: "aquéllos en que se señale una fecha determinada para su extinción se computarán todos los días."
+--   p5: "si el último día del plazo o en la fecha determinada, las oficinas ante las que se vaya a hacer
+--        el trámite permanecen cerradas durante el horario normal de labores o se trate de un día
+--        inhábil, se prorrogará el plazo hasta el siguiente día hábil. ... También se prorrogará el plazo
+--        hasta el siguiente día hábil, cuando sea viernes el último día del plazo en que se deba
+--        realizar el pago de contribuciones, ante las instituciones de crédito autorizadas."
+-- El día 17 es una fecha determinada (p3); la prórroga del p5 se aplica de forma repetida: el último
+-- día es el primer d ≥ 17 que es hábil y que, si el pago es ante banco, no es viernes. Ejemplo: 17
+-- jueves inhábil → viernes 18 → con banco, lunes 21. `es-dia-inhabil-cff-12` lo inyecta otro libro
+-- (incluye las oficinas cerradas del p5); el modelo no conoce fechas. Busca hasta d = 37 (21 días):
+-- si los 21 fueran inhábiles devolvería 37 (no ocurre con el p1, cuyo máximo seguido es 3 días).
+-- La habilitación de días inhábiles (p6) "no alterará el cálculo de plazos" y la suspensión por
+-- fuerza mayor (p7) va por disposiciones generales: ninguna de las dos está modelada.
+def cierra-plazo : run Π (+ p : Periodo) → Π (+ banco : Bool) → Π (+ d : U64) → Bool :=
+  λ (+ p : Periodo) → λ (+ banco : Bool) → λ (+ d : U64) →
+    and (not (es-dia-inhabil-cff-12 p d)) (not (and banco (es-viernes p d)))
+
+def ultimo-dia-del-plazo-113E-p4 : run Π (+ p : Periodo) → Π (+ banco : Bool) → U64 :=
+  λ (+ p : Periodo) → λ (+ banco : Bool) →
+    match (cierra-plazo p banco (toU64 17)) motive (λ _ → U64)
+      | true => toU64 17
+      | false =>
+        (match (cierra-plazo p banco (toU64 18)) motive (λ _ → U64)
+          | true => toU64 18
+          | false =>
+            (match (cierra-plazo p banco (toU64 19)) motive (λ _ → U64)
+              | true => toU64 19
+              | false =>
+                (match (cierra-plazo p banco (toU64 20)) motive (λ _ → U64)
+                  | true => toU64 20
+                  | false =>
+                    (match (cierra-plazo p banco (toU64 21)) motive (λ _ → U64)
+                      | true => toU64 21
+                      | false =>
+                        (match (cierra-plazo p banco (toU64 22)) motive (λ _ → U64)
+                          | true => toU64 22
+                          | false =>
+                            (match (cierra-plazo p banco (toU64 23)) motive (λ _ → U64)
+                              | true => toU64 23
+                              | false =>
+                                (match (cierra-plazo p banco (toU64 24)) motive (λ _ → U64)
+                                  | true => toU64 24
+                                  | false =>
+                                    (match (cierra-plazo p banco (toU64 25)) motive (λ _ → U64)
+                                      | true => toU64 25
+                                      | false =>
+                                        (match (cierra-plazo p banco (toU64 26)) motive (λ _ → U64)
+                                          | true => toU64 26
+                                          | false =>
+                                            (match (cierra-plazo p banco (toU64 27)) motive (λ _ → U64)
+                                              | true => toU64 27
+                                              | false =>
+                                                (match (cierra-plazo p banco (toU64 28)) motive (λ _ → U64)
+                                                  | true => toU64 28
+                                                  | false =>
+                                                    (match (cierra-plazo p banco (toU64 29)) motive (λ _ → U64)
+                                                      | true => toU64 29
+                                                      | false =>
+                                                        (match (cierra-plazo p banco (toU64 30)) motive (λ _ → U64)
+                                                          | true => toU64 30
+                                                          | false =>
+                                                            (match (cierra-plazo p banco (toU64 31)) motive (λ _ → U64)
+                                                              | true => toU64 31
+                                                              | false =>
+                                                                (match (cierra-plazo p banco (toU64 32)) motive (λ _ → U64)
+                                                                  | true => toU64 32
+                                                                  | false =>
+                                                                    (match (cierra-plazo p banco (toU64 33)) motive (λ _ → U64)
+                                                                      | true => toU64 33
+                                                                      | false =>
+                                                                        (match (cierra-plazo p banco (toU64 34)) motive (λ _ → U64)
+                                                                          | true => toU64 34
+                                                                          | false =>
+                                                                            (match (cierra-plazo p banco (toU64 35)) motive (λ _ → U64)
+                                                                              | true => toU64 35
+                                                                              | false =>
+                                                                                (match (cierra-plazo p banco (toU64 36)) motive (λ _ → U64)
+                                                                                  | true => toU64 36
+                                                                                  | false =>
+                                                                                    (match (cierra-plazo p banco (toU64 37)) motive (λ _ → U64)
+                                                                                      | true => toU64 37
+                                                                                      | false => toU64 37))))))))))))))))))))
+
+def cumple-plazo-113E-p4 : run Π (+ h : HechosMes) → Bool :=
+  λ (+ h : HechosMes) →
+    caber (dias-mes h) (ultimo-dia-del-plazo-113E-p4 (periodo-mes h) (banco-mes h))
 
 -- p4: "calcularán y pagarán el impuesto en forma mensual a más tardar el día 17 del mes
 --      inmediato posterior a aquél al que corresponda el pago"
@@ -355,7 +608,7 @@ def cumple-plazo-dia-17 : run Π (+ dias : U64) → Bool :=
 -- Obligación de cada mes, tres condiciones:
 --   (1) el pago se presentó (estatus pagado);
 --   (2) lo declarado es el impuesto de la tabla menos la retención, ajustado al peso (CFF 20);
---   (3) se pagó a más tardar el día 17 del mes siguiente.
+--   (3) se pagó a más tardar el día 17 del mes siguiente, prorrogado según el CFF art. 12 p5.
 -- NO modelado, deliberadamente: la declaración anual de abril (113-E p4, 113-F, 113-G fr. VII; la
 -- regla 3.13.7 de la RMF releva de ella solo por ingresos del RESICO: bandera 4) y el acreditamiento
 -- de pagos mensuales y retenciones en esa anual (113-F p2). Tampoco se verifica que la base sea de
@@ -364,7 +617,7 @@ def PagoMensualConforme : spec Π (h : HechosMes) → Type :=
   λ (h : HechosMes) →
     {estatus-mes h ≡ pagado : Estatus}
     × ({declarado-mes h ≡ isr-mensual-a-pagar-neto (ingresos-mes h) (retenido-mes h) : Resultado}
-       × {cumple-plazo-dia-17 (dias-mes h) ≡ true : Bool})
+       × {cumple-plazo-113E-p4 h ≡ true : Bool})
 
 -- Coinducción: una historia de meses es un flujo (el siguiente mes siempre llega).
 ν Historia (s : Stream HechosMes) : Type where
@@ -383,3 +636,71 @@ param hechos-del-periodo : run Π (+ p : Periodo) → HechosMes
 
 ν CumplimientoPeriodos (ps : Stream Periodo) : Type where
   uncons : CumplimientoPeriodos ps → PagoMensualConforme (hechos-del-periodo (head ps)) × CumplimientoPeriodos (tail ps)
+
+-- ================================================================== RMF 2026 (reglas, no ley)
+-- Bloque aparte: estas definiciones usan la ley; la ley no usa ninguna de ellas. `Elegible-113E` es la
+-- ley sola; `Elegible-113E-RMF-2026` es la ley más las reglas que tocan la elegibilidad.
+
+-- Regla 3.13.9 p1: "Para los efectos del artículo 113-E, octavo párrafo, fracción I de la Ley del ISR,
+-- quedan exceptuados de lo señalado en dicha fracción, los contribuyentes que se ubiquen en alguno de
+-- los siguientes supuestos:" (fr. I a IV: socios de ciertas personas morales). p2: "deberán presentar
+-- un caso de aclaración a través del Portal del SAT, bajo la etiqueta SOC_ACC_3.13.9., ... a fin de
+-- optar por tributar en el Régimen Simplificado de Confianza."
+-- Las cuatro fracciones hablan de socios, accionistas o integrantes: la excepción no alcanza a las
+-- partes relacionadas del art. 90 (segundo supuesto de la fr. I). Bandera 12.
+def socio-exceptuado-regla-3-13-9 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → and (en-supuesto-regla-3-13-9 c) (presento-aclaracion-SOC-ACC-3-13-9 c)
+
+def no-excluido-113E-p8-con-regla-3-13-9 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (or (not (es-socio-accionista-o-integrante-de-persona-moral c)) (socio-exceptuado-regla-3-13-9 c))
+      (and (not (es-parte-relacionada-art-90 c))
+        (and (not (residente-extranjero-con-establecimiento-permanente c))
+          (and (not (ingresos-regimenes-fiscales-preferentes c))
+               (not (percibe-ingresos-art-94-fr-III-IV-V-VI c)))))
+
+-- Regla 3.13.3 p1: "las personas físicas que opten por tributar conforme al Título IV, Capítulo II,
+-- Sección IV del mismo ordenamiento, deberán hacerlo por la totalidad de sus actividades
+-- empresariales, profesionales u otorgamiento del uso o goce temporal de bienes."
+def puede-optar-113E-rmf-2026 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (or (ruta-113E-p1 c (no-excluido-113E-p8-con-regla-3-13-9 c))
+            (ruta-113E-p6 c (no-excluido-113E-p8-con-regla-3-13-9 c)))
+      (and (cumple-113H c)
+        (and (cumple-reingreso-113E-p7 c) (opta-por-totalidad-actividades-3-13-3 c)))
+
+def Elegible-113E-RMF-2026 : spec Π (c : Persona) → Type :=
+  λ (c : Persona) → {puede-optar-113E-rmf-2026 c ≡ true : Bool}
+
+-- Regla 3.13.11: "las personas físicas cuyos ingresos en el ejercicio excedan de $900,000.00 ...,
+-- deberán pagar el ISR a partir del mes en que esto suceda, únicamente por los ingresos obtenidos que
+-- excedan de dicho límite, que estén amparados por los CFDI efectivamente cobrados en el mes de que se
+-- trate."  Es la regla a la que remite el 113-E p9 ("en los términos que se determine mediante
+-- reglas"); bandera 5. Base del mes: con `previo` (cobrado en meses anteriores del ejercicio) y `mes`:
+--   previo + mes ≤ 900,000.00          → 0
+--   previo ≥ 900,000.00                → mes
+--   en otro caso (el mes cruza el límite) → previo + mes − 900,000.00
+def base-mensual-agropecuaria-3-13-11 : run Π (+ previo : U64) → Π (+ mes : U64) → Resultado :=
+  λ (+ previo : U64) → λ (+ mes : U64) →
+    match (sumar previo mes) motive (λ _ → Resultado)
+      | suma t =>
+        (match (caber t limite-exencion-agropecuaria-centavos) motive (λ _ → Resultado)
+          | true => valor (toU64 0)
+          | false =>
+            (match (caber limite-exencion-agropecuaria-centavos previo) motive (λ _ → Resultado)
+              | true => valor mes
+              | false =>
+                (match (subc t limite-exencion-agropecuaria-centavos) motive (λ _ → Resultado)
+                  | wsome e => valor e
+                  | wnone => desborde)))
+      | desborde-suma => desborde
+
+-- El pago: la tabla mensual del p5 (la de la Sección IV a la que remite el p9) aplicada a esa base,
+-- y el ajuste del CFF art. 20. INTERPRETACIÓN (abierta): el tramo de la tabla se elige por la base
+-- (el excedente), no por el ingreso total del mes; la regla no lo dice.
+def isr-mensual-agropecuario-3-13-11 : run Π (+ previo : U64) → Π (+ mes : U64) → Resultado :=
+  λ (+ previo : U64) → λ (+ mes : U64) →
+    match (base-mensual-agropecuaria-3-13-11 previo mes) motive (λ _ → Resultado)
+      | valor b => isr-mensual-a-pagar b
+      | fuera => fuera
+      | desborde => desborde

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T11:05:12",
+  "generated": "2026-12-09T12:48:24",
   "sources": {
     "LISR_consolidada": {
       "file": "corpus/doc_txt/LISR.txt",
@@ -710,7 +710,7 @@
           "encontrado": true
         }
       ],
-      "nota": "Bandera añadida por la revisión del 8-dic-2026; el linter no la había emitido. La fracción I del párrafo octavo no remite a reglas de carácter general para establecer excepciones, y la regla 3.13.9 exceptúa a socios de personas morales del Título III que no perciban remanente distribuible, a integrantes de las personas morales del art. 79 fr. XIII, a socios de cooperativas de producción agropecuarias (art. 74) y a socios de uniones de crédito agropecuarias. Es una facilidad a favor del contribuyente y la misma clase de tensión ley/regla que las banderas 4 y 7; no se prejuzga su validez. El modelo en Muro (`no-excluido-113E-p8`) sigue el texto de la ley, no la regla, y por eso deja fuera a esos contribuyentes.",
+      "nota": "Bandera añadida por la revisión del 8-dic-2026; el linter no la había emitido. La fracción I del párrafo octavo no remite a reglas de carácter general para establecer excepciones, y la regla 3.13.9 exceptúa a socios de personas morales del Título III que no perciban remanente distribuible, a integrantes de las personas morales del art. 79 fr. XIII, a socios de cooperativas de producción agropecuarias (art. 74) y a socios de uniones de crédito agropecuarias. Es una facilidad a favor del contribuyente y la misma clase de tensión ley/regla que las banderas 4 y 7; no se prejuzga su validez. En Muro la ley y la regla van por separado: `no-excluido-113E-p8` (ley) deja fuera a esos contribuyentes y `no-excluido-113E-p8-con-regla-3-13-9` (bloque RMF) los admite si están en un supuesto de la regla y presentaron la aclaración del p2; la excepción no alcanza a las partes relacionadas del art. 90 (pruebas `rmf-3139-ley-no`, `rmf-3139-regla-si`).",
       "estado": "activa"
     }
   ],

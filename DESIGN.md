@@ -1,6 +1,51 @@
 # lex-mx — Diseño: formalizar el derecho mexicano en Muro (piloto RESICO personas físicas)
 
-Estado: borrador del paso 1 del piloto, con las fases 1 y 2 de la revisión de 8-dic-2026 aplicadas (ver la sección 7 y `review/REVISION_GROK_XHIGH.md`). Todo el texto legal citado proviene de los archivos descargados en `corpus/` (Cámara de Diputados, DOF). Los fragmentos de Muro son copias literales de `muro/resico_113E.muro` y `muro/hechos.muro`, verificados con Muro 0.27.1.
+Estado: **v1.0, alcance cerrado** (tag `v1.0`, “Piloto RESICO 2026, alcance cerrado”), con las fases 1 y 2 de la revisión de 8-dic-2026 aplicadas y la ronda de cierre de 9-dic-2026 (sección 7). Todo el texto legal citado proviene de los archivos descargados en `corpus/` (Cámara de Diputados, DOF, SAT). Los fragmentos de Muro son copias literales de `muro/resico_113E.muro` y `muro/hechos.muro`.
+
+**Versión de Muro fijada: 0.27.8** (`muro --version` → `Muro v0.27.8`). Con ella `muro check muro/hechos.muro` responde “All terms check. Evidence never becomes a run.” y `muro emit muro/hechos.muro --backend elixir` genera `muro/emitidos/hechos.ex`. Hasta `1861f7f` se verificó con 0.27.1; el Elixir emitido por 0.27.8 de ese commit era idéntico byte a byte.
+
+**Citas verificadas.** `python3 scripts/verificar_citas.py` toma cada cita entre comillas dobles de los comentarios de `muro/*.muro` y comprueba que aparece verbatim (espacios normalizados) en `corpus/`: la LISR en el decreto DOF 12-11-2021 (texto de 2026; el consolidado y el decreto de 2026 se excluyen a propósito, para que una cita del texto de 2027 no pase), el CFF consolidado y la RMF 2026. Con `--md` revisa también las citas entre «» de este documento contra todo el corpus. Resultado en v1.0: 50 fragmentos en los libros y 36 en DESIGN.md, 0 sin encontrar.
+
+## 0. Alcance de v1.0
+
+**Qué cubre** (texto vigente en 2026; cada regla con cita verbatim en el código y pruebas `refl` positivas y negativas, sección 4):
+
+| Norma | Qué se modela | Dónde |
+|---|---|---|
+| LISR 113-E p1, p2, p6 | elegibilidad por la ruta del p1 (o estimación anualizada del p2 si inicia actividades) o por la del p6 (más Capítulos I y VI) | `ruta-113E-p1`, `ruta-113E-p6`, `puede-optar-113E` |
+| LISR 113-E p8 fr. I a IV | exclusiones; la fr. I separada en socio/accionista/integrante y parte relacionada (art. 90) | `no-excluido-113E-p8` |
+| LISR 113-H fr. I a IV | requisitos de quien opta: activo en RFC, reanudación ≤ 3,500,000 en CFDI, al corriente (CFF 32-D), fuera del listado del CFF 69-B p4 | `cumple-113H` (dentro de `puede-optar-113E`) |
+| LISR 113-E p7 (2026) | reingreso: veda por incumplimiento; retorno tras exceso si el ejercicio anterior no excede 3,500,000 y estuvo al corriente | `cumple-reingreso-113E-p7` (dentro de `puede-optar-113E`) |
+| LISR 113-E p3, 113-G, 113-I p1 | causas de salida y su momento | `causa-salida-113E-p3`, `momento-de-salida-113E-p3` |
+| LISR 113-I p3 | prohibición de aplicar conjuntamente otros beneficios o estímulos (aparte) | `cumple-113I-p3`, `SinTratamientosConjuntos-113I-p3` |
+| LISR 113-E p9, p10 | exención agropecuaria de 900,000 y exclusividad al 100 % (aparte) | `exento-113E-p9`, `paga-excedente-113E-p9` |
+| LISR 113-E p4, p5; 113-J p2; CFF 20 p10 | pago mensual: tabla, retención, ajuste al peso | `isr-mensual-a-pagar-neto` |
+| LISR 113-E p4; CFF 12 p1, p2, p3, p5 | plazo del día 17 con prórroga a día hábil (y viernes ante banco) sobre un calendario inyectado | `ultimo-dia-del-plazo-113E-p4`, `PagoMensualConforme` |
+| RMF 2026: 3.13.3 p1, 3.13.9, 3.13.11 | facilidades y condiciones de las reglas, en un bloque aparte de la ley | `Elegible-113E-RMF-2026`, `isr-mensual-agropecuario-3-13-11` |
+
+**Fuera de alcance, explícitamente:**
+
+- **Declaración anual (113-F) y su acreditamiento** (113-F p2: pagos mensuales y retenciones), con la obligación de presentarla (113-E p4, 113-G fr. VII) y la regla 3.13.7, que releva de ella (bandera 4). No se inventó una especificación parcial.
+- **El texto de 2027** (decreto DOF 13-11-2026, en vigor el 1-ene-2027: tope de cinco millones, exento agropecuario de un millón, p7 sin veda, pagos definitivos en el p3). Tendrá su propio libro (sección 3).
+- **Base de los ingresos:** que sean ingresos amparados por CFDI efectivamente cobrados, sin IVA (113-E p5, 113-F). `ingresos` es un hecho dado, no se calcula desde comprobantes.
+- **Anualización del p2:** se recibe ya calculada; no se divide entre días ni se exige el periodo menor de doce meses.
+- **Mes y régimen tras la salida:** no se calcula el mes en que se deja de tributar para el 113-G y el 113-I (el p3 no lo fija; la regla 3.13.5 sí), ni la Sección I o el Capítulo III que siguen.
+- **113-I p2** (suspensión en el RFC): es una facultad de la autoridad, no una causa de salida.
+- **Regla 3.13.4** (ingresos que no cuentan para los 3,500,000): habría que partir los ingresos por artículo (93 fr. XIX inc. a y XXIII, 95, 119 último párrafo, 130 fr. III, 137, 142 fr. IX y XVIII); los `param` de ingresos ya son «ingresos propios de la actividad» y no dicen si traen esos montos. Se declara, no se modela.
+- **Regla 3.13.3 p2** (plataformas tecnológicas, 113-A): excluye *ingresos*, no a la persona; el modelo no reparte ingresos por fuente.
+- **Regla 3.13.9 p3** (no hay vinculación entre cónyuges o parientes salvo relación comercial): es un criterio para determinar el hecho «parte relacionada», que llega como `param`.
+- **Regla 3.13.10** (agropecuarios exentos pueden no presentar declaraciones si emiten CFDI): es una facilidad sobre declaraciones, que el modelo no representa (solo el pago).
+- **CFF 12 p4, p6 y p7:** plazos por mes o año, habilitación de días inhábiles («no alterará el cálculo de plazos») y suspensión por fuerza mayor; y la regla 2.8.3.1 / 3.13.6 (zonas rurales).
+- **Que `retenido` coincida con el 113-J:** lo retenido es un hecho del comprobante; `retencion-113J` solo calcula el monto esperado.
+- **Definiciones externas:** art. 90 (partes relacionadas), regímenes fiscales preferentes (fr. III del p8), qué es «estar al corriente» (CFF 32-D) y el listado del 69-B: todos entran como `param`.
+
+**Interpretaciones abiertas** (decisiones nuestras que debe validar un fiscalista; el código las fija y las pruebas las documentan, no las vuelven ley):
+
+1. **Truncado al centavo** antes del ajuste del CFF 20 p10 (sección 2; pruebas `redondeo-*`). Puede cambiar el peso adeudado.
+2. **Lectura del p6:** «únicamente» del p1 literal y un hecho distinto (“única aparte de los Capítulos I y VI”) para la ruta del p6; la suma del p6 contra el límite; el p6 no cubre a quien inicia actividades (sección 2).
+3. **Tramo de la tabla en la regla 3.13.11:** para el ISR sobre el excedente agropecuario, el tramo de la tabla mensual se elige por la base excedente; la regla no fija la tasa (sección 2.2).
+
+Otras decisiones de lectura, más acotadas, se listan en la sección 2.2.
 
 ## 1. Idea
 
@@ -18,36 +63,41 @@ Los teoremas de la pared (`no-spec-head-⇒`, `no-spec-head-⇐`) impiden que un
 
 ## 2. Cómo se codifica una norma
 
-**Elegibilidad (LISR 113-E, párrafos 1, 2, 6 y 8) como spec.** Se escribe un evaluador `run` booleano y se define la spec como la ecuación de que ese evaluador da `true`. Hay dos rutas, la del párrafo 1 y la del párrafo 6, y `puede-optar-113E` es su disyunción:
+**Elegibilidad (LISR 113-E, párrafos 1, 2, 6, 7 y 8, y 113-H) como spec.** Se escribe un evaluador `run` booleano y se define la spec como la ecuación de que ese evaluador da `true`. Hay dos rutas, la del párrafo 1 y la del párrafo 6; cada una recibe el veredicto de exclusión del p8 como argumento (así la misma ruta sirve para la ley y para la regla 3.13.9). `puede-optar-113E` es la disyunción de las rutas, más el 113-H y el p7:
 
 ```
-def puede-optar-113E-p1 : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) →
+def ruta-113E-p1 : run Π (+ c : Persona) → Π (+ sin-exclusion : Bool) → Bool :=
+  λ (+ c : Persona) → λ (+ sin-exclusion : Bool) →
     and (es-persona-fisica c)
       (and (realiza-unicamente-actividades-113E-p1 c)
-        (and (cumple-limite-113E-p1 c)
-             (no-excluido-113E-p8 c)))
+        (and (cumple-limite-113E-p1 c) sin-exclusion))
 
-def puede-optar-113E-p6 : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) →
-    and (es-persona-fisica c)
-      (and (realiza-unicamente-actividades-113E-aparte-de-cap-I-VI c)
-        (and (cumple-limite-113E-p6 c)
-             (no-excluido-113E-p8 c)))
+def puede-optar-113E-p1 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → ruta-113E-p1 c (no-excluido-113E-p8 c)
 
 def puede-optar-113E : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) → or (puede-optar-113E-p1 c) (puede-optar-113E-p6 c)
+  λ (+ c : Persona) →
+    and (or (puede-optar-113E-p1 c) (puede-optar-113E-p6 c))
+      (and (cumple-113H c) (cumple-reingreso-113E-p7 c))
 
 def Elegible-113E : spec Π (c : Persona) → Type :=
   λ (c : Persona) →
     {puede-optar-113E c ≡ true : Bool}
 ```
 
-Así el mismo objeto sirve para decidir (run, ejecutable) y para razonar (spec/evidence). Las exclusiones del párrafo 8 (fracciones I–IV) están en `no-excluido-113E-p8`, una por parámetro, y las dos rutas pasan por ellas.
+Así el mismo objeto sirve para decidir (run, ejecutable) y para razonar (spec/evidence). Las exclusiones del párrafo 8 (fracciones I–IV) están en `no-excluido-113E-p8`, una por parámetro, y las dos rutas pasan por ellas. La fracción I tiene dos supuestos («Sean socios, accionistas o integrantes de personas morales o cuando sean partes relacionadas en los términos del artículo 90») y van en dos `param` (`es-socio-accionista-o-integrante-de-persona-moral`, `es-parte-relacionada-art-90`), porque la regla 3.13.9 exceptúa solo el primero.
 
-**Decisión sobre «únicamente».** En la ruta del párrafo 1 se conserva en su lectura literal: `realiza-unicamente-actividades-113E-p1` es verdadero solo si los ingresos son únicamente de esas actividades, de modo que quien tiene salarios o intereses no pasa por el párrafo 1. El párrafo 6 los rescata expresamente («también podrán aplicar lo dispuesto en esta Sección cuando además obtengan ingresos de los Capítulos I y VI»), así que su ruta usa otro hecho, `realiza-unicamente-actividades-113E-aparte-de-cap-I-VI`: la actividad es única *aparte* de esos ingresos. Son dos `param` distintos porque son hechos distintos. La ruta del párrafo 6 compara la suma de ingresos propios más los de los Capítulos I y VI del ejercicio anterior con el límite del párrafo 1 (inclusive, «no excedan»), exige persona física y pasa por las exclusiones del párrafo 8; si la suma desborda `U64` no cabe; y no aplica a quien inicia actividades (no tiene ejercicio anterior). Es una lectura nuestra del párrafo 6, no una consecuencia del texto.
+**113-H dentro de la elegibilidad.** El artículo empieza «Los contribuyentes que opten por pagar el impuesto sobre la renta en términos de esta Sección, deberán cumplir con lo siguiente»: son requisitos de quien opta, así que `cumple-113H` entra en `puede-optar-113E` para las dos rutas. Fr. I `activo-en-rfc`; fr. II solo «En el caso de reanudación de actividades»: `ingresos-cfdi-ejercicio-anterior-centavos` contra 3,500,000 (inclusive, «no hayan excedido»); fr. III `al-corriente-32D`; fr. IV `en-listado-69B-p4`. No se modelan como causa de salida: el 113-E p3 enumera el exceso, las obligaciones del 113-G y el 113-I, no el 113-H.
 
-**Hechos como `param`.** La norma no sabe si alguien es persona física; eso es un dato. `resico_113E.muro` declara `param Persona : spec Type`, `param Periodo : spec Type` y 15 `param` de hechos (persona física, las dos lecturas de «únicamente», ingresos, exclusiones, salida del régimen, hechos por periodo). Por eso el archivo solo no pasa `muro check` (el checker dice `param Persona is supplied by a file that imports this one`): se verifica a través de `hechos.muro`, que suministra los parámetros con datos de juguete (diez personas, de `fisica` y `moral` a casos frontera: `fisica-tope`, `fisica-sobre-tope`, `fisica-socia`, `fisica-salario-tope`, `fisica-salario-sobre`, `fisica-salario-socia`, `fisica-incumple-113G`, `fisica-113I-p1`; y dos periodos, `mes-2026-01`, `mes-2026-02`). En un uso real, esos hechos vendrían del RFC, de los CFDI y de los listados del SAT.
+**113-E p7 (reingreso, texto 2026) dentro de la elegibilidad.** «Cuando los contribuyentes dejen de tributar conforme a esta Sección, por el incumplimiento de sus obligaciones fiscales, en ningún caso podrán volver a tributar en los términos de la misma. Tratándose de aquellos contribuyentes que hayan excedido el monto de tres millones quinientos mil pesos [...], podrán volver a tributar conforme a esta Sección, siempre que los ingresos obtenidos en el ejercicio inmediato anterior a aquél de que se trate, no excedan de tres millones quinientos mil pesos y hayan estado al corriente en el cumplimiento de sus obligaciones fiscales.» Es una condición para volver a optar, así que es elegibilidad (`cumple-reingreso-113E-p7`). El antecedente llega en dos `param` (`salio-antes-por-incumplimiento`, `salio-antes-por-exceso`); si hay ambos, gana la veda («en ningún caso»). Quien nunca salió no tiene restricción. «Los ingresos obtenidos» del p7 son un `param` propio (`ingresos-obtenidos-ejercicio-anterior-p7-centavos`), distinto de los «ingresos propios de la actividad» del p1, porque el texto dice cosas distintas. El retorno también tiene que pasar la ruta del p1 o del p6 y el 113-H: el p7 dice cuándo *puede* volver, no exime del resto.
+
+**113-I p3, aparte.** «Los contribuyentes que tributen en esta Sección no podrán aplicar conjuntamente otros tratamientos fiscales que otorguen beneficios o estímulos.» Se dirige a quien ya tributa; no es requisito para optar ni causa de salida (el 113-E p3 cita el 113-I solo en lo «relativo a las declaraciones»). Va como `cumple-113I-p3` y la spec `SinTratamientosConjuntos-113I-p3`; la prueba `i3-estimulo-elegible` fija que no cambia la elegibilidad y `i3-estimulo-no-sale` que no saca del régimen. La ley no dice la consecuencia de violarla; el modelo tampoco.
+
+**Agropecuarios (113-E p9 y p10), aparte.** Es el tratamiento de quien ya está en la Sección, no elegibilidad. p10: «se considera que los contribuyentes se dedican exclusivamente [...] cuando el total de sus ingresos representan el 100% por estas actividades»: `se-dedica-exclusivamente-113E-p10` compara ingresos agropecuarios con el total del ejercicio (igualdad, con `igual-u64`). p9: exento si es exclusivo y los ingresos «no excedan de novecientos mil pesos efectivamente cobrados» (`exento-113E-p9`, inclusive); si es exclusivo y los excede, «se deberá pagar el impuesto conforme al Título IV, Capítulo II, Sección IV de esta Ley, en los términos que se determine mediante reglas» (`paga-excedente-113E-p9`). La ley no fija la base del excedente: la delega en reglas, y la regla 3.13.11 la da (sección 2.3). La exención no cambia la elegibilidad (`a-exenta-elegible`).
+
+**Decisión sobre «únicamente».** En la ruta del párrafo 1 se conserva en su lectura literal: `realiza-unicamente-actividades-113E-p1` es verdadero solo si los ingresos son únicamente de esas actividades, de modo que quien tiene salarios o intereses no pasa por el párrafo 1. El párrafo 6 los rescata expresamente («también podrán aplicar lo dispuesto en esta Sección cuando además obtengan ingresos de los señalados en los Capítulos I y VI»), así que su ruta usa otro hecho, `realiza-unicamente-actividades-113E-aparte-de-cap-I-VI`: la actividad es única *aparte* de esos ingresos. Son dos `param` distintos porque son hechos distintos. La ruta del párrafo 6 compara la suma de ingresos propios más los de los Capítulos I y VI del ejercicio anterior con el límite del párrafo 1 (inclusive, «no excedan»), exige persona física y pasa por las exclusiones del párrafo 8; si la suma desborda `U64` no cabe; y no aplica a quien inicia actividades (no tiene ejercicio anterior). Es una lectura nuestra del párrafo 6, no una consecuencia del texto.
+
+**Hechos como `param`.** La norma no sabe si alguien es persona física; eso es un dato. `resico_113E.muro` declara `param Persona : spec Type`, `param Periodo : spec Type` y 33 `param` más (35 en total): hechos de la persona (persona física, las dos lecturas de «únicamente», ingresos, exclusiones, salida, antecedente del p7, 113-H, 113-I p3, agropecuarios, hechos que solo usan las reglas de la RMF), el calendario del CFF 12 (`es-dia-inhabil-cff-12`, `es-viernes`) y `hechos-del-periodo`. Por eso el archivo solo no pasa `muro check` (el checker dice `param Persona is supplied by a file that imports this one`): se verifica a través de `hechos.muro`, que suministra los parámetros con datos de juguete: 34 personas, cada una de las cuales aísla un requisito (las demás quedan como `fisica`), y cinco periodos (`mes-2026-01`, `-02`, `-03`, `-04`, `-09`). Muro no tiene comodín en `match`, así que el bloque de personas lo genera `scripts/gen_personas.py` (valor por defecto más excepciones) y el calendario `scripts/gen_calendario.py`. En un uso real, esos hechos vendrían del RFC, de los CFDI, de los listados del SAT y de su calendario.
 
 **Tabla mensual (113-E, párrafo 5) como run.** Montos en centavos (`U64`) y tasas en puntos base (1.00 % = 100 pb). Los límites de tramo del texto 2026 son 25,000.00 / 50,000.00 / 83,333.33 / 208,333.33 / 3,500,000.00 pesos:
 
@@ -60,38 +110,62 @@ Por encima del tope la tabla no define tasa: `tasa-pb` devuelve `wnone` y el res
 
 **Retención del 113-J en el pago mensual.** El 113-J p2 manda considerar la retención de 1.25 % en el pago mensual. `isr-mensual-neto-sin-ajustar` resta lo efectivamente retenido (un hecho del mes, `retenido`) del impuesto de la tabla, y el ajuste del CFF 20 se aplica **al neto** (el artículo ajusta «para efectuar su pago»), en `isr-mensual-a-pagar-neto`. Si lo retenido supera el impuesto no hay pago (`valor 0`) y la diferencia sale aparte en `saldo-a-favor-mensual` (la regla 3.13.34 de la RMF permite pedir su devolución). `retencion-113J` calcula el monto esperado (125 pb, truncado al centavo, misma interpretación) pero no interviene en el pago: lo que cuenta es lo retenido. El orden importa: ajustar el bruto y restar da otro resultado que restar y ajustar (`ajuste-sobre-neto`).
 
-**Obligación mensual como proceso coinductivo (113-E, párrafos 4 y 5; 113-G fr. VI; 113-J p2).** Cada mes tiene hechos (`HechosMes`: periodo, ingresos, retención, impuesto declarado, estatus pagado/omitido y días entre el cierre del periodo y el pago). La obligación de un mes y su persistencia en los siguientes:
+**Obligación mensual como proceso coinductivo (113-E, párrafos 4 y 5; 113-G fr. VI; 113-J p2; CFF 12).** Cada mes tiene hechos (`HechosMes`: periodo, ingresos, retención, impuesto declarado, estatus pagado/omitido, días entre el cierre del periodo y el pago, y si se pagó ante una institución de crédito). La obligación de un mes y su persistencia en los siguientes:
 
 ```
 def PagoMensualConforme : spec Π (h : HechosMes) → Type :=
   λ (h : HechosMes) →
     {estatus-mes h ≡ pagado : Estatus}
     × ({declarado-mes h ≡ isr-mensual-a-pagar-neto (ingresos-mes h) (retenido-mes h) : Resultado}
-       × {cumple-plazo-dia-17 (dias-mes h) ≡ true : Bool})
+       × {cumple-plazo-113E-p4 h ≡ true : Bool})
 
 ν CumplimientoMensual (s : Stream HechosMes) : Type where
   uncons : CumplimientoMensual s → PagoMensualConforme (head s) × CumplimientoMensual (tail s)
 ```
 
-El plazo se mide en días naturales desde el último día del periodo: pagar el día 17 del mes siguiente es `dias = 17` (cabe), el día 18 es `dias = 18` (no cabe) y pagar dentro del propio mes cabe. **No modelado, a propósito:** la declaración anual de abril (113-E p4, 113-F, 113-G fr. VII; la regla 3.13.7 releva de ella solo por ingresos del RESICO, bandera 4) y el acreditamiento de pagos y retenciones en ella (113-F p2): no se inventó una especificación; el corrimiento al día hábil siguiente si el 17 es inhábil (CFF art. 12) y la regla 2.8.3.1 / 3.13.6 de la RMF; y que la base sea de CFDI efectivamente cobrados, sin IVA (`ingresos` se toma como hecho ya cumplido).
+**Plazo con día inhábil (CFF art. 12).** El plazo se mide en días naturales `d` desde el último día del periodo: pagar el día 17 del mes siguiente es `d = 17`, y pagar dentro del propio mes cabe. El día 17 es una «fecha determinada» (CFF 12 p3: «se computarán todos los días»), y el p5 la prorroga: «si el último día del plazo o en la fecha determinada, las oficinas ante las que se vaya a hacer el trámite permanecen cerradas durante el horario normal de labores o se trate de un día inhábil, se prorrogará el plazo hasta el siguiente día hábil. [...] También se prorrogará el plazo hasta el siguiente día hábil, cuando sea viernes el último día del plazo en que se deba realizar el pago de contribuciones, ante las instituciones de crédito autorizadas.» `ultimo-dia-del-plazo-113E-p4 p banco` es el primer `d ≥ 17` que es hábil y que, si el pago es ante banco, no es viernes (`cierra-plazo`); `cumple-plazo-113E-p4 h` compara los días del pago con ese último día. El calendario no lo inventa el modelo: `es-dia-inhabil-cff-12 p d` y `es-viernes p d` son `param`. En `hechos.muro` los genera `scripts/gen_calendario.py` con el calendario real de 2026: sábados, domingos y las fechas del p1 («no se contarán los sábados, los domingos ni el 1o. de enero; el primer lunes de febrero [...]; el tercer lunes de marzo [...]; el 1o. y 5 de mayo; el 16 de septiembre; el tercer lunes de noviembre [...] y el 25 de diciembre»). No marca vacaciones del SAT porque el p2 las declara hábiles «cuando se trate de plazos para la presentación de declaraciones y pago de contribuciones», ni cierres de oficinas, que no se conocen de antemano. La búsqueda llega hasta `d = 37` (21 días; con el p1 lo más largo seguido son 3 días inhábiles). `cumple-plazo-dia-17` queda como la comparación sin calendario.
 
-En `hechos.muro` se prueba `cumplimiento-historia : evidence CumplimientoMensual historia-meses` para una historia de juguete: enero 2026 (pagado el día 17) y, a partir de febrero 2026 (pagado el día 10), el mismo mes repetido, sin retención. La prueba se divide en la cabeza y la cola (`cumplimiento-historia-cola`), porque la cola es un flujo distinto.
+En `hechos.muro` se prueba `cumplimiento-historia : evidence CumplimientoMensual historia-meses` para una historia de juguete: enero 2026 (pagado el día 17) y, a partir de febrero 2026 (pagado el día 10), el mismo mes repetido, sin retención. `en-plazo` y `conforme` cuantifican sobre los cinco periodos, incluidos los tres cuyo plazo se prorroga (marzo al lunes 20 de abril, ante banco; abril al lunes 18 de mayo; septiembre al lunes 19 de octubre). La prueba se divide en la cabeza y la cola (`cumplimiento-historia-cola`), porque la cola es un flujo distinto.
 
 ### 2.1 Lo que el booleano de elegibilidad no ve
 
-`puede-optar-113E` y `Elegible-113E` se limitan a las dos rutas descritas arriba (p1 y p6), con persona física, los hechos de «únicamente», el límite y las cuatro exclusiones del p8, cada una como un `param` booleano. No ven, y por eso un `true` no significa que el contribuyente pueda tributar en el RESICO:
+`puede-optar-113E` (ley) y `puede-optar-113E-rmf-2026` (ley más reglas) deciden con los hechos que reciben como `param`. Un `true` significa “con estos hechos, el texto modelado lo permite”, no que el contribuyente pueda tributar en el RESICO:
 
-- **113-E p2 (inicio de actividades):** recibe `ingresos-estimados-anualizados-centavos` ya calculado; no calcula la anualización (ingresos manifestados entre los días del periodo, por 365) ni exige que el periodo sea menor de doce meses.
-- **113-E p6 (ingresos de los Capítulos I y VI):** ya decide (suma frente al límite, persona física y exclusiones del p8), pero con la lectura de «únicamente» descrita arriba y sin cubrir a quien inicia actividades. «Los ingresos obtenidos en el ejercicio inmediato anterior» se toman como los dos montos del ejercicio anterior; no se distingue la base (CFDI cobrados) de los Capítulos I y VI.
-- **113-E p7 (reingreso):** ni la veda por incumplimiento ni el retorno de quien salió por rebasar el tope (en 2026, si el ejercicio anterior no excedió 3,500,000 y estuvo al corriente; desde 2027, a partir del ejercicio siguiente si no excedió cinco millones y está al corriente).
-- **113-E p9 y p10 (agropecuarios):** el exento de 900,000 pesos efectivamente cobrados en 2026 (1,000,000 desde 2027), la exclusividad al 100 % y la consecuencia de rebasarlo.
-- **113-E p8, matices:** la fracción I funde socios, accionistas o integrantes y partes relacionadas del art. 90 en un solo booleano (el art. 90 no está definido); no hay definición de regímenes fiscales preferentes (fr. III); y la regla 3.13.9 exceptúa de la fracción I a ciertos socios (bandera 12), de modo que el código, fiel a la ley, deja fuera a quienes la regla admite.
-- **113-H (cuatro requisitos):** estar activo en el RFC (fr. I); en reanudación de actividades, no haber rebasado el límite en el ejercicio anterior (fr. II: 3,500,000 en 2026; cinco millones desde 2027); estar al corriente según el CFF 32-D (fr. III); y no estar en el listado del CFF 69-B, cuarto párrafo (fr. IV). Ninguno está en el booleano.
-- **113-I p3:** no aplicar conjuntamente otros tratamientos fiscales que otorguen beneficios o estímulos.
-- **Reglas 3.13.3 y 3.13.4:** la opción es por la totalidad de las actividades (y por plataformas tecnológicas no se puede usar la Sección por esos ingresos), y ciertos ingresos de los arts. 93, 95, 119, 130, 137 y 142 no cuentan para el tope de 3,500,000; el parámetro de ingresos no dice si ya vienen netos de esa regla.
-- **Salida (`sale-de-resico-113E-p3`):** el booleano ya viene de una causa (`CausaSalida`: exceso de ingresos, incumplimiento del 113-G o 113-I p1) y la consecuencia «a partir del mes siguiente» se separa en `MomentoSalida`: solo el exceso de ingresos lleva la frase en el p3; para los otros dos el p3 no fija el mes (la regla 3.13.5 de la RMF lo generaliza). No se calcula el mes, ni la Sección I o el Capítulo III que se aplican después. «Los ingresos a que se refiere este artículo» sigue siendo el parámetro `ingresos-resico-ejercicio-centavos`: el piloto no decide si entra también el conjunto del p6. `supuesto-113I-p1` se limita al párrafo primero del 113-I (omitir tres o más pagos mensuales o no presentar la anual); la suspensión en el RFC del p2 no dispara la salida.
+- **Los hechos son entradas.** Que sea persona física, que sus ingresos sean «únicamente» de esas actividades, que esté al corriente (CFF 32-D), que sea parte relacionada (art. 90), que tenga ingresos sujetos a regímenes preferentes o que aparezca en el listado del 69-B se reciben, no se deciden.
+- **113-E p2:** la estimación anualizada llega ya calculada (ver sección 0).
+- **113-E p6:** con la lectura de «únicamente» de la sección 2 (interpretación abierta 2), sin cubrir a quien inicia actividades; no se distingue la base (CFDI cobrados) de los Capítulos I y VI.
+- **113-E p7:** el antecedente (por qué salió) es un hecho; el modelo no lo deriva de la historia de meses.
+- **Reglas que no se modelan:** 3.13.4 y 3.13.3 p2 (sección 0).
+- **Salida (`sale-de-resico-113E-p3`):** el booleano viene de una causa (`CausaSalida`: exceso de ingresos, incumplimiento del 113-G o 113-I p1) y la consecuencia «a partir del mes siguiente» se separa en `MomentoSalida`: solo el exceso de ingresos lleva la frase en el p3; para los otros dos el p3 no fija el mes (la regla 3.13.5 de la RMF lo generaliza). «los ingresos a que se refiere este artículo» es el parámetro `ingresos-resico-ejercicio-centavos`: el piloto no decide si entra también el conjunto del p6. `supuesto-113I-p1` se limita al párrafo primero del 113-I; la suspensión en el RFC del p2 no dispara la salida. Ni el 113-H, ni el 113-I p3, ni la exención agropecuaria son causas de salida en el texto, y el modelo no los trata como tales.
 
-`PagoMensualConforme` ya resta la retención del 113-J p2 antes del ajuste y exige el plazo del día 17, pero sigue sin ser un juicio de cumplimiento completo: no modela la declaración anual de abril ni su acreditamiento, ni el corrimiento por día inhábil, ni valida que la retención sea la correcta (`retenido` es un hecho del comprobante de retención) ni que la base sea de CFDI cobrados, sin IVA. No debe usarse como oráculo de cumplimiento mientras no se resuelvan.
+`PagoMensualConforme` resta la retención del 113-J p2 antes del ajuste y exige el plazo del día 17 prorrogado por el CFF 12 p5, pero no es un juicio de cumplimiento completo: no modela la declaración anual ni su acreditamiento, ni valida que la retención sea la correcta ni que la base sea de CFDI cobrados, sin IVA. Para un agropecuario que excede el exento, el pago mensual que corresponde es el de la regla 3.13.11 (`isr-mensual-agropecuario-3-13-11`), no `isr-mensual-a-pagar-neto`; `PagoMensualConforme` usa el segundo y no distingue al agropecuario. No debe usarse como oráculo de cumplimiento.
+
+### 2.2 Decisiones de lectura (además de las tres interpretaciones abiertas)
+
+- **«No exceda» / «no hayan excedido» / «no excedan»** son inclusivos en todos los límites (3,500,000 del p1, p6, p7 y 113-H fr. II; 900,000 del p9); «excedan» (p3, p9 segunda oración) es estricto.
+- **p7, «por el incumplimiento de sus obligaciones fiscales»** abarca la salida por el 113-G y por el 113-I p1 (omitir pagos o la anual). Ambos son incumplimientos; el p3 los distingue del exceso. Con ambos antecedentes gana la veda.
+- **p7, «ingresos obtenidos»** se toma como un hecho distinto de los «ingresos propios de la actividad» del p1.
+- **p7 y 113-H** se exigen también en la ruta del p6 (el p6 dice que «también podrán aplicar lo dispuesto en esta Sección», no que se salten sus requisitos).
+- **113-H fr. II** solo se evalúa si hay reanudación de actividades; si no, la fracción no aplica.
+- **p10, 100 %** se lee como igualdad exacta de centavos entre ingresos agropecuarios y totales del ejercicio. Con total 0 el porcentaje no está definido; el modelo lo trata como exclusivo, sin efecto porque no hay ingresos que gravar.
+- **CFF 12 p5, prórroga repetida:** si el día al que se prorroga es viernes y el pago es ante banco, se vuelve a prorrogar (17 jueves inhábil → 18 viernes → lunes 21). El texto dice «cuando sea viernes el último día del plazo», y tras la primera prórroga el último día es el viernes.
+- **CFF 12 p5, viernes ante banco** depende de un hecho del pago (`banco` en `HechosMes`), no del calendario. Las pruebas de marzo muestran los dos casos.
+- **Regla 3.13.11, tramo de la tabla:** el impuesto del excedente se calcula con la tabla mensual del p5 aplicada a la base excedente (el tramo lo da la base, no el ingreso total del mes). La regla dice «pagar el ISR [...] únicamente por los ingresos obtenidos que excedan de dicho límite» y no fija la tasa; la Sección IV a la que remite el p9 tiene esa tabla. Es una lectura nuestra: si la tasa se eligiera por el ingreso del mes, el resultado cambiaría en los meses que cruzan tramos.
+- **Regla 3.13.9 p2** (aclaración SOC_ACC_3.13.9) se lee como condición para que la excepción opere («a fin de optar por tributar»).
+
+### 2.3 Reglas de la RMF 2026: aparte de la ley
+
+La ley no depende de ninguna regla: `Elegible-113E` y todo lo anterior usan solo LISR y CFF. Las reglas que tocan la elegibilidad o el cálculo van en un bloque al final de `resico_113E.muro` (`-- RMF 2026 (reglas, no ley)`), que usa las definiciones de la ley y no al revés. Así se ve, sin mezclar jerarquías, dónde una regla añade una condición, exceptúa una prohibición o fija una base que la ley delega.
+
+| Regla | Texto (verbatim) | Relación con la ley | En el modelo |
+|---|---|---|---|
+| 3.13.3 p1 | «las personas físicas que opten por tributar conforme al Título IV, Capítulo II, Sección IV del mismo ordenamiento, deberán hacerlo por la totalidad de sus actividades empresariales, profesionales u otorgamiento del uso o goce temporal de bienes» | **añade una condición** que el 113-E no trae en esos términos | `opta-por-totalidad-actividades-3-13-3` en `puede-optar-113E-rmf-2026` (`rmf-3133-ley-si`, `rmf-3133-regla-no`) |
+| 3.13.3 p2 | plataformas tecnológicas: «no podrán tributar [...] por los referidos ingresos» | excluye ingresos, no a la persona | no modelada (sección 0) |
+| 3.13.4 | «no se considerarán para el monto de los $3’500,000.00 [...] los ingresos que se obtengan distintos a los de la actividad empresarial a que se refieren los artículos 93, [...] 137 y 142» | precisa la base del límite del p1, p2 y p6 | no modelada (sección 0) |
+| 3.13.9 | «quedan exceptuados de lo señalado en dicha fracción, los contribuyentes que se ubiquen en alguno de los siguientes supuestos» (fr. I a IV, socios de ciertas personas morales), con aclaración SOC_ACC_3.13.9 (p2) | **exceptúa una prohibición de ley** (113-E p8 fr. I; bandera 12) | `no-excluido-113E-p8-con-regla-3-13-9`: la excepción cubre a socios, accionistas o integrantes, no a partes relacionadas (`rmf-3139-ley-no`, `rmf-3139-regla-si`, `rmf-3139-sin-aclaracion`, `rmf-3139-parte-relacionada`) |
+| 3.13.11 | «deberán pagar el ISR a partir del mes en que esto suceda, únicamente por los ingresos obtenidos que excedan de dicho límite, que estén amparados por los CFDI efectivamente cobrados en el mes de que se trate» | **fija la base que la ley delega** (113-E p9: «en los términos que se determine mediante reglas»; bandera 5) | `base-mensual-agropecuaria-3-13-11`, `isr-mensual-agropecuario-3-13-11` |
+
+`Elegible-113E-RMF-2026` no relaja el 113-H ni el p7 (`rmf-no-salta-113H`, `rmf-no-salta-p7`). Que una regla admita a quien la ley excluye (3.13.9) se muestra como hecho comprobable (`rmf-3139-ley-no` junto a `rmf-3139-regla-si`), sin juzgar si la facilidad es válida.
 
 ## 3. Versionado por vigencia (2026 vs 2027)
 
@@ -116,7 +190,7 @@ Propuesta de diseño:
 
 ## 4. El Elixir emitido y qué está probado
 
-`muro emit muro/hechos.muro --backend elixir` produce `muro/emitidos/hechos.ex` (sólo definiciones `run`; spec y evidence se omiten). Para ejecutarlo hay que compilar `Muro.Word` del repositorio de Muro (`lib/muro/word.ex`), porque el Elixir emitido llama a `Muro.Word.checked_mul/3` y similares: `elixir -r word.ex -r hechos.ex script.exs`. Al regenerarlo en la fase 2 se ejecutaron los casos de la tabla de abajo, y coinciden con las pruebas `refl`. Resultados del Elixir emitido (centavos):
+`muro emit muro/hechos.muro --backend elixir` produce `muro/emitidos/hechos.ex` (sólo definiciones `run`; spec y evidence se omiten). Para ejecutarlo hay que compilar `Muro.Word` del repositorio de Muro (`lib/muro/word.ex`), porque el Elixir emitido llama a `Muro.Word.checked_mul/3` y similares: `elixir -r word.ex -r hechos.ex script.exs`. En v1.0 se regeneró con Muro 0.27.8 y se ejecutó `muro/emitidos/comprobar.exs` (`elixir -r <muro>/lib/muro/word.ex -r muro/emitidos/hechos.ex muro/emitidos/comprobar.exs`): 68 comprobaciones (elegibilidad de ley y de RMF por persona, 113-I p3, agropecuarios, base y pago de la regla 3.13.11, último día del plazo, plazo de los meses de prueba, tabla y neto), todas iguales a lo que fijan las pruebas `refl`. Resultados de la tabla (centavos):
 
 | Ingresos del mes (centavos) | ISR sin ajustar | ISR a pagar (CFF 20) | ¿Tiene `refl`? |
 |---|---|---|---|
@@ -141,15 +215,26 @@ Cada prueba es una ecuación cerrada que se reduce a un literal: si el código c
 | Elegibilidad, p6 | `salario-tope-no-por-p1`, `salario-tope-por-p6`, `elegible-salario-tope`, `salario-sobre-no-elegible`, `salario-socia-no-elegible` | 2,000,000.00 + 1,500,000.00 exacto sí (solo por el p6); un centavo más no; el p8 no se salta | positivas y negativas |
 | Salida (p3) | `no-sale-en-tope`, `sale-sobre-tope`, `causa-exceso`, `momento-exceso`, `causa-113G`, `momento-113G`, `causa-113I`, `sin-causa` | «excedan» estricto; la causa; el mes siguiente solo para el exceso | positivas y negativas |
 | Retención 113-J | `retencion-esperada`, `neto-con-retencion`, `neto-sin-retencion`, `retencion-sobre-tabla-pago`, `retencion-sobre-tabla-saldo`, `ajuste-sobre-neto`, `ajuste-sobre-bruto-difiere` | 1.25 % de 100,000.00 es 1,250.00; neto 750.00; saldo a favor 62.50; el ajuste va sobre el neto (251.00, no 250.52) | positivas y una negativa |
-| Plazo del día 17 | `dia-17-cabe`, `dia-18-no-cabe`, `dia-0-cabe`, `mes-18-fuera-de-plazo`, `conforme-neto-17` | el 17 conforma; el 18 no | positivas y negativas |
+| Plazo del día 17, sin calendario | `dia-17-cabe`, `dia-18-no-cabe`, `dia-0-cabe`, `mes-18-fuera-de-plazo`, `conforme-neto-17` | el 17 conforma; el 18 no | positivas y negativas |
+| Plazo, CFF 12 p5 | `c-enero-17`, `c-enero-18-no`, `c-abril-18`, `c-abril-18-conforme`, `c-abril-19-no`, `c-sept-19`, `c-sept-19-conforme`, `c-sept-20-no`, `c-marzo-banco-20`, `c-marzo-sin-banco-17`, `c-marzo-20-banco-conforme`, `c-marzo-18-sin-banco-no`, `c-marzo-21-banco-no` | 17 hábil: el 18 no cumple; 17 domingo: el 18 cumple y el 19 no; 17 sábado y 18 domingo: el 19 cumple y el 20 no; 17 viernes: ante banco vence el lunes 20, sin banco el 17 | positivas y negativas |
+| 113-E p2 | `p2-inicia-tope-elegible`, `p2-inicia-sobre-no-elegible`, `p2-inicia-sin-p6` | estimación anualizada inclusiva; el p6 no cubre a quien inicia | positiva y negativas |
+| 113-E p8, por fracción | `p8-fisica-no-excluida`, `p8-parte-relacionada-no-elegible`, `p8-extranjera-no-elegible`, `p8-rfp-no-elegible`, `p8-art94-no-elegible` (y `socia-no-elegible`) | cada fracción, y cada supuesto de la fr. I, excluye por sí sola | positiva y negativas |
+| 113-H | `h-fisica-cumple`, `h-inactiva-pasa-p1`, `h-inactiva-no-cumple`, `h-inactiva-no-elegible`, `h-reanuda-tope-elegible`, `h-reanuda-sobre-pasa-p1`, `h-reanuda-sobre-no-elegible`, `h-fr-II-sin-reanudar`, `h-sin-32D-no-elegible`, `h-69B-no-elegible` | cada fracción excluye por sí sola (la ruta del p1 pasa y el 113-H la deja fuera); fr. II inclusiva y solo con reanudación | positivas y negativas |
+| 113-E p7 | `r-sin-antecedente`, `r-incumplimiento-pasa-p1`, `r-incumplimiento-nunca`, `r-exceso-vuelve`, `r-exceso-sin-corriente`, `r-exceso-sobre-pasa-p1`, `r-exceso-sobre-no-vuelve`, `r-ambos-no-vuelve` | veda por incumplimiento; retorno tras exceso con 3,500,000.00 exacto y al corriente; un centavo más o sin estar al corriente, no; con ambos antecedentes, no | positivas y negativas |
+| 113-I p3 | `i3-fisica-cumple`, `i3-estimulo-no-cumple`, `i3-estimulo-elegible`, `i3-estimulo-no-sale` | la prohibición se viola; no cambia elegibilidad ni salida | positivas y negativas |
+| 113-E p9, p10 | `a-exenta-en-limite`, `a-exenta-no-paga-excedente`, `a-sobre-no-exenta`, `a-sobre-paga-excedente`, `a-99-no-exclusiva`, `a-99-no-exenta`, `a-99-no-p9`, `a-fisica-no-exclusiva`, `a-exenta-elegible` | 900,000.00 exento; 900,000.01 no; 99 % no es exclusivo | positivas y negativas |
+| Regla 3.13.11 | `b-hasta-limite`, `b-un-centavo`, `b-cruza`, `b-cruza-isr`, `b-cruza-no-mes-completo`, `b-ya-excedido`, `b-ya-excedido-isr`, `b-desborde` | base 0 hasta el límite; el mes que cruza grava solo el excedente (100.00, no 200.00); ya excedido, el mes entero (330.00) | positivas, una negativa y desborde |
+| Reglas 3.13.9 y 3.13.3 | `rmf-fisica-elegible`, `rmf-3139-ley-no`, `rmf-3139-regla-si`, `rmf-3139-sin-aclaracion`, `rmf-3139-parte-relacionada`, `rmf-socia-sin-supuesto`, `rmf-3133-ley-si`, `rmf-3133-regla-no`, `rmf-no-salta-113H`, `rmf-no-salta-p7` | la regla admite a la socia que la ley excluye; sin aclaración o siendo parte relacionada, no; la 3.13.3 deja fuera a quien la ley admite | positivas y negativas |
 | Retención en la especificación | `conforme-neto-17`, `bruto-era-la-tabla-sola`, `bruto-no-es-el-neto` | declarar el bruto, que la especificación anterior daba por conforme, ya no lo es | positiva y negativa |
-| Coinducción, juguete | `cumplimiento-historia`, `cumplimiento-historia-cola`, `cumplimiento-periodos`, `cumplimiento-periodos-cola`, `conforme`, `en-plazo`, `estatus-pagado`, `declarado-igual-tabla`, y `historia` (en `resico_113E.muro`) | el checker acepta una coinducción sobre una historia concreta | positivas |
+| Coinducción, juguete | `cumplimiento-historia`, `cumplimiento-historia-cola`, `cumplimiento-periodos`, `cumplimiento-periodos-cola`, `conforme`, `en-plazo`, `estatus-pagado`, `declarado-igual-tabla`, y `historia` (en `resico_113E.muro`) | el checker acepta una coinducción sobre una historia concreta; `en-plazo` cubre los cinco periodos, tres con plazo prorrogado | positivas |
+
+**Cuenta (v1.0):** `hechos.muro` tiene 127 definiciones `evidence`: 119 pruebas cerradas (`refl` o un producto de `refl`), 4 cuantificadas sobre todo `Periodo` (`estatus-pagado`, `declarado-igual-tabla`, `en-plazo`, `conforme`) y 4 coinductivas (`cumplimiento-*`); más `historia` en `resico_113E.muro`. Antes de esta ronda eran 57. Se comprobó por mutación que las nuevas negativas son reales (por ejemplo, afirmar `cumple-plazo-113E-p4 mes-abril-19 ≡ true`, `Elegible-113E-RMF-2026 fisica-socia-3139-sin-aclaracion`, `isr-mensual-agropecuario-3-13-11 … ≡ valor 20000` o `cumple-reingreso-113E-p7 fisica-salio-ambos ≡ true` es rechazado).
 
 Lo que **no** prueban, y no hay que leer de más:
 
 - La coinducción del juguete es verdadera por construcción: `declarado-del-periodo` se define como `isr-mensual-a-pagar-neto` de los hechos del periodo, así que `declarado-igual-tabla` no puede fallar. No muestra que un contribuyente real haya cumplido el 113-E, ni hay prueba para una historia arbitraria (limitación de Muro, sección 6). `estatus-pagado` cuantifica sobre todo `Periodo` y devuelve `pagado` en todo caso.
 - Los casos de `PagoMensualConforme` negativos se prueban sobre una componente (el plazo o el monto), no se prueba una negación del tipo completo (Muro no tiene aquí `¬`): se muestra que la componente es `false`, y que afirmar el tipo con `refl` es rechazado.
-- No hay prueba de la salida por la ruta del p6, ni del reingreso (p7), ni de los agropecuarios (p9, p10), ni de 113-H, ni de la declaración anual, ni del corrimiento por día inhábil.
+- No hay prueba de la salida por la ruta del p6 ni de la declaración anual (fuera de alcance). Los calendarios probados son los de cinco meses reales de 2026; no hay prueba para un calendario arbitrario.
 - Con `fisica-salario-tope` el límite del p6 se prueba en el valor exacto, pero con `ingresos-resico-ejercicio-centavos` en 0: la salida y la elegibilidad no se cruzan.
 - `muro check muro/resico_113E.muro` solo sale con código 1 (cada `param` lo suministra un archivo que lo importa); el modelo, junto con sus hechos de ejemplo, pasa con `muro check muro/hechos.muro`.
 
@@ -171,8 +256,8 @@ Banderas del piloto: `graph/flags.json` (12 entradas: 11 activas y la 10 retirad
 - **Jurisprudencia de la SCJN:** cambia la interpretación de un texto sin cambiarlo; haría falta una capa de "interpretaciones" con fuente y fecha, separada de la norma.
 - **Reenvíos vagos:** "en los términos que se determine mediante reglas de carácter general" (113-E p9), "su Reglamento" (113-G fr. V). Se marcan, pero no se resuelven solos.
 - **Limitaciones de Muro encontradas:** el cuerpo de una familia `ν` debe ser un producto (`ν body is not a product`); `×` es producto y no multiplicación (hay que usar `mulc`); un flujo `Stream` es afín, así que abrirlo con `head` y `tail` por separado cuenta dos usos; no logramos una prueba coinductiva para una historia *arbitraria* de periodos (error `cannot convert a ≁ let (a, b) = uncons ps in a`), sólo para historias concretas de juguete.
-- **Calendario y plazos:** el plazo del día 17 se modela como días desde el cierre del periodo (`dias ≤ 17`), sin calendario: el corrimiento por día inhábil (CFF art. 12), abril (declaración anual) y el calendario de la consecuencia de salida requieren un modelo de fechas.
-- **Emisión (Muro 0.27.1):** `muro emit` con `--backend elixir` falla con `word kind` (`Muro.Emit.operand_kind`) si se usa `eqi` directamente sobre dos variables ligadas por un `match` a campos de un constructor (un `eqi x y` con `x` y `y` de `valor x` / `valor y`); `muro check` no lo detecta. Se evita llamando a una función auxiliar (`igual-u64`) que recibe los dos valores como parámetros. También: los brazos de un `match` deben seguir el orden de declaración de los constructores (`true` antes que `false`).
+- **Calendario y plazos:** el plazo del día 17 se modela como días desde el cierre del periodo, con el calendario del CFF 12 inyectado como `param`; abril (declaración anual) y el mes de la consecuencia de salida siguen sin modelo de fechas.
+- **Emisión (Muro 0.27.1 y 0.27.8), [murolang/muro#435](https://github.com/murolang/muro/issues/435):** `muro emit` con `--backend elixir` falla con `word kind` (`Muro.Emit.operand_kind`) si se usa `eqi` directamente sobre dos variables ligadas por un `match` a campos de un constructor (un `eqi x y` con `x` y `y` de `valor x` / `valor y`); `muro check` no lo detecta. Se evita llamando a una función auxiliar, `igual-u64` (en `resico_113E.muro`; la usan `mismo-resultado`, la exclusividad del p10 y el calendario), que recibe los dos valores como parámetros. Sin comodín en `match`, los hechos por persona se generan con un script. También: los brazos de un `match` deben seguir el orden de declaración de los constructores (`true` antes que `false`).
 - **Redondeo:** la regla de truncar al centavo antes del ajuste del CFF 20 (párrafo décimo) es una interpretación que puede cambiar el peso adeudado (ver la sección 2).
 - **Referencias externas:** las cifras que el artículo de difusión atribuye a Lexifina (secciones, referencias, reglas, fecha de su anuncio) no están en este repositorio y no se verificaron aquí; son un antecedente externo.
 
@@ -182,4 +267,6 @@ La revisión escéptica está en `review/REVISION_GROK_XHIGH.md` (con el prompt 
 
 Fase 2, aplicada: `puede-optar-113E-p6` ahora decide (Bool) y es una ruta alternativa dentro de `Elegible-113E`, con «únicamente» decidido (sección 2); retención del 113-J p2 restada antes del ajuste de pago; plazo del día 17 en `PagoMensualConforme` (declaración anual marcada como no modelada); caso de redondeo de 50.50 pesos como interpretación documentada; `supuesto-113I-p1` acotado al 113-I p1 y consecuencia separada (`CausaSalida`, `MomentoSalida`); pruebas `refl` positivas y negativas (tabla de la sección 4); `percibe-ingresos-art-94-fr-III-IV-V-VI` renombrado; ajuste de pago sin desborde (`addc`), con una prueba que falla con el código anterior (`ajuste-desborde`).
 
-Pendiente: declaración anual (113-F) y acreditamiento; corrimiento por día inhábil; reingreso (p7), agropecuarios (p9, p10), 113-H, 113-I p3 y reglas 3.13.3, 3.13.4 y 3.13.9 en la elegibilidad; que `retenido` se compare con el 113-J (aquí es un hecho); validar con un fiscalista el truncado al centavo y la lectura del p6; un libro por vigencia (2026 / 2027).
+Ronda de cierre (9-dic-2026, v1.0): Muro fijado en 0.27.8; 113-H y 113-E p7 dentro de la elegibilidad; 113-I p3 y agropecuarios (p9, p10) como predicados aparte; fr. I del p8 separada en dos hechos; plazo del día 17 con la prórroga del CFF 12 p5 sobre un calendario inyectado (y `articles/CFF/12.json`); bloque RMF con las reglas 3.13.3 p1, 3.13.9 y 3.13.11; `igual-u64` movida al modelo; `scripts/verificar_citas.py`; sección 0 con el alcance; 70 pruebas nuevas; Elixir regenerado y ejecutado (`comprobar.exs`).
+
+Pendiente después de v1.0 (fuera de alcance, sección 0): declaración anual (113-F) y acreditamiento; libro del texto de 2027; reglas 3.13.4 y 3.13.3 p2; validar con un fiscalista las interpretaciones abiertas y las decisiones de la sección 2.2; revisión externa de v1.0.
