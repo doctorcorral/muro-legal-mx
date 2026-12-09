@@ -5,8 +5,16 @@ import "std:bool.muro"
 import "resico_113E.muro"
 
 data Persona : Type where
-  fisica : Persona
-  moral  : Persona
+  fisica                : Persona   -- persona física de juguete: 1,200,000.00 en el ejercicio anterior, sin exclusiones
+  moral                 : Persona   -- persona moral
+  fisica-tope           : Persona   -- ingresos propios exactamente en el límite: 3,500,000.00
+  fisica-sobre-tope     : Persona   -- un centavo sobre el límite: 3,500,000.01
+  fisica-socia          : Persona   -- socia de una persona moral (p8 fr. I)
+  fisica-salario-tope   : Persona   -- 2,000,000.00 de actividad + 1,500,000.00 de salarios: suma exacta en el límite (p6)
+  fisica-salario-sobre  : Persona   -- 2,000,000.00 de actividad + 1,500,000.01 de salarios: un centavo sobre el límite (p6)
+  fisica-salario-socia  : Persona   -- como fisica-salario-tope, pero además socia de una persona moral: el p6 no salta el p8
+  fisica-incumple-113G  : Persona   -- incumple una obligación del 113-G
+  fisica-113I-p1        : Persona   -- omitió tres o más pagos mensuales o la anual (113-I p1)
 
 data Periodo : Type where
   mes-2026-01 : Periodo
@@ -17,42 +25,196 @@ def es-persona-fisica : run Π (+ c : Persona) → Bool :=
     match c motive (λ _ → Bool)
       | fisica => true
       | moral => false
+      | fisica-tope => true
+      | fisica-sobre-tope => true
+      | fisica-socia => true
+      | fisica-salario-tope => true
+      | fisica-salario-sobre => true
+      | fisica-salario-socia => true
+      | fisica-incumple-113G => true
+      | fisica-113I-p1 => true
 
 def realiza-unicamente-actividades-113E-p1 : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) → true
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => true
+      | moral => true
+      | fisica-tope => true
+      | fisica-sobre-tope => true
+      | fisica-socia => true
+      | fisica-salario-tope => false
+      | fisica-salario-sobre => false
+      | fisica-salario-socia => false
+      | fisica-incumple-113G => true
+      | fisica-113I-p1 => true
+
+def realiza-unicamente-actividades-113E-aparte-de-cap-I-VI : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => true
+      | moral => true
+      | fisica-tope => true
+      | fisica-sobre-tope => true
+      | fisica-socia => true
+      | fisica-salario-tope => true
+      | fisica-salario-sobre => true
+      | fisica-salario-socia => true
+      | fisica-incumple-113G => true
+      | fisica-113I-p1 => true
 
 def ingresos-propios-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64 :=
-  λ (+ c : Persona) → toU64 120000000
+  λ (+ c : Persona) →
+    match c motive (λ _ → U64)
+      | fisica => toU64 120000000
+      | moral => toU64 120000000
+      | fisica-tope => toU64 350000000
+      | fisica-sobre-tope => toU64 350000001
+      | fisica-socia => toU64 120000000
+      | fisica-salario-tope => toU64 200000000
+      | fisica-salario-sobre => toU64 200000000
+      | fisica-salario-socia => toU64 200000000
+      | fisica-incumple-113G => toU64 120000000
+      | fisica-113I-p1 => toU64 120000000
 
 def inicia-actividades : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) → false
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => false
+      | moral => false
+      | fisica-tope => false
+      | fisica-sobre-tope => false
+      | fisica-socia => false
+      | fisica-salario-tope => false
+      | fisica-salario-sobre => false
+      | fisica-salario-socia => false
+      | fisica-incumple-113G => false
+      | fisica-113I-p1 => false
 
 def ingresos-estimados-anualizados-centavos : run Π (+ c : Persona) → U64 :=
-  λ (+ c : Persona) → toU64 0
+  λ (+ c : Persona) →
+    match c motive (λ _ → U64)
+      | fisica => toU64 0
+      | moral => toU64 0
+      | fisica-tope => toU64 0
+      | fisica-sobre-tope => toU64 0
+      | fisica-socia => toU64 0
+      | fisica-salario-tope => toU64 0
+      | fisica-salario-sobre => toU64 0
+      | fisica-salario-socia => toU64 0
+      | fisica-incumple-113G => toU64 0
+      | fisica-113I-p1 => toU64 0
 
 def ingresos-capitulos-I-VI-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64 :=
-  λ (+ c : Persona) → toU64 0
+  λ (+ c : Persona) →
+    match c motive (λ _ → U64)
+      | fisica => toU64 0
+      | moral => toU64 0
+      | fisica-tope => toU64 0
+      | fisica-sobre-tope => toU64 0
+      | fisica-socia => toU64 0
+      | fisica-salario-tope => toU64 150000000
+      | fisica-salario-sobre => toU64 150000001
+      | fisica-salario-socia => toU64 150000000
+      | fisica-incumple-113G => toU64 0
+      | fisica-113I-p1 => toU64 0
 
 def es-socio-accionista-integrante-o-parte-relacionada : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) → false
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => false
+      | moral => false
+      | fisica-tope => false
+      | fisica-sobre-tope => false
+      | fisica-socia => true
+      | fisica-salario-tope => false
+      | fisica-salario-sobre => false
+      | fisica-salario-socia => true
+      | fisica-incumple-113G => false
+      | fisica-113I-p1 => false
 
 def residente-extranjero-con-establecimiento-permanente : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) → false
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => false
+      | moral => false
+      | fisica-tope => false
+      | fisica-sobre-tope => false
+      | fisica-socia => false
+      | fisica-salario-tope => false
+      | fisica-salario-sobre => false
+      | fisica-salario-socia => false
+      | fisica-incumple-113G => false
+      | fisica-113I-p1 => false
 
 def ingresos-regimenes-fiscales-preferentes : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) → false
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => false
+      | moral => false
+      | fisica-tope => false
+      | fisica-sobre-tope => false
+      | fisica-socia => false
+      | fisica-salario-tope => false
+      | fisica-salario-sobre => false
+      | fisica-salario-socia => false
+      | fisica-incumple-113G => false
+      | fisica-113I-p1 => false
 
-def percibe-ingresos-art-94-fr-III-VI : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) → false
+def percibe-ingresos-art-94-fr-III-IV-V-VI : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => false
+      | moral => false
+      | fisica-tope => false
+      | fisica-sobre-tope => false
+      | fisica-socia => false
+      | fisica-salario-tope => false
+      | fisica-salario-sobre => false
+      | fisica-salario-socia => false
+      | fisica-incumple-113G => false
+      | fisica-113I-p1 => false
 
 def ingresos-resico-ejercicio-centavos : run Π (+ c : Persona) → U64 :=
-  λ (+ c : Persona) → toU64 0
+  λ (+ c : Persona) →
+    match c motive (λ _ → U64)
+      | fisica => toU64 0
+      | moral => toU64 0
+      | fisica-tope => toU64 350000000
+      | fisica-sobre-tope => toU64 350000001
+      | fisica-socia => toU64 0
+      | fisica-salario-tope => toU64 0
+      | fisica-salario-sobre => toU64 0
+      | fisica-salario-socia => toU64 0
+      | fisica-incumple-113G => toU64 0
+      | fisica-113I-p1 => toU64 0
 
 def incumple-obligaciones-113G : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) → false
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => false
+      | moral => false
+      | fisica-tope => false
+      | fisica-sobre-tope => false
+      | fisica-socia => false
+      | fisica-salario-tope => false
+      | fisica-salario-sobre => false
+      | fisica-salario-socia => false
+      | fisica-incumple-113G => true
+      | fisica-113I-p1 => false
 
-def supuesto-113I : run Π (+ c : Persona) → Bool :=
-  λ (+ c : Persona) → false
+def supuesto-113I-p1 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => false
+      | moral => false
+      | fisica-tope => false
+      | fisica-sobre-tope => false
+      | fisica-socia => false
+      | fisica-salario-tope => false
+      | fisica-salario-sobre => false
+      | fisica-salario-socia => false
+      | fisica-incumple-113G => false
+      | fisica-113I-p1 => true
 
 -- ------------------------------------------------------------------ flujos de meses de juguete
 def ingresos-del-periodo : run Π (+ p : Periodo) → U64 :=
@@ -109,9 +271,43 @@ def tabla-fuera : evidence {isr-mensual-a-pagar (toU64 350000001) ≡ fuera : Re
 -- CFF art. 20, párrafo décimo: 1 a 50 centavos al inferior; 51 a 99 al superior
 def ajuste-50 : evidence {ajustar-cff-20 (toU64 12350) ≡ valor (toU64 12300) : Resultado} := refl
 def ajuste-51 : evidence {ajustar-cff-20 (toU64 12351) ≡ valor (toU64 12400) : Resultado} := refl
+-- 22: subir el peso no debe envolver. Con pesos = 2^64-1 y 51 centavos, pesos + 1 no cabe: desborde
+-- (con el addi anterior daba valor 0). El resto 0 no cambia el peso.
+def ajuste-desborde : evidence {ajustar-por-resto (toU64 18446744073709551615) (toU64 51) ≡ desborde : Resultado} := refl
+def ajuste-resto-0 : evidence {ajustar-cff-20 (toU64 12300) ≡ valor (toU64 12300) : Resultado} := refl
 
 -- elegibilidad de juguete: persona física, 1,200,000.00 en el ejercicio anterior
 def elegible-fisica : evidence Elegible-113E fisica := refl
+
+-- ------------------------------------------------------------------ elegibilidad: pruebas que pueden fallar
+-- Cada ecuación se reduce a un literal: si el código cambiara de lectura (por ejemplo «excedan» por
+-- «no lleguen»), el checker rechazaría la prueba.
+-- Límite exacto del p1: 3,500,000.00 sí (inclusive, «no hubieran excedido»), un centavo más no.
+def elegible-en-tope : evidence Elegible-113E fisica-tope := refl
+def elegible-tope-mas-1 : evidence {puede-optar-113E fisica-sobre-tope ≡ false : Bool} := refl
+-- Persona moral: fuera, aunque tenga ingresos dentro del límite.
+def moral-no-elegible : evidence {puede-optar-113E moral ≡ false : Bool} := refl
+-- Una exclusión del p8 (fr. I: socia de una persona moral).
+def socia-no-elegible : evidence {puede-optar-113E fisica-socia ≡ false : Bool} := refl
+-- p6: 2,000,000.00 + 1,500,000.00 = 3,500,000.00 (exacto) sí; un centavo más no; el p8 no se salta.
+-- La ruta del p1 no la admite (tiene salarios: «únicamente» literal), la del p6 sí.
+def salario-tope-no-por-p1 : evidence {puede-optar-113E-p1 fisica-salario-tope ≡ false : Bool} := refl
+def salario-tope-por-p6 : evidence {puede-optar-113E-p6 fisica-salario-tope ≡ true : Bool} := refl
+def elegible-salario-tope : evidence Elegible-113E fisica-salario-tope := refl
+def salario-sobre-no-elegible : evidence {puede-optar-113E fisica-salario-sobre ≡ false : Bool} := refl
+def salario-socia-no-elegible : evidence {puede-optar-113E fisica-salario-socia ≡ false : Bool} := refl
+
+-- ------------------------------------------------------------------ salida del régimen (113-E p3)
+-- «excedan»: solo lo estrictamente mayor. En el tope exacto no sale; un centavo más sí, y la
+-- consecuencia «a partir del mes siguiente» se separa del booleano.
+def no-sale-en-tope : evidence {sale-de-resico-113E-p3 fisica-tope ≡ false : Bool} := refl
+def sale-sobre-tope : evidence {sale-de-resico-113E-p3 fisica-sobre-tope ≡ true : Bool} := refl
+def causa-exceso : evidence {causa-salida-113E-p3 fisica-sobre-tope ≡ exceso-ingresos : CausaSalida} := refl
+def momento-exceso : evidence {momento-de-salida-113E-p3 (causa-salida-113E-p3 fisica-sobre-tope) ≡ desde-mes-siguiente-al-exceso : MomentoSalida} := refl
+def causa-113G : evidence {causa-salida-113E-p3 fisica-incumple-113G ≡ incumplimiento-113G : CausaSalida} := refl
+def momento-113G : evidence {momento-de-salida-113E-p3 (causa-salida-113E-p3 fisica-incumple-113G) ≡ mes-no-fijado-por-el-p3 : MomentoSalida} := refl
+def causa-113I : evidence {causa-salida-113E-p3 fisica-113I-p1 ≡ declaraciones-113I : CausaSalida} := refl
+def sin-causa : evidence {causa-salida-113E-p3 fisica ≡ ninguna : CausaSalida} := refl
 
 
 def hechos-del-periodo : run Π (+ p : Periodo) → HechosMes :=

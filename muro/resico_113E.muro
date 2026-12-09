@@ -20,7 +20,11 @@ param Persona : spec Type          -- contribuyente
 param Periodo : spec Type          -- mes al que corresponde el pago
 
 param es-persona-fisica : run Π (+ c : Persona) → Bool
+-- p1, lectura literal: sus ingresos son únicamente de esas actividades (sin salarios ni intereses).
 param realiza-unicamente-actividades-113E-p1 : run Π (+ c : Persona) → Bool
+-- p6: la «única» actividad del p1 se entiende aparte de los ingresos de los Capítulos I y VI,
+-- que el p6 permite sumar. Es un hecho distinto del anterior: lo usa solo la ruta del p6.
+param realiza-unicamente-actividades-113E-aparte-de-cap-I-VI : run Π (+ c : Persona) → Bool
 -- "la totalidad de sus ingresos propios de la actividad ... obtenidos en el ejercicio inmediato anterior"
 param ingresos-propios-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64
 param inicia-actividades : run Π (+ c : Persona) → Bool
@@ -32,11 +36,14 @@ param ingresos-capitulos-I-VI-ejercicio-anterior-centavos : run Π (+ c : Person
 param es-socio-accionista-integrante-o-parte-relacionada : run Π (+ c : Persona) → Bool
 param residente-extranjero-con-establecimiento-permanente : run Π (+ c : Persona) → Bool
 param ingresos-regimenes-fiscales-preferentes : run Π (+ c : Persona) → Bool
-param percibe-ingresos-art-94-fr-III-VI : run Π (+ c : Persona) → Bool
+param percibe-ingresos-art-94-fr-III-IV-V-VI : run Π (+ c : Persona) → Bool
 -- p3: ingresos RESICO del ejercicio en curso, acumulados
 param ingresos-resico-ejercicio-centavos : run Π (+ c : Persona) → U64
 param incumple-obligaciones-113G : run Π (+ c : Persona) → Bool
-param supuesto-113I : run Π (+ c : Persona) → Bool
+-- 113-I p1 (el «supuesto relativo a las declaraciones» que cita el 113-E p3): omitir tres o más
+-- pagos mensuales en un año calendario, consecutivos o no, o no presentar la declaración anual.
+-- No incluye la suspensión en el RFC del 113-I p2.
+param supuesto-113I-p1 : run Π (+ c : Persona) → Bool
 
 -- ------------------------------------------------------------------ resultados numéricos
 data Resultado : Type where
@@ -70,7 +77,7 @@ def no-excluido-113E-p8 : run Π (+ c : Persona) → Bool :=
     and (not (es-socio-accionista-integrante-o-parte-relacionada c))
       (and (not (residente-extranjero-con-establecimiento-permanente c))
         (and (not (ingresos-regimenes-fiscales-preferentes c))
-             (not (percibe-ingresos-art-94-fr-III-VI c))))
+             (not (percibe-ingresos-art-94-fr-III-IV-V-VI c))))
 
 def cumple-limite-113E-p1 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -78,7 +85,11 @@ def cumple-limite-113E-p1 : run Π (+ c : Persona) → Bool :=
       | true => caber (ingresos-estimados-anualizados-centavos c) limite-ingresos-centavos
       | false => caber (ingresos-propios-ejercicio-anterior-centavos c) limite-ingresos-centavos
 
-def puede-optar-113E : run Π (+ c : Persona) → Bool :=
+-- Ruta del p1: persona física que realiza únicamente esas actividades («únicamente» se conserva
+-- en su lectura literal: un contribuyente con salarios no pasa por aquí), ingresos propios del
+-- ejercicio anterior dentro del límite (o estimación anualizada si inicia actividades, p2) y
+-- ninguna exclusión del p8.
+def puede-optar-113E-p1 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
     and (es-persona-fisica c)
       (and (realiza-unicamente-actividades-113E-p1 c)
@@ -89,10 +100,30 @@ def puede-optar-113E : run Π (+ c : Persona) → Bool :=
 --      ingresos de los señalados en los Capítulos I y VI del Título IV ..., siempre que
 --      el total de los ingresos obtenidos en el ejercicio inmediato anterior ... en su
 --      conjunto, no excedan de la cantidad a que se refiere el primer párrafo"
-def puede-optar-113E-p6 : run Π (+ c : Persona) → Suma :=
+-- La suma se compara con el mismo límite del p1 (inclusive: «no excedan»). Si la suma desborda
+-- U64 no cabe. Quien inicia actividades no tiene ejercicio anterior: esta ruta no le aplica.
+def cumple-limite-113E-p6 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
-    sumar (ingresos-propios-ejercicio-anterior-centavos c)
-          (ingresos-capitulos-I-VI-ejercicio-anterior-centavos c)
+    match (inicia-actividades c) motive (λ _ → Bool)
+      | true => false
+      | false =>
+        (match (sumar (ingresos-propios-ejercicio-anterior-centavos c)
+                      (ingresos-capitulos-I-VI-ejercicio-anterior-centavos c)) motive (λ _ → Bool)
+          | suma t => caber t limite-ingresos-centavos
+          | desborde-suma => false)
+
+-- Ruta del p6: persona física, actividades únicas aparte de los Capítulos I y VI, suma dentro del
+-- límite y las mismas exclusiones del p8 (no se saltan por tener salarios).
+def puede-optar-113E-p6 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (es-persona-fisica c)
+      (and (realiza-unicamente-actividades-113E-aparte-de-cap-I-VI c)
+        (and (cumple-limite-113E-p6 c)
+             (no-excluido-113E-p8 c)))
+
+-- Puede optar por la ruta del p1 o por la del p6.
+def puede-optar-113E : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → or (puede-optar-113E-p1 c) (puede-optar-113E-p6 c)
 
 -- La especificación: qué significa "puede optar" según el 113-E. Es un tipo;
 -- una prueba de él es evidencia de que el contribuyente es elegible.
@@ -103,11 +134,52 @@ def Elegible-113E : spec Π (c : Persona) → Type :=
 -- p3: "en caso de que los ingresos a que se refiere este artículo excedan de tres
 --      millones quinientos mil pesos en cualquier momento del año de tributación, o se
 --      incumpla con alguna de las obligaciones a que se refiere el artículo 113-G ...,
---      o se actualice el supuesto previsto en el artículo 113-I ..."
+--      o se actualice el supuesto previsto en el artículo 113-I ... relativo a las declaraciones"
+-- «excedan»: solo lo estrictamente mayor al límite. «Los ingresos a que se refiere este artículo»
+-- se modela con el parámetro `ingresos-resico-ejercicio-centavos` (el piloto no decide si entra
+-- también el conjunto del p6).
+data CausaSalida : Type where
+  ninguna              : CausaSalida
+  exceso-ingresos      : CausaSalida
+  incumplimiento-113G  : CausaSalida
+  declaraciones-113I   : CausaSalida   -- 113-I p1 solamente
+
+def causa-salida-113E-p3 : run Π (+ c : Persona) → CausaSalida :=
+  λ (+ c : Persona) →
+    match (caber (ingresos-resico-ejercicio-centavos c) limite-ingresos-centavos) motive (λ _ → CausaSalida)
+      | true =>
+        (match (incumple-obligaciones-113G c) motive (λ _ → CausaSalida)
+          | true => incumplimiento-113G
+          | false =>
+            (match (supuesto-113I-p1 c) motive (λ _ → CausaSalida)
+              | true => declaraciones-113I
+              | false => ninguna))
+      | false => exceso-ingresos
+
 def sale-de-resico-113E-p3 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
-    or (not (caber (ingresos-resico-ejercicio-centavos c) limite-ingresos-centavos))
-      (or (incumple-obligaciones-113G c) (supuesto-113I c))
+    match (causa-salida-113E-p3 c) motive (λ _ → Bool)
+      | ninguna => false
+      | exceso-ingresos => true
+      | incumplimiento-113G => true
+      | declaraciones-113I => true
+
+-- La consecuencia: pagar conforme a la Sección I o al Capítulo III «a partir del mes siguiente a la
+-- fecha en que tales ingresos excedan la referida cantidad». Esa frase está pegada al exceso de
+-- ingresos. Para los otros dos supuestos el p3 no fija el mes; la regla 3.13.5 de la RMF 2026
+-- generaliza el «mes siguiente», pero eso es de la RMF, no de la ley. No se calcula el mes.
+data MomentoSalida : Type where
+  sin-salida                   : MomentoSalida
+  desde-mes-siguiente-al-exceso : MomentoSalida   -- p3, texto literal
+  mes-no-fijado-por-el-p3      : MomentoSalida   -- 113-G y 113-I: ver regla 3.13.5 (RMF)
+
+def momento-de-salida-113E-p3 : run Π (+ k : CausaSalida) → MomentoSalida :=
+  λ (+ k : CausaSalida) →
+    match k motive (λ _ → MomentoSalida)
+      | ninguna => sin-salida
+      | exceso-ingresos => desde-mes-siguiente-al-exceso
+      | incumplimiento-113G => mes-no-fijado-por-el-p3
+      | declaraciones-113I => mes-no-fijado-por-el-p3
 
 -- ------------------------------------------------------------------ tabla mensual (113-E p5, texto 2026)
 -- Tasas en puntos base: 1.00% = 100 pb; 10000 pb = 100%.
@@ -156,8 +228,12 @@ def ajustar-por-resto : run Π (+ pesos : U64) → Π (centavos : U64) → Resul
           | wsome c => valor c
           | wnone => desborde)
       | wfalse =>
-        (match (mulc (addi pesos (toU64 1)) (toU64 100)) motive (λ _ → Resultado)
-          | wsome d => valor d
+        -- sube un peso con camino verificado (addc): si pesos + 1 no cabe en U64, desborde
+        (match (addc pesos (toU64 1)) motive (λ _ → Resultado)
+          | wsome up =>
+            (match (mulc up (toU64 100)) motive (λ _ → Resultado)
+              | wsome d => valor d
+              | wnone => desborde)
           | wnone => desborde)
 
 def ajustar-cff-20 : run Π (+ centavos : U64) → Resultado :=
