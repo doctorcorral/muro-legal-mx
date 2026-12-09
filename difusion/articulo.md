@@ -30,7 +30,9 @@ def limite-ingresos-centavos : run U64 := toU64 350000000
 ```
 def PagoMensualConforme : spec Π (h : HechosMes) → Type :=
   λ (h : HechosMes) →
-    {estatus-mes h ≡ pagado : Estatus} × {declarado-mes h ≡ isr-mensual-a-pagar (ingresos-mes h) : Resultado}
+    {estatus-mes h ≡ pagado : Estatus}
+    × ({declarado-mes h ≡ isr-mensual-a-pagar-neto (ingresos-mes h) (retenido-mes h) : Resultado}
+       × {cumple-plazo-dia-17 (dias-mes h) ≡ true : Bool})
 
 -- Coinducción: una historia de meses es un flujo (el siguiente mes siempre llega).
 ν Historia (s : Stream HechosMes) : Type where

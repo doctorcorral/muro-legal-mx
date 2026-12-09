@@ -284,6 +284,9 @@ def tabla-83333-33 : evidence {isr-mensual-sin-ajustar (toU64 8333333) ≡ valor
 def tabla-83333-33-ajustado : evidence {isr-mensual-a-pagar (toU64 8333333) ≡ valor (toU64 125000) : Resultado} := refl
 -- 208,333.33 → 2.00% = 4,166.6666 → 416,666 centavos → ajustado 4,167.00 (66 centavos: al superior)
 def tabla-208333-33-ajustado : evidence {isr-mensual-a-pagar (toU64 20833333) ≡ valor (toU64 416700) : Resultado} := refl
+-- 208,333.34 → 2.50% = 5,208.3335 → 520,833 centavos (truncado) → ajustado 5,208.00 (33 centavos: al inferior)
+def tabla-208333-34 : evidence {isr-mensual-sin-ajustar (toU64 20833334) ≡ valor (toU64 520833) : Resultado} := refl
+def tabla-208333-34-ajustado : evidence {isr-mensual-a-pagar (toU64 20833334) ≡ valor (toU64 520800) : Resultado} := refl
 -- 3,500,000.00 → 2.50% = 87,500.00
 def tabla-tope : evidence {isr-mensual-a-pagar (toU64 350000000) ≡ valor (toU64 8750000) : Resultado} := refl
 -- por encima del tope de la tabla: fuera
