@@ -12,6 +12,10 @@ El 6 de diciembre de 2026, Lexifina [anunció](https://x.com/lexifinadotcom/stat
 
 Como un linter de código, no sustituye al abogado, pero señala con precisión dónde mirar.
 
+## Un antecedente: Catala
+
+No es la primera vez que formalizar la ley destapa errores en el software que la aplica. [Catala](https://catala-lang.org), un lenguaje creado en Inria por Denis Merigoux y colaboradores para traducir ley tributaria y de prestaciones sociales a código, lo mostró en Francia. Al formalizar las asignaciones familiares, Merigoux encontró que OpenFisca, el motor de código abierto detrás del simulador oficial mes-droits-sociaux.gouv.fr, pagaba el complemento degresivo a hogares de ultramar con un solo hijo, aunque el artículo L755-12 del Código de la Seguridad Social los excluye. Lo reportó y [se corrigió en 2020](https://github.com/openfisca/openfisca-france/pull/1428) ([artículo de Catala](https://dl.acm.org/doi/10.1145/3473582)). Después, al replicar el cálculo de las ayudas a la vivienda de la CNAF, el equipo encontró errores en los casos de prueba oficiales, entre ellos montos mal escritos en una tabla de parámetros, como 59.47 en lugar de 459.47 ([reporte](https://hal.inria.fr/hal-03869335)).
+
 ## Por qué Muro
 
 Quise intentar lo mismo con el derecho fiscal mexicano usando [Muro](https://muro-lang.dev) ([código](https://github.com/murolang/muro)), el lenguaje que desarrollo. Dos de sus características le quedan bien a una ley fiscal.
