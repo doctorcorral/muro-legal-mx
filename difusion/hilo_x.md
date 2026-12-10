@@ -37,4 +37,5 @@ También: si la RMF 2027 repite la regla 3.13.5 fr. II (no considerar definitivo
 Siguiente: todo el corpus federal y lintear iniciativas antes de que se aprueben.
 
 Busco fiscalistas, contadores y devs que quieran revisar o colaborar. Artículo completo: [enlace]
-Muro: github.com/doctorcorral/muro
+Repo del piloto: github.com/doctorcorral/muro-legal-mx
+Muro: github.com/murolang/muro

@@ -14,7 +14,7 @@ Como un linter de código, no sustituye al abogado, pero señala con precisión 
 
 ## Por qué Muro
 
-Quise intentar lo mismo con el derecho fiscal mexicano usando [Muro](https://muro-lang.dev) ([código](https://github.com/doctorcorral/muro)), el lenguaje que desarrollo. Dos de sus características le quedan bien a una ley fiscal.
+Quise intentar lo mismo con el derecho fiscal mexicano usando [Muro](https://muro-lang.dev) ([código](https://github.com/murolang/muro)), el lenguaje que desarrollo. Dos de sus características le quedan bien a una ley fiscal.
 
 **Spec, evidence y run por separado.** Cada definición de un archivo `.muro` es de uno de tres tipos: `spec` (qué significa algo), `evidence` (una prueba sobre un programa) o `run` (el programa que se ejecuta). En derecho la separación es natural: "es elegible para el RESICO" es una especificación, la tabla de tasas es un cálculo y la demostración de que alguien cumple es evidencia. `muro check` acepta el archivo o nombra cada definición que falla. Las pruebas se revisan al compilar y no llegan a ejecución: solo se compila lo que es `run`, por ejemplo a Elixir. Un fragmento del núcleo del verificador está demostrado en Agda.
 
@@ -82,7 +82,7 @@ Este corpus, cerrado el 9 de diciembre de 2026, no incluye la RMF 2027, así que
 
 ## Una invitación
 
-Este es un piloto. Busco fiscalistas, contadores, académicos y desarrolladores que quieran revisar los hallazgos, corregir interpretaciones o formalizar otros capítulos. Los textos de origen, el grafo y los archivos Muro están disponibles: [enlace al repositorio del piloto]. Si trabajas en esto, escríbeme.
+Este es un piloto. Busco fiscalistas, contadores, académicos y desarrolladores que quieran revisar los hallazgos, corregir interpretaciones o formalizar otros capítulos. Los textos de origen, el grafo y los archivos Muro están disponibles: [github.com/doctorcorral/muro-legal-mx](https://github.com/doctorcorral/muro-legal-mx) (versión `v1.2.1`). Si trabajas en esto, escríbeme.
 
 El objetivo no es exhibir a nadie. Es que la ley y sus reglas digan lo mismo, para que quien paga impuestos sepa a qué atenerse.
 

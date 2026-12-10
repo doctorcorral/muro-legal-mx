@@ -4,7 +4,7 @@ Formalización del derecho mexicano en [Muro](https://muro-lang.dev), inspirada 
 
 **Piloto:** Régimen Simplificado de Confianza (RESICO) para personas físicas — LISR arts. 113-E a 113-J, artículos relacionados de la LISR y el CFF, la LIF 2026 (art. 25, fracción II) y las reglas 3.13 de la RMF 2026.
 
-**Versión: v1.2.1** (sobre el tag `v1.2`; el tag lo crea el dueño al fusionar). Texto vigente en 2026. Verificado con **Muro 0.27.8**: `muro check muro/hechos.muro` y `muro emit muro/hechos.muro --backend elixir` (la salida va a la salida estándar; el `eqi` sobre campos de constructor se esquiva con `igual-u64`: [murolang/muro#435](https://github.com/murolang/muro/issues/435)). `python3 scripts/verificar_citas.py --md` comprueba que cada fragmento entre comillas aparece en el corpus. No impide que los puntos suspensivos se coman el sintagma que hay que interpretar.
+**Versión: v1.2.1** (tag `v1.2.1`). Texto vigente en 2026. Verificado con **Muro 0.27.8**: `muro check muro/hechos.muro` y `muro emit muro/hechos.muro --backend elixir` (la salida va a la salida estándar; el `eqi` sobre campos de constructor se esquiva con `igual-u64`: [murolang/muro#435](https://github.com/murolang/muro/issues/435)). `python3 scripts/verificar_citas.py --md` comprueba que cada fragmento entre comillas aparece en el corpus. No impide que los puntos suspensivos se coman el sintagma que hay que interpretar.
 
 ## Alcance de v1.2.1
 
