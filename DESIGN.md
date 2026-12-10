@@ -1,12 +1,12 @@
 # lex-mx — Diseño: formalizar el derecho mexicano en Muro (piloto RESICO personas físicas)
 
-Estado: **v1.2** (sobre el tag `v1.1`; el tag de esta versión lo crea el dueño al fusionar). Aplica `review/CONFIRMACION_V11.md` (sección 8). Todo el texto legal citado proviene de los archivos descargados en `corpus/` (Cámara de Diputados, DOF, SAT). Los fragmentos de Muro son copias literales de `muro/resico_113E.muro` y `muro/hechos.muro`.
+Estado: **v1.2.1** (sobre el tag `v1.2`; el tag de esta versión lo crea el dueño al fusionar). Aplica `review/CIERRE_V12.md` (sección 8). Todo el texto legal citado proviene de los archivos descargados en `corpus/` (Cámara de Diputados, DOF, SAT). Los fragmentos de Muro son copias literales de `muro/resico_113E.muro` y `muro/hechos.muro`.
 
 **Versión de Muro fijada: 0.27.8** (`muro --version` → `Muro v0.27.8`). Con ella `muro check muro/hechos.muro` responde “All terms check. Evidence never becomes a run.” y `muro emit muro/hechos.muro --backend elixir` genera `muro/emitidos/hechos.ex`. Hasta `1861f7f` se verificó con 0.27.1; el Elixir emitido por 0.27.8 de ese commit era idéntico byte a byte.
 
 **Citas verificadas.** `python3 scripts/verificar_citas.py` toma cada cita entre comillas dobles de los comentarios de `muro/*.muro` y comprueba que el fragmento aparece verbatim (espacios normalizados) en `corpus/`: la LISR en el decreto DOF 12-11-2021 (texto de 2026; el consolidado y el decreto de 2026 se excluyen a propósito, para que una cita del texto de 2027 no pase), el CFF consolidado, la LIF 2026 y la RMF 2026. Una cita con puntos suspensivos se parte y cada fragmento se busca por separado: el script no impide que esos puntos se coman el sintagma que hay que interpretar. Con `--md` revisa también las citas entre «» de este documento (fragmentos de 25 caracteres o más) contra esos textos y, además, el decreto de 2026 y el consolidado de la LISR. El número de la última corrida está en la sección 8.
 
-## 0. Alcance de v1.2
+## 0. Alcance de v1.2.1
 
 **Qué cubre** (texto vigente en 2026; cada regla con cita verbatim en el código y pruebas `refl` positivas y negativas, sección 4):
 
@@ -176,13 +176,13 @@ En `hechos.muro` se prueba `cumplimiento-historia : evidence CumplimientoMensual
 - **Regla 3.13.11, mes ya excedido.** Con previos estrictamente arriba de 900,000.00 se grava el mes entero (`b-ya-excedido-estricto`). `b-ya-excedido` usa 900,000.00 exactos: el mes cruza y la base coincide con el excedente. No prueba el mes posterior al cruce.
 - **Regla 3.13.9 p2** (aclaración SOC_ACC_3.13.9) se lee como condición para que la excepción opere («a fin de optar por tributar»). Las condiciones internas de las cuatro fracciones llegan resueltas en `en-supuesto-regla-3-13-9`.
 - **Regla 3.13.25.** «además obtengan» ingresos del art. 93, fracción IV, se modela apartando esa pensión del total. Si el total ya la incluyera y no se restara, la regla no tendría caso. Es lectura. No se resta a la vez el activo fijo de la 3.13.24. El parámetro es el monto dentro del tope diario de quince veces el salario mínimo general. «Por el excedente se pagará el impuesto en los términos de este Título»: ese excedente no está en el parámetro ni en el cero del mes, y esta sección no le fija tasa.
-- **Armado de los montos de juguete.** `ingresos-totales` incluye la venta del activo afecto o la pensión, y `ingresos-agropecuarios` las excluye. Si el total ya viniera sin ellas, `exclusivo-3-13-24-montos` daría falso. En el mes, `agro-mes` es la actividad, `venta-mes` es la enajenación y `pension-mes` es el art. 93 fracción IV dentro del tope. El cero del pago con reglas cubre la actividad exenta; la venta queda en la base.
+- **Armado de los montos de juguete.** `ingresos-totales` incluye la venta del activo afecto o la pensión, y `ingresos-agropecuarios` las excluye. Si el total ya viniera sin ellas, `exclusivo-3-13-24-montos` daría falso. En el mes, `agro-mes` es la actividad, `venta-mes` es la enajenación y `pension-mes` es el art. 93 fracción IV dentro del tope. El pago no lee `agro-mes` ni `pension-mes`: en la rama exenta la base es `venta-mes`, y la pensión queda fuera si no se carga en `venta-mes` ni, cuando no hay exención, en `ingresos`. No se exige que `ingresos` sea la suma de las tres partes. `activo-partes-200` fija 200.00 sobre 20,000.00 de venta junto a 80,000.00 de actividad, y `activo-partes-no-1200` fija que 1,200.00 no es ese impuesto.
 - **Regla 3.13.24, el 900,000.** `exento-actividad-3-13-24` compara el límite con el agro, sin sumar la venta. Es la lectura del segundo párrafo, que saca esa enajenación del p9.
 - **Regla 3.13.26, por operación.** El relevo alcanza los pagos de la actividad cuyos ingresos están exentos, si el CFDI trae la leyenda en el campo Descripcion. No alcanza la venta del activo fijo (`rmf-31326-activo-venta-no`).
 
 ### 2.3 Reglas de la RMF 2026: aparte de la ley
 
-La ley del 113-E no llama a ninguna regla: `Elegible-113E` y el pago ordinario usan LISR y CFF. El bloque final de `resico_113E.muro` (`-- LIF 2026 y RMF 2026`) usa esas definiciones y no al revés. La base «solo el excedente» está en la LIF 2026, art. 25, fracción II: no es una facilidad huérfana de ley. La regla 3.13.11 fija el corte mensual y el CFDI del mes. El rótulo de ese bloque no es «reglas, no ley».
+`Elegible-113E` y `PagoMensualConforme-Ley` no llaman a las reglas. `PagoMensualConforme` sí usa `impuesto-mensual-rmf-2026`: es el pago de ley más RMF. La base «solo el excedente» está en la LIF 2026, art. 25, fracción II: no es una facilidad huérfana de ley. La regla 3.13.11 fija el corte mensual y el CFDI del mes. El rótulo de ese bloque no es «reglas, no ley».
 
 | Regla | Texto (verbatim) | Relación con la ley | En el modelo |
 |---|---|---|---|
@@ -221,7 +221,7 @@ Propuesta de diseño:
 
 ## 4. El Elixir emitido y qué está probado
 
-`muro emit muro/hechos.muro --backend elixir` produce `muro/emitidos/hechos.ex` (sólo definiciones `run`; spec y evidence se omiten). Para ejecutarlo hay que compilar `Muro.Word` del repositorio de Muro (`lib/muro/word.ex`), porque el Elixir emitido llama a `Muro.Word.checked_mul/3` y similares: `elixir -r word.ex -r hechos.ex script.exs`. En v1.2 se regeneró con Muro 0.27.8 (`muro emit … --backend elixir` escribe el módulo en la salida estándar) y se ejecutó `muro/emitidos/comprobar.exs` (`elixir -r <muro tag 0.27.8>/lib/muro/word.ex -r muro/emitidos/hechos.ex muro/emitidos/comprobar.exs`): 100 comprobaciones, todas iguales a lo que fijan las pruebas `refl`. Resultados de la tabla (centavos):
+`muro emit muro/hechos.muro --backend elixir` produce `muro/emitidos/hechos.ex` (sólo definiciones `run`; spec y evidence se omiten). Para ejecutarlo hay que compilar `Muro.Word` del repositorio de Muro (`lib/muro/word.ex`), porque el Elixir emitido llama a `Muro.Word.checked_mul/3` y similares: `elixir -r word.ex -r hechos.ex script.exs`. En v1.2.1 se regeneró con Muro 0.27.8 (`muro emit … --backend elixir` escribe el módulo en la salida estándar) y se ejecutó `muro/emitidos/comprobar.exs` (`elixir -r <muro tag 0.27.8>/lib/muro/word.ex -r muro/emitidos/hechos.ex muro/emitidos/comprobar.exs`): 102 comprobaciones, todas iguales a lo que fijan las pruebas `refl`. Resultados de la tabla (centavos):
 
 | Ingresos del mes (centavos) | ISR sin ajustar | ISR a pagar (CFF 20) | ¿Tiene `refl`? |
 |---|---|---|---|
@@ -259,8 +259,9 @@ Cada prueba es una ecuación cerrada que se reduce a un literal: si el código c
 | Retención en la especificación | `conforme-neto-17`, `bruto-era-la-tabla-sola`, `bruto-no-es-el-neto` | declarar el bruto, que la especificación anterior daba por conforme, ya no lo es | positiva y negativa |
 | Coinducción, juguete | `cumplimiento-historia`, `cumplimiento-historia-cola`, `cumplimiento-periodos`, `cumplimiento-periodos-cola`, `conforme`, `en-plazo`, `estatus-pagado`, `declarado-igual-tabla`, y `historia` (en `resico_113E.muro`) | el checker acepta una coinducción sobre una historia concreta de `fisica`; `en-plazo` cubre los periodos, tres de 2026 con plazo prorrogado | positivas |
 | v1.2, pago con reglas | `activo-agro-ceros`, `activo-venta-ceros-no`, `activo-venta-tabla-si`, `activo-agro-ceros-ley-no`, `pension-ceros`, `pension-como-venta-no`, `rmf-31326-activo-venta-no`, `causa-exceso-y-113G`, `causa-ambas-vetan-p7`, `c-sin-dia-37`, `c-sin-dia-no-oportuno`, `c-festivo-p1-18` | cero sobre la actividad de `fisica-agro-activo` y sobre la pensión, y no sobre la venta; la ley sola sigue cobrando la tabla; la retención de la venta no se releva; las dos causas del p3 quedan; el día 37 no es oportuno; un festivo del p1 corre el día 17 | positivas y negativas |
+| v1.2.1, partes y momento | `activo-partes-200`, `activo-partes-no-1200`, `momento-exceso-y-113G` | 80,000.00 de actividad y 20,000.00 de venta dan 200.00, no 1,200.00; con exceso y 113-G a la vez, el momento es el mes siguiente al exceso | positiva y negativa |
 
-**Cuenta (v1.2):** `hechos.muro` tiene 191 definiciones `evidence`: 184 pruebas cerradas (`refl` o un producto de `refl`), 3 cuantificadas sobre todo `Periodo` (`estatus-pagado`, `declarado-igual-tabla`, `en-plazo`) y 4 coinductivas (`cumplimiento-*`); más `historia` en `resico_113E.muro`. `en-plazo` ya no dice que todo periodo esté en plazo: `mes-sin-dia-habil` no lo está. `declarado-igual-tabla` compara el declarado con `impuesto-mensual-rmf-2026` de `fisica`, que no está exenta y no tiene venta en el mes, así que sigue sin poder fallar con estos hechos.
+**Cuenta (v1.2.1):** `hechos.muro` tiene 194 definiciones `evidence`: 187 pruebas cerradas (`refl` o un producto de `refl`), 3 cuantificadas sobre todo `Periodo` (`estatus-pagado`, `declarado-igual-tabla`, `en-plazo`) y 4 coinductivas (`cumplimiento-*`); más `historia` en `resico_113E.muro`. `en-plazo` ya no dice que todo periodo esté en plazo: `mes-sin-dia-habil` no lo está. `declarado-igual-tabla` compara el declarado con `impuesto-mensual-rmf-2026` de `fisica`, que no está exenta y no tiene venta en el mes, así que sigue sin poder fallar con estos hechos.
 
 Lo que **no** prueban, y no hay que leer de más:
 
@@ -303,16 +304,14 @@ Ronda de cierre (9-dic-2026, v1.0): Muro fijado en 0.27.8; 113-H y 113-E p7 dent
 
 Pendiente, fuera del alcance de la sección 0: declaración anual (113-F) y acreditamiento; libro del texto de 2027; reglas 3.13.4 y 3.13.3 p2; el excedente del art. 93, fracción IV, sobre quince veces el salario mínimo diario, que se declara y no se tasa aquí; validar con un fiscalista las interpretaciones abiertas (incluida la tabla del p5 sobre la venta del activo fijo) y las decisiones de la sección 2.2.
 
-## 8. Cambios desde v1.1
+## 8. Cambios desde v1.2
 
-`review/CONFIRMACION_V11.md` auditó el tag `v1.1`. Esta versión corrige lo que ahí quedó a medias o era nuevo, en el código y no solo en una declaración de alcance.
+`review/CIERRE_V12.md` cerró el tag `v1.2` con «sí con ediciones menores». Esta versión aplica esas cinco piezas y no abre otra.
 
-- **Pago con las reglas 3.13.24 y 3.13.25.** `PagoMensualConforme` acepta el cero de la actividad exenta también por esas reglas. El mes separa `agro-mes`, `venta-mes` y `pension-mes`. El cero no cubre la venta. `PagoMensualConforme-Ley` sigue siendo solo el p9. La tasa de la venta es la tabla del p5: interpretación abierta, porque la regla dice «el impuesto correspondiente» y no nombra otra.
-- **Retención de la 3.13.26 por operación.** Se releva el pago de la actividad exenta si el CFDI trae la leyenda. La venta del activo fijo se retiene al 1.25 %.
-- **Causas del p3.** `causa-salida-113E-p3` devuelve las tres juntas. Si hay incumplimiento, el p7 veta el retorno aunque también haya exceso.
-- **Plazo.** `mes-sin-dia-habil` fija que el día 37 no es oportuno. `mes-festivo-p1` fija que una fecha del párrafo primero del CFF 12 corre el día 17.
-- **Frases.** Se borró la que decía que la ley no fija la base del excedente. El fragmento de `PagoMensualConforme` de este documento es el código vigente.
+- **N1.** El encabezado del libro dice alcance v1.2.1. La tasa de la venta sale de lo no modelado: se calcula con la tabla del p5 sobre esa venta, como interpretación abierta.
+- **N2.** `PagoMensualConforme` usa `impuesto-mensual-rmf-2026`. `PagoMensualConforme-Ley` es el de la ley sola y no llama al bloque de reglas.
+- **N3.** El comentario de `fisica-exceso-y-113G` dice que las dos causas quedan. `momento-exceso-y-113G` fija `desde-mes-siguiente-al-exceso` cuando el exceso y el 113-G concurren.
+- **N4.** `activo-partes-200` fija 200.00 sobre 20,000.00 de venta junto a 80,000.00 de actividad. `activo-partes-no-1200` fija que 1,200.00 no es ese impuesto. El pago no lee `agro-mes` ni `pension-mes`: se declara junto al constructor, y no se exige que `ingresos` sea la suma de las partes.
+- **A-5.** El artículo presenta el extracto como literal del libro de 2026 y distingue el pago de ley más RMF del de la ley sola.
 
-El conteo del 113-I p1 sigue llegando decidido: la anual está fuera y los meses de juguete no son un año de calendario. El excedente del art. 93, fracción IV, sobre quince veces el salario mínimo diario, se paga en los términos del Título IV y no entra en el cero de este mes: la fracción no da esa tasa dentro de la Sección IV, y el salario mínimo no está en el 113-E.
-
-`python3 scripts/verificar_citas.py --md`: 54 fragmentos en los libros y 44 en este documento, 0 sin encontrar. `muro check muro/hechos.muro` con Muro 0.27.8 responde “All terms check. Evidence never becomes a run.” `comprobar.exs`, con `word.ex` del tag 0.27.8, termina en «todo bien» (100 comprobaciones).
+`python3 scripts/verificar_citas.py --md`: 54 fragmentos en los libros y 43 en este documento, 0 sin encontrar. `muro check muro/hechos.muro` con Muro 0.27.8 responde “All terms check. Evidence never becomes a run.” `comprobar.exs`, con `word.ex` del tag 0.27.8, termina en «todo bien» (102 comprobaciones). La mutación C de esa auditoría, en una copia, cobra la tabla de `ingresos` cuando la venta no es cero: `muro check` la rechaza en `activo-partes-200` (`U64#20000 ≁ U64#200000`).

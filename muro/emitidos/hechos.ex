@@ -1714,6 +1714,10 @@ defmodule Hechos do
     {:hechos_mes, :mes_2026_01, 10000000, 0, {:valor, 200000}, :pagado, 17, :true, 0, 10000000, 0}
   end
   
+  def mes_activo_partes do
+    {:hechos_mes, :mes_2026_01, 10000000, 0, {:valor, 20000}, :pagado, 17, :true, 8000000, 2000000, 0}
+  end
+  
   def mes_pension_cero do
     {:hechos_mes, :mes_2026_01, 8000000, 0, {:valor, 0}, :pagado, 17, :true, 8000000, 0, 1000000}
   end

@@ -20,7 +20,7 @@ Quise intentar lo mismo con el derecho fiscal mexicano usando [Muro](https://mur
 
 **Coinducción de primera clase.** Las obligaciones fiscales son periódicas y no tienen fin: después de cada mes viene otro. Lo natural es modelarlas como un flujo infinito, un tipo coinductivo (`ν`), y no como una lista finita. En Muro, "cumplir con el pago mensual" se escribe como una obligación que se cumple este mes *y* sigue vigente los meses siguientes.
 
-Este es un extracto literal del modelo del artículo 113-E de la LISR (texto vigente en 2026):
+El extracto es literal del libro de 2026. `PagoMensualConforme` es el pago de ley más RMF 2026 (`impuesto-mensual-rmf-2026`). El pago de la ley sola es `PagoMensualConforme-Ley`.
 
 ```
 -- p1: "no hubieran excedido de la cantidad de tres millones quinientos mil pesos"

@@ -50,6 +50,8 @@ c.("tabla de la venta", H.impuesto_mensual_rmf_2026(:fisica_agro_activo, 1000000
 c.("ley no exenta al activo", H.impuesto_mensual_debido(:fisica_agro_activo, 10000000, 0), {:valor, 200000})
 c.("cero con pension", H.impuesto_mensual_rmf_2026(:fisica_agro_pension, 8000000, 0, 0), {:valor, 0})
 c.("pension cargada como venta", H.impuesto_mensual_rmf_2026(:fisica_agro_pension, 8000000, 1000000, 0), {:valor, 10000})
+c.("partes 80 mil y 20 mil", H.impuesto_mensual_rmf_2026(:fisica_agro_activo, 10000000, 2000000, 0), {:valor, 20000})
+c.("momento con causas concurrentes", H.momento_de_salida_113E_p3(H.causa_salida_113E_p3(:fisica_exceso_y_113G)), :desde_mes_siguiente_al_exceso)
 c.("causas exceso y 113G", H.causa_salida_113E_p3(:fisica_exceso_y_113G), {:causas, :true, :true, :false})
 c.("p7 veta si hay incumplimiento", H.reingreso_vedado_por_estas_causas(:fisica_exceso_y_113G), :true)
 for {p, b, w} <- [{:mes_2026_01, :true, 17}, {:mes_2026_04, :true, 18}, {:mes_2026_09, :false, 19}, {:mes_2026_03, :true, 20}, {:mes_2026_03, :false, 17},
