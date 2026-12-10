@@ -1,5 +1,5 @@
 -- resico_113E.muro — LISR art. 113-E (RESICO personas físicas), texto vigente en 2026
--- (incorporado por el decreto DOF 12-11-2021; límite 3,500,000 pesos). Alcance v1.1: ver DESIGN.md §0.
+-- (incorporado por el decreto DOF 12-11-2021; límite 3,500,000 pesos). Alcance v1.2.1: ver DESIGN.md §0.
 --
 -- LEY (LISR y CFF; la base «solo el excedente» agropecuario está en la LIF 2026, art. 25 fr. II):
 --   spec : elegibilidad (113-E p1, p2, p6, p7 y p8; 113-H fr. I a IV): ruta del p1 o del p6;
@@ -9,7 +9,8 @@
 --          del ajuste de pago del CFF art. 20 p10; plazo del día 17 (113-E p4) con la prórroga del
 --          CFF art. 12 p5 sobre un calendario inyectado (param). Si el p9 exenta, el pago del mes
 --          no exige la tabla sobre esos ingresos.
--- Bloque aparte (LIF 2026 y RMF 2026): la ley del 113-E no llama a este bloque.
+-- Bloque aparte (LIF 2026 y RMF 2026): `Elegible-113E` y `PagoMensualConforme-Ley` no llaman a este bloque.
+--   `PagoMensualConforme` sí usa `impuesto-mensual-rmf-2026`: es el pago de ley más RMF.
 --   El principio «únicamente por el monto que exceda» es la LIF 2026, art. 25, fracción II.
 --   La regla 3.13.11 añade el corte por mes y el CFDI cobrado en ese mes, y el pago resta el 113-J.
 --   3.13.3 p1 (totalidad de actividades), 3.13.9 (excepción al 113-E p8 fr. I),
@@ -17,8 +18,9 @@
 --   y 3.13.26 (relevo de la retención del 1.25 % solo mientras el ingreso está exento).
 -- No modelado: declaración anual (113-F) y su acreditamiento, texto 2027, base de CFDI cobrados
 --   sin IVA, mes de la consecuencia de salida, el conteo de tres omisiones del 113-I p1,
---   reglas 3.13.3 p2 y 3.13.4, y la tasa del «impuesto correspondiente» que la regla 3.13.24
---   manda pagar por la enajenación del activo fijo (ver DESIGN.md §0).
+--   y reglas 3.13.3 p2 y 3.13.4.
+-- La tasa del «impuesto correspondiente» de la enajenación del activo fijo (regla 3.13.24)
+--   se calcula con la tabla del 113-E p5 sobre esa venta, como interpretación abierta (DESIGN.md §2.2).
 -- coinducción: ν Historia con forma de flujo (índice Stream HechosMes) y
 --            ν CumplimientoMensual, la obligación mensual del 113-E párrafos 4 y 5.
 --
@@ -487,10 +489,15 @@ data HechosMes : Type where
              → Π (+ estatus : Estatus)     -- si el pago mensual se presentó
              → Π (+ dias : U64)            -- días naturales entre el último día del periodo y el pago
              → Π (+ banco : Bool)          -- el pago se hizo ante una institución de crédito autorizada (CFF 12 p5)
-             → Π (+ agro-mes : U64)        -- del mes: ingresos de la actividad agropecuaria, sin la venta ni la pensión
-             → Π (+ venta-mes : U64)       -- del mes: enajenación de activos fijos afectos (3.13.24, segundo párrafo)
-             → Π (+ pension-mes : U64)     -- del mes: art. 93 fr. IV dentro del tope diario; no es base del p5
+             → Π (+ agro-mes : U64)        -- del mes: actividad agropecuaria. El pago no lo lee
+             → Π (+ venta-mes : U64)       -- del mes: enajenación de activos fijos afectos; base de la rama exenta
+             → Π (+ pension-mes : U64)     -- del mes: art. 93 fr. IV dentro del tope. El pago no lo lee
              → HechosMes
+
+-- El pago no lee `agro-mes` ni `pension-mes`. En la rama exenta la base es `venta-mes`: la actividad
+-- queda en cero porque no va en esa base. La pensión queda fuera si no se carga en `venta-mes` ni,
+-- cuando no hay exención, en `ingresos`. No se exige que `ingresos` sea la suma de las tres partes:
+-- el 113-E no escribe esa identidad mensual.
 
 def ingresos-mes : run Π (+ h : HechosMes) → U64 :=
   λ (+ h : HechosMes) →
@@ -809,8 +816,9 @@ def saldo-a-favor-agropecuario-3-13-11 : run Π (+ previo : U64) → Π (+ mes :
 -- "sin incluir los ingresos por las enajenaciones de activos fijos o activos fijos y terrenos, de su
 -- propiedad que hubiesen estado afectos a su actividad." El 100 % de la ley sola no resta nada.
 -- Segundo párrafo: "no les será aplicable lo establecido en el artículo 113-E, noveno párrafo de la
--- Ley del ISR, por lo que se deberá pagar el impuesto correspondiente." Esa tasa no está en la regla
--- ni en el 113-E: no se calcula. Sí se fija que el p9 no cubre esa enajenación.
+-- Ley del ISR, por lo que se deberá pagar el impuesto correspondiente." Ni la regla ni el 113-E
+-- nombran esa tasa. Se calcula con la tabla del p5 sobre la venta, como interpretación abierta
+-- (DESIGN.md §2.2). Sí se fija que el p9 no cubre esa enajenación.
 def restar-centavos : run Π (+ a : U64) → Π (+ b : U64) → Resultado :=
   λ (+ a : U64) → λ (+ b : U64) →
     match (subc a b) motive (λ _ → Resultado)

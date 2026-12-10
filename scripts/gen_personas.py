@@ -49,7 +49,7 @@ PERSONAS = [
  ('fisica-agro-pension', 'regla 3.13.25: 800,000.00 agropecuarios y 100,000.00 del art. 93 fr. IV'),
  ('fisica-agro-pension-no', 'regla 3.13.25, negativa: la pensión no explica todo lo que no es agropecuario'),
  ('fisica-agro-cero', '113-E p10: total 0 y agropecuario 0; el modelo lo trata como exclusivo'),
- ('fisica-exceso-y-113G', '113-E p3: a la vez excedió el tope e incumple el 113-G; la causa única que se guarda es el exceso'),
+ ('fisica-exceso-y-113G', '113-E p3: a la vez excedió el tope e incumple el 113-G; las dos causas quedan; el exceso no apaga al 113-G'),
 ]
 NAMES = [p for p, _ in PERSONAS]
 T, F_ = 'true', 'false'

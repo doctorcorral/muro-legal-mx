@@ -46,7 +46,7 @@ data Persona : Type where
   fisica-agro-pension               : Persona   -- regla 3.13.25: 800,000.00 agropecuarios y 100,000.00 del art. 93 fr. IV
   fisica-agro-pension-no            : Persona   -- regla 3.13.25, negativa: la pensión no explica todo lo que no es agropecuario
   fisica-agro-cero                  : Persona   -- 113-E p10: total 0 y agropecuario 0; el modelo lo trata como exclusivo
-  fisica-exceso-y-113G              : Persona   -- 113-E p3: a la vez excedió el tope e incumple el 113-G; la causa única que se guarda es el exceso
+  fisica-exceso-y-113G              : Persona   -- 113-E p3: a la vez excedió el tope e incumple el 113-G; las dos causas quedan; el exceso no apaga al 113-G
 
 def es-persona-fisica : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -1994,6 +1994,12 @@ def activo-venta-ceros-no : evidence {mismo-resultado (declarado-mes mes-activo-
 def mes-activo-venta-tabla : run HechosMes :=
   hechos-mes mes-2026-01 (toU64 10000000) (toU64 0) (valor (toU64 200000)) pagado (toU64 17) true (toU64 0) (toU64 10000000) (toU64 0)
 def activo-venta-tabla-si : evidence PagoMensualConforme fisica-agro-activo mes-activo-venta-tabla := (refl, (refl, refl))
+-- Mismo mes, partes distintas: 80,000.00 de actividad y 20,000.00 de venta.
+-- El impuesto es la tabla de la venta (1.00 %: 200.00), no la de la actividad (1.50 %: 1,200.00).
+def mes-activo-partes : run HechosMes :=
+  hechos-mes mes-2026-01 (toU64 10000000) (toU64 0) (valor (toU64 20000)) pagado (toU64 17) true (toU64 8000000) (toU64 2000000) (toU64 0)
+def activo-partes-200 : evidence PagoMensualConforme fisica-agro-activo mes-activo-partes := (refl, (refl, refl))
+def activo-partes-no-1200 : evidence {mismo-resultado (impuesto-mensual-rmf-2026 fisica-agro-activo (ingresos-mes mes-activo-partes) (venta-mes mes-activo-partes) (retenido-mes mes-activo-partes)) (valor (toU64 120000)) ≡ false : Bool} := refl
 
 -- fisica-agro-pension: la pensión del art. 93 fr. IV no es base del mes. El cero conforma.
 -- Si ese monto se carga como venta, el cero ya no conforma.
@@ -2025,6 +2031,7 @@ def a-cero-exclusiva : evidence {se-dedica-exclusivamente-113E-p10 fisica-agro-c
 def a-cero-exenta : evidence {exento-113E-p9 fisica-agro-cero ≡ true : Bool} := refl
 -- El exceso no apaga al 113-G: las dos causas quedan, y el p7 veta el retorno.
 def causa-exceso-y-113G : evidence {causa-salida-113E-p3 fisica-exceso-y-113G ≡ causas true true false : CausaSalida} := refl
+def momento-exceso-y-113G : evidence {momento-de-salida-113E-p3 (causa-salida-113E-p3 fisica-exceso-y-113G) ≡ desde-mes-siguiente-al-exceso : MomentoSalida} := refl
 def causa-exceso-113G-sigue : evidence {salida-incluye-incumplimiento-113E-p3 fisica-exceso-y-113G ≡ true : Bool} := refl
 def causa-solo-exceso-no-veta : evidence {reingreso-vedado-por-estas-causas fisica-sobre-tope ≡ false : Bool} := refl
 def causa-ambas-vetan-p7 : evidence {reingreso-vedado-por-estas-causas fisica-exceso-y-113G ≡ true : Bool} := refl
