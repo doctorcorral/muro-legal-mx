@@ -3,25 +3,36 @@
 Una cita con «...» o "…" se parte en fragmentos y cada fragmento debe aparecer. Se normalizan espacios
 y saltos de línea (las citas largas se parten en varios comentarios `--`). Fragmentos de menos de 12
 caracteres no se verifican (son palabras sueltas). Sale con código 1 si alguna cita no aparece.
-Los libros son del texto vigente en 2026: las citas de la LISR se buscan en el decreto DOF 12-11-2021
-(que publica completa la Sección IV), no en el consolidado ni en el decreto de 2026, que traen el texto
-que rige desde el 1-ene-2027. Así una cita del texto de 2027 no pasa por del de 2026.
+Cada libro se verifica contra el corpus de su versión (v1.3):
+- resico_113E.muro y hechos.muro (texto vigente en 2026): la LISR se busca en el decreto DOF 12-11-2021
+  (que publica completa la Sección IV), no en el consolidado ni en el decreto de 2026, que traen el texto
+  que rige desde el 1-ene-2027. Así una cita del texto de 2027 no pasa por del de 2026.
+- *_2027.muro (texto que rige desde el 1-ene-2027): decreto DOF 13-11-2026, LISR consolidada (que ya trae
+  ese texto), CFF y LIF 2027. Así una cita del texto de 2026 no pasa por del de 2027.
+- vigencias.muro cita transitorios y cifras de las dos versiones: se busca en todo el corpus.
 `--md` verifica además las citas entre «» de DESIGN.md (fragmentos de 25 caracteres o más, partidos
 en «[...]»), contra todo el corpus, porque DESIGN cita también el texto de 2027."""
 import os, re, sys, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def norm(t): return re.sub(r'\s+', ' ', t.replace('’', "'")).strip()
 def leer(fs): return ' '.join(norm(open(os.path.join(ROOT, f), encoding='utf-8', errors='replace').read()) for f in fs)
-corpus = ''
-for f in ['corpus/reformas/LISR_ref07_12nov21.txt',
-          'corpus/doc_txt/CFF.txt', 'corpus/doc_txt/LIF2026.txt',
-          'corpus/rmf/rmf_3_13_clean.txt', 'corpus/rmf/RMF2026_raw.txt']:
-    corpus += ' ' + norm(open(os.path.join(ROOT, f), encoding='utf-8', errors='replace').read())
+V2026 = ['corpus/reformas/LISR_ref07_12nov21.txt',
+         'corpus/doc_txt/CFF.txt', 'corpus/doc_txt/LIF2026.txt',
+         'corpus/rmf/rmf_3_13_clean.txt', 'corpus/rmf/RMF2026_raw.txt']
+V2027 = ['corpus/reformas/LISR_ref09_13nov26.txt', 'corpus/doc_txt/LISR.txt',
+         'corpus/doc_txt/CFF.txt', 'corpus/doc_txt/LIF2027.txt']
+TODO = V2026 + V2027 + ['corpus/rmf/RMF2026_DOF_281225.txt']
+CORPUS = {'2026': leer(V2026), '2027': leer(V2027), 'todo': leer(TODO)}
+def version(f):
+    b = os.path.basename(f)
+    if b == 'vigencias.muro': return 'todo'
+    return '2027' if '_2027' in b else '2026'
 MD = '--md' in sys.argv
 if MD: sys.argv.remove('--md')
 files = sys.argv[1:] or sorted(glob.glob(os.path.join(ROOT, 'muro', '*.muro')))
 bad = ok = 0
 for f in files:
+    corpus = CORPUS[version(f)]
     lines = open(f, encoding='utf-8').read().split('\n')
     # une los comentarios contiguos en un bloque de texto
     blocks, cur = [], []
@@ -36,10 +47,10 @@ for f in files:
                 frag = norm(frag).strip(' ,;:')
                 if len(frag) < 12: continue
                 if frag in corpus: ok += 1
-                else: bad += 1; print('NO ENCONTRADA:', os.path.basename(f), '|', frag[:160])
+                else: bad += 1; print('NO ENCONTRADA:', os.path.basename(f), f'(corpus {version(f)})', '|', frag[:160])
 print(f'{ok} fragmentos verificados, {bad} sin encontrar')
 if MD:
-    todo = corpus + ' ' + leer(['corpus/reformas/LISR_ref09_13nov26.txt', 'corpus/doc_txt/LISR.txt'])
+    todo = CORPUS['todo']
     mok = mbad = 0
     for q in re.findall(r'«([^»]+)»', open(os.path.join(ROOT, 'DESIGN.md'), encoding='utf-8').read()):
         for frag in re.split(r'\[\.\.\.\]|\.\.\.|…', q):

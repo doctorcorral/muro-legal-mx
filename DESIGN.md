@@ -8,6 +8,8 @@ Estado: **v1.2.1** (sobre el tag `v1.2`; el tag de esta versión lo crea el due�
 
 ## 0. Alcance de v1.2.1
 
+Esta sección describe el libro de 2026 (`resico_113E.muro`), sin cambios desde v1.2.1. Lo que añade v1.3 (libro 2027, vigencias y veredicto por periodo) está en la sección 9.
+
 **Qué cubre** (texto vigente en 2026; cada regla con cita verbatim en el código y pruebas `refl` positivas y negativas, sección 4):
 
 | Norma | Qué se modela | Dónde |
@@ -212,9 +214,9 @@ El texto consolidado de la LISR en Diputados dice "Última reforma DOF 13-11-202
 | Salida por exceso, 113-E p3 | no dice que los pagos mensuales sean definitivos | añade "y los pagos efectuados en los meses transcurridos se considerarán pagos definitivos" (la oración va pegada a la cláusula del exceso de ingresos) |
 | 113-H fr. II (reanudación) | 3,500,000 | cinco millones |
 
-La RMF 2026 rige del 1-ene-2026 al 31-dic-2026 (transitorio Primero), así que una colisión entre ella y el texto de 2027 solo puede darse si la RMF 2027 repite sus reglas (banderas 2 y 6). La LIF 2026 también es ley del ejercicio: el art. 25, fracción II, ordena hoy la base del excedente y no pasa a 2027. Si la LIF 2027 no repite esa fracción, la base «solo el excedente» deja de tener ley el 1-ene-2027, porque el 113-E p9 de 2027 sigue sin escribirla.
+La RMF 2026 rige del 1-ene-2026 al 31-dic-2026 (transitorio Primero), así que una colisión entre ella y el texto de 2027 solo puede darse si la RMF 2027 repite sus reglas (banderas 2 y 6). La LIF 2026 también es ley del ejercicio: el art. 25, fracción II, ordena en 2026 la base del excedente. La LIF 2027 (DOF 13-11-2026, en el corpus desde v1.3) repite esa fracción con el monto nuevo: «cuyos ingresos en el ejercicio excedan de un millón de pesos efectivamente cobrados, deben pagar el impuesto sobre la renta conforme a dicha Sección únicamente por el monto que exceda de dicho límite». La base «solo el excedente» sigue teniendo ley en 2027.
 
-Propuesta de diseño:
+Diseño (propuesto en v1.2.1; implementado en v1.3, sección 9):
 - Cada unidad normativa (párrafo, fracción, tabla) lleva `[vigente_desde, vigente_hasta)` y el decreto que la introdujo. Ya se guardan así en `articles/LISR/113-E.json` (campo `version_2022_2026`). Como la raíz de esos JSON es el consolidado, que ya incluye el texto de 2027, el campo `status` de los artículos con reformas del decreto de 2026 es `consolidado_con_reformas_vigentes_desde_2027-01-01` (y no `vigente`), cada unidad reformada lleva `vigente_desde: 2027-01-01` y `status_nota` explica dónde está el texto en vigor en 2026.
 - En Muro, un libro por versión (`resico_113E_2026.muro`, `resico_113E_2027.muro`) que importa una base común y define las constantes que cambian (`limite-ingresos-centavos`, los topes de `tasa-pb`). Una alternativa es parametrizar por ejercicio con un `param ejercicio`, pero las tablas cambian de estructura, no sólo de cifra.
 - El linter compara sólo normas vigentes en la misma fecha, y marca aparte las reglas de la RMF que quedan desfasadas al cambiar la ley (bandera 2: la regla 3.13.4 de la RMF 2026 fija `$3’500,000.00` y las reglas 3.13.10 y 3.13.11 fijan `$900,000.00`).
@@ -315,3 +317,46 @@ Pendiente, fuera del alcance de la sección 0: declaración anual (113-F) y acre
 - **A-5.** El artículo presenta el extracto como literal del libro de 2026 y distingue el pago de ley más RMF del de la ley sola.
 
 `python3 scripts/verificar_citas.py --md`: 54 fragmentos en los libros y 43 en este documento, 0 sin encontrar. `muro check muro/hechos.muro` con Muro 0.27.8 responde “All terms check. Evidence never becomes a run.” `comprobar.exs`, con `word.ex` del tag 0.27.8, termina en «todo bien» (102 comprobaciones). La mutación C de esa auditoría, en una copia, cobra la tabla de `ingresos` cuando la venta no es cero: `muro check` la rechaza en `activo-partes-200` (`U64#20000 ≁ U64#200000`).
+
+## 9. Vigencias y veredicto por periodo (v1.3)
+
+**Problema.** Hasta v1.2.1 el piloto comparó reglas de la RMF 2026 con el texto de la LISR que rige desde el 1-ene-2027 (banderas 1, 2 y 6, y filas 1 y 2 del escrito a PRODECON). La RMF 2026 dice: «La presente Resolución entrará en vigor el 1o. de enero de 2026 y estará vigente hasta el 31 de diciembre de 2026». El decreto de reforma dice: «Único. El presente Decreto entrará en vigor el 1 de enero de 2027». Esas normas nunca coexisten, así que su diferencia no es una inconsistencia. Y para 2027 falta la otra mitad: la RMF 2027 no se ha publicado.
+
+**Vigencias** (`muro/vigencias.muro`). Cada norma o versión es un constructor de `Norma` con `inicio`, `fin` (U64 AAAAMMDD) y `publicada-en-dof`. Fuentes de cada fecha:
+
+| Norma / versión | Publicación | Inicio | Fin | Fuente en el corpus |
+|---|---|---|---|---|
+| LISR Sección IV, texto 2022–2026 | DOF 12-11-2021 | 20220101 | 20261231 | `reformas/LISR_ref07_12nov21.txt`, Transitorio Único; fin: día anterior al inicio del decreto 2026 |
+| LISR Sección IV, texto 2027 | DOF 13-11-2026 | 20270101 | abierto (99991231) | `reformas/LISR_ref09_13nov26.txt`, Transitorio Único |
+| LIF 2026 | DOF 07-11-2025 | 20260101 | 20261231 | `doc_txt/LIF2026.txt`, Transitorio Primero; ley del ejercicio 2026 |
+| LIF 2027 | DOF 13-11-2026 | 20270101 | 20271231 | `doc_txt/LIF2027.txt` (de `LIF2027.pdf`, Cámara de Diputados), Transitorio Primero; ley del ejercicio 2027 |
+| RMF 2026 | DOF 28-12-2025 | 20260101 | 20261231 | `rmf/RMF2026_DOF_281225.txt`, Transitorio Primero |
+| RMF 2026, 1a a 4a Modificaciones | DOF 09-07, 01-10, 02-10 y 30-10-2026 | — | 20261231 | `rmf/1aRM…4aRM`; ninguna reforma una regla del capítulo 3.13 |
+| RMF 2026, 5a Modificación | solo versión anticipada del SAT, 3-dic-2026 | no rige | — | no está en el DOF ni en el corpus; reforma la regla 3.13.1 (inscripción en el RESICO por oficina virtual, ficha 3/CFF). `publicada-en-dof` es falso |
+| RMF 2027 | no publicada | — | — | `publicada-en-dof` es falso |
+
+La LIF 2027 entró al corpus desde el PDF de la Cámara de Diputados («TEXTO VIGENTE a partir del 01/01/2027»; sha256 en `corpus/SHA256SUMS`). La publicación del DOF (nota 5803757) no se pudo descargar para cotejarla, a diferencia de la LIF 2026. La 5a Modificación queda fuera a propósito: la regla 1.3 de la RMF da efectos a los beneficios anticipados, pero el libro solo da vigencia a lo publicado en el DOF.
+
+**Veredicto de tres valores.** `veredicto h p` compara el hallazgo `h` en el periodo `p` (ejercicio 2026 o 2027) solo si la regla del periodo (la RMF de ese ejercicio) y la ley del periodo rigen en todo el periodo. Si falta una, el veredicto es `indeterminado`. Si rigen las dos, `consistente` o `inconsistente` según la relación de los textos: para los topes se calcula con las cifras (`limite-general`, `limite-agropecuario`); para los demás es el resultado de la lectura humana, escrito como dato en `relacion-rmf-2026-con` con su razón en el comentario. En 2027 todo hallazgo ley/regla queda `indeterminado` porque la RMF 2027 no está publicada; cuando se publique se añade su constructor con fechas y textos, y el veredicto se recalcula.
+
+**Riesgo de arrastre.** `riesgo-de-arrastre h` es una nota aparte, no un veredicto: la RMF 2026 difiere de la versión de la ley del periodo siguiente, con la que no coexiste (`coexisten` falso). `clase h` resume: `contradiccion-vigente` (inconsistente en 2026), `solo-arrastre` (consistente en 2026 y con arrastre), `errata` o `sin-conflicto`.
+
+| Escrito | Bandera | 2026 | 2027 | Arrastre | Clase |
+|---|---|---|---|---|---|
+| 1. Topes (3.13.4, 3.13.10, 3.13.11) | 1, 2 | consistente | indeterminado | sí | solo arrastre |
+| 2. Regla 3.13.5 fr. II | 6 | consistente | indeterminado | sí | solo arrastre |
+| 3. Regla 3.13.29 | 3 | inconsistente | indeterminado | sí | contradicción vigente |
+| 4. Regla 3.13.7 | 4 | inconsistente | indeterminado | sí | contradicción vigente |
+| 5. Regla 3.13.11, base | 5 | consistente | indeterminado | no | sin conflicto |
+| 6. Décimo Quinto transitorio | 7 | inconsistente | indeterminado | sí | contradicción vigente |
+| 7. Regla 3.13.34 | 8 | consistente | indeterminado | no | sin conflicto |
+| 8. Errata del Décimo Séptimo transitorio | 11 | consistente | indeterminado | no | errata |
+
+En 3, 4 y 6 el arrastre también es verdadero porque el texto de la ley no cambia en 2027: si la RMF 2027 repite la regla, la tensión sigue. Las banderas 12 a 15 (reglas 3.13.9, 3.13.24, 3.13.25 y 3.13.26) son tensiones entre normas que coexisten en 2026, con textos de la ley que no cambian en 2027 (113-E p8, p9 en su estructura, p10, 113-J); no están en la tabla del escrito y no se codifican aún en `vigencias.muro`.
+
+**Libro 2027** (`muro/resico_113E_2027.muro`, hechos en `muro/hechos_2027.muro`, generados en parte por `scripts/gen_personas_2027.py`). Ley sola: no hay bloque de reglas porque no hay RMF 2027. Lógica nueva: límite de cinco millones en p1, p2, p3, p6, p7 y 113-H fr. II; p3 con la consecuencia `mes-siguiente-y-pagos-definitivos` solo para el exceso (la extensión a 113-G e 113-I es lectura discutible, bandera 6); p7 sin veda por incumplimiento, con ejercicio posterior al de la salida, límite y «se encuentren al corriente»; p9 con un millón y la base del excedente de la LIF 2027; tabla mensual y tabla anual del 113-F con el último tramo en 5,000,000.00. Prueba de contraste: `fisica-salio-incumplimiento-vuelve` puede optar en 2027 y no habría podido en 2026; `fisica-entre-topes` (4,000,000.00) y `fisica-agro-entre` (950,000.00) cambian de lado.
+
+**Qué da Muro 0.27.8 y qué no.** Da `data`, U64 con `lei` y `eqi`, `match` con motivo explícito y pruebas `refl` cerradas, y eso basta para fechas como números e intervalos cerrados. No da un tipo fecha ni vigencia jurídica: lo «temporal» de Muro es de protocolos (`always`, `leads_to`). Tampoco hay comodín en `match`, así que cada tabla por norma enumera todos los constructores. El `eqi` sobre campos de constructor sigue esquivándose con `igual-u64` ([murolang/muro#435](https://github.com/murolang/muro/issues/435), cerrado el 11-dic-2026 con la versión 0.27.13; el repo sigue fijado en 0.27.8).
+
+**Verificación de v1.3.** `muro check` (0.27.8) de `muro/hechos.muro`, `muro/hechos_2027.muro` y `muro/vigencias.muro`: “All terms check. Evidence never becomes a run.” `scripts/verificar_citas.py` verifica cada libro contra el corpus de su versión (el de 2027 no acepta citas del texto 2026: una cita de «hayan estado al corriente» en el libro 2027 se rechazó en el desarrollo). `muro emit … --backend elixir` de los tres libros; `hechos.ex` sale idéntico byte a byte al de v1.2.1. `comprobar.exs` (102), `comprobar_2027.exs` (38) y `comprobar_vigencias.exs` (42) terminan en «todo bien».
+
