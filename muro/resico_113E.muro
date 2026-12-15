@@ -116,13 +116,6 @@ def sumar : run Π (+ a : U64) → Π (b : U64) → Suma :=
       | wsome s => suma s
       | wnone => desborde-suma
 
--- Igualdad de U64 como Bool. Existe como función aparte porque `muro emit` (0.27.1 y 0.27.8) falla
--- con `eqi` directo sobre campos ligados por un match a un constructor: murolang/muro#435.
-def igual-u64 : run Π (+ a : U64) → Π (+ b : U64) → Bool :=
-  λ (+ a : U64) → λ (+ b : U64) →
-    match (eqi a b) motive (λ _ → Bool)
-      | wtrue => true
-      | wfalse => false
 
 def caber : run Π (+ a : U64) → Π (b : U64) → Bool :=
   λ (+ a : U64) → λ (b : U64) →
@@ -295,7 +288,7 @@ def limite-exencion-agropecuaria-centavos : run U64 := toU64 90000000
 -- el modelo lo trata como exclusivo, sin efecto porque no hay ingresos que gravar.
 def se-dedica-exclusivamente-113E-p10 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
-    igual-u64 (ingresos-agropecuarios-ejercicio-centavos c) (ingresos-totales-ejercicio-centavos c)
+    (match (eqi (ingresos-agropecuarios-ejercicio-centavos c) (ingresos-totales-ejercicio-centavos c)) motive (λ _ → Bool) | wtrue => true | wfalse => false)
 
 def exento-113E-p9 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -828,7 +821,7 @@ def restar-centavos : run Π (+ a : U64) → Π (+ b : U64) → Resultado :=
 def exclusivo-3-13-24-montos : run Π (+ agro : U64) → Π (+ total : U64) → Π (+ activos : U64) → Bool :=
   λ (+ agro : U64) → λ (+ total : U64) → λ (+ activos : U64) →
     match (restar-centavos total activos) motive (λ _ → Bool)
-      | valor d => igual-u64 agro d
+      | valor d => (match (eqi agro d) motive (λ _ → Bool) | wtrue => true | wfalse => false)
       | fuera => false
       | desborde => false
 
@@ -852,14 +845,14 @@ def enajenacion-activos-cubierta-por-p9-3-13-24 : run Bool := false
 -- regla). Cero no es «además». No se resta, a la vez, la enajenación del 3.13.24.
 def obtiene-ingresos-art-93-fr-IV : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
-    match (igual-u64 (ingresos-art-93-fr-IV-centavos c) (toU64 0)) motive (λ _ → Bool)
-      | true => false
-      | false => true
+    match (eqi (ingresos-art-93-fr-IV-centavos c) (toU64 0)) motive (λ _ → Bool)
+      | wtrue => false
+      | wfalse => true
 
 def exclusivo-aparte-de-93-IV-3-13-25 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
     match (restar-centavos (ingresos-totales-ejercicio-centavos c) (ingresos-art-93-fr-IV-centavos c)) motive (λ _ → Bool)
-      | valor d => igual-u64 (ingresos-agropecuarios-ejercicio-centavos c) d
+      | valor d => (match (eqi (ingresos-agropecuarios-ejercicio-centavos c) d) motive (λ _ → Bool) | wtrue => true | wfalse => false)
       | fuera => false
       | desborde => false
 

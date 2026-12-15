@@ -69,11 +69,6 @@ def caber : run Π (+ a : U64) → Π (+ b : U64) → Bool :=
       | wtrue => true
       | wfalse => false
 
-def igual-u64 : run Π (+ a : U64) → Π (+ b : U64) → Bool :=
-  λ (+ a : U64) → λ (+ b : U64) →
-    match (eqi a b) motive (λ _ → Bool)
-      | wtrue => true
-      | wfalse => false
 
 -- Dos normas coexisten si las dos están publicadas y sus intervalos cerrados se cruzan.
 def coexisten : run Π (+ a : Norma) → Π (+ b : Norma) → Bool :=
@@ -175,9 +170,9 @@ def comparar-cifras : run Π (+ a : Cifra) → Π (+ b : Cifra) → Relacion :=
       | cifra x =>
         (match b motive (λ _ → Relacion)
           | cifra y =>
-            (match (igual-u64 x y) motive (λ _ → Relacion)
-              | true => coincide
-              | false => difiere)
+            (match (eqi x y) motive (λ _ → Relacion)
+              | wtrue => coincide
+              | wfalse => difiere)
           | sin-texto => falta)
       | sin-texto => falta
 
