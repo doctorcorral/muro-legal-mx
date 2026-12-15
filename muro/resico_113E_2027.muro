@@ -67,12 +67,6 @@ def sumar : run Π (+ a : U64) → Π (b : U64) → Suma :=
       | wsome s => suma s
       | wnone => desborde-suma
 
--- Igual que en resico_113E.muro: `eqi` va en una función aparte (murolang/muro#435 en 0.27.8).
-def igual-u64 : run Π (+ a : U64) → Π (+ b : U64) → Bool :=
-  λ (+ a : U64) → λ (+ b : U64) →
-    match (eqi a b) motive (λ _ → Bool)
-      | wtrue => true
-      | wfalse => false
 
 def caber : run Π (+ a : U64) → Π (b : U64) → Bool :=
   λ (+ a : U64) → λ (b : U64) →
@@ -220,7 +214,7 @@ def limite-exencion-agropecuaria-centavos : run U64 := toU64 100000000
 
 def se-dedica-exclusivamente-113E-p10 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
-    igual-u64 (ingresos-agropecuarios-ejercicio-centavos c) (ingresos-totales-ejercicio-centavos c)
+    (match (eqi (ingresos-agropecuarios-ejercicio-centavos c) (ingresos-totales-ejercicio-centavos c)) motive (λ _ → Bool) | wtrue => true | wfalse => false)
 
 def exento-113E-p9 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →

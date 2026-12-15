@@ -20,8 +20,8 @@ def nombre(y, m): return f'mes-{y}-{m:02d}'
 def ultimo(y, m): return D.date(y, m, calendar.monthrange(y, m)[1])
 def lista(ds):
     if not ds: return 'false'
-    e = f'igual-u64 d (toU64 {ds[-1]})'
-    for x in reversed(ds[:-1]): e = f'or (igual-u64 d (toU64 {x})) ({e})'
+    e = f'(match (eqi d (toU64 {ds[-1]})) motive (λ _ → Bool) | wtrue => true | wfalse => false)'
+    for x in reversed(ds[:-1]): e = f'or ((match (eqi d (toU64 {x})) motive (λ _ → Bool) | wtrue => true | wfalse => false)) ({e})'
     return e
 out = ['-- BEGIN calendario (generado por scripts/gen_calendario.py; no editar a mano)', '-- ' + __doc__.split('\n')[1]]
 inh, vie = [], []
