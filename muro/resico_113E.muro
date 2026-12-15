@@ -711,7 +711,7 @@ def PagoMensualConforme : spec Π (c : Persona) → Π (h : HechosMes) → Type 
 
 def historia : evidence Π (s : Stream HechosMes) → Historia s :=
   λ (s : Stream HechosMes) →
-    unfold tt (λ (_ : Unit) → (head s, historia (tail s)))
+    unfold tt (head s, historia (tail s))
 
 -- Variante sobre la historia de periodos (Stream Periodo): cada periodo aporta sus hechos.
 param hechos-del-periodo : run Π (+ p : Periodo) → HechosMes
