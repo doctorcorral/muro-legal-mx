@@ -1679,10 +1679,10 @@ def pago-enero : evidence PagoMensualConforme fisica (hechos-de mes-2026-01) := 
 def pago-febrero : evidence PagoMensualConforme fisica (hechos-de mes-2026-02) := (refl, (refl, refl))
 
 def cumplimiento-historia : evidence CumplimientoMensual fisica historia-meses :=
-  unfold tt (λ (_ : Unit) → (pago-enero, cumplimiento-historia-cola))
+  unfold tt (pago-enero, cumplimiento-historia-cola)
 
 def cumplimiento-historia-cola : evidence CumplimientoMensual fisica (tail historia-meses) :=
-  unfold tt (λ (_ : Unit) → (pago-febrero, cumplimiento-historia-cola))
+  unfold tt (pago-febrero, cumplimiento-historia-cola)
 
 -- ------------------------------------------------------------------ pruebas cerradas de la tabla (fronteras de tramo)
 -- 25,000.00 pesos = 2,500,000 centavos → 1.00% = 250.00 pesos = 25,000 centavos → ajustado 250.00
@@ -1821,10 +1821,10 @@ def hechos-del-periodo : run Π (+ p : Periodo) → HechosMes :=
   λ (+ p : Periodo) → hechos-de p
 
 def cumplimiento-periodos : evidence CumplimientoPeriodos fisica meses :=
-  unfold tt (λ (_ : Unit) → (pago-enero, cumplimiento-periodos-cola))
+  unfold tt (pago-enero, cumplimiento-periodos-cola)
 
 def cumplimiento-periodos-cola : evidence CumplimientoPeriodos fisica (tail meses) :=
-  unfold tt (λ (_ : Unit) → (pago-febrero, cumplimiento-periodos-cola))
+  unfold tt (pago-febrero, cumplimiento-periodos-cola)
 
 -- ================================================================== v1.0: pruebas del alcance cerrado
 -- Cada par: un caso que cumple (positivo) y uno que no (negativo, `≡ false`). Las personas aíslan un
