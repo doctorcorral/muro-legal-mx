@@ -11,8 +11,8 @@
 -- de 2027 y estará vigente hasta el 31 de diciembre de 2027." Hallazgos mapeados por contenido
 -- (corpus/rmf/MAPEO_3_13_2026_2027.md): topes actualizados; 3.13.5 reescrita (sin fr. II); 3.13.29 y
 -- 3.13.7 se repiten; Décimo Quinto 2026 → Décimo Octavo 2027; devolución 3.13.34 → 3.13.33; errata
--- «3,13.18.» persiste en el Vigésimo. Novedades PF (no hallazgo numerado): 3.13.35 (trimestral),
--- 3.13.37 (parcialidades).
+-- «3,13.18.» persiste en el Vigésimo. Nuevos hallazgos 2027: 3.13.35 (pagos trimestrales) y 3.13.37
+-- (parcialidades para permanecer). Fuera de alcance PF: 3.13.36 (PM) y 3.13.38–3.13.39 (IVA 7 %, LIF).
 import "std:bool.muro"
 
 -- ------------------------------------------------------------------ normas y versiones
@@ -216,6 +216,8 @@ data Hallazgo : Type where
   h6-transitorio-15      : Hallazgo   -- Décimo Quinto (2026) / Décimo Octavo (2027) vs 113-G fr. II
   h7-regla-3-13-34       : Hallazgo   -- devolución del saldo (2026: 3.13.34; 2027: 3.13.33) (bandera 8)
   h8-errata-transitorio-17 : Hallazgo -- «3,13.18.» (2026: Décimo Séptimo; 2027: Vigésimo) (bandera 11)
+  h9-regla-3-13-35       : Hallazgo   -- pagos trimestrales (nueva 2027) vs 113-E p4/p5 y 113-G fr. VI
+  h10-regla-3-13-37      : Hallazgo   -- parcialidades para permanecer (nueva 2027) vs 113-E p3, 113-G VI, 113-I
 
 -- La ley contra la que se compara cada hallazgo, en el periodo.
 def ley-de : run Π (+ h : Hallazgo) → Π (+ p : Periodo) → Norma :=
@@ -229,6 +231,8 @@ def ley-de : run Π (+ h : Hallazgo) → Π (+ p : Periodo) → Norma :=
       | h6-transitorio-15 => lisr-del-periodo p
       | h7-regla-3-13-34 => lisr-del-periodo p
       | h8-errata-transitorio-17 => rmf-del-periodo p
+      | h9-regla-3-13-35 => lisr-del-periodo p
+      | h10-regla-3-13-37 => lisr-del-periodo p
 
 -- Relación del texto de la RMF 2026 con una versión de la ley. Para h1 se calcula con las cifras.
 -- Para los demás es el resultado de la lectura humana (DESIGN.md §9 y banderas), escrito como dato:
@@ -237,6 +241,7 @@ def ley-de : run Π (+ h : Hallazgo) → Π (+ p : Periodo) → Norma :=
 --   h5: la LIF 2026 y la LIF 2027 fijan la misma base, «únicamente por el monto que exceda».
 --   h7: informativo; no hay contradicción con ninguna versión.
 --   h8: errata interna de la RMF; no se compara con la ley.
+--   h9, h10: reglas nuevas de 2027; no hay texto en la RMF 2026 (falta → indeterminado en 2026).
 def relacion-rmf-2026-con : run Π (+ h : Hallazgo) → Π (+ ley : Norma) → Relacion :=
   λ (+ h : Hallazgo) → λ (+ ley : Norma) →
     match h motive (λ _ → Relacion)
@@ -257,6 +262,8 @@ def relacion-rmf-2026-con : run Π (+ h : Hallazgo) → Π (+ ley : Norma) → R
       | h6-transitorio-15 => difiere
       | h7-regla-3-13-34 => coincide
       | h8-errata-transitorio-17 => coincide
+      | h9-regla-3-13-35 => falta
+      | h10-regla-3-13-37 => falta
 
 -- Relación del texto de la RMF 2027 con la ley del periodo 2027 (lectura humana + cifras):
 --   h1: topes $5’000,000.00 y $1’000,000.00 coinciden con LISR/LIF 2027.
@@ -271,6 +278,16 @@ def relacion-rmf-2026-con : run Π (+ h : Hallazgo) → Π (+ ley : Norma) → R
 --       113-G fr. II "Contar con firma electrónica avanzada y buzón tributario activo."
 --   h7: devolución (ahora 3.13.33) sin contradicción con la ley.
 --   h8: persiste «3,13.18.» en el Vigésimo; errata interna.
+--   h9: 3.13.35 "podrán optar por declarar el ISR en forma trimestral" + tabla "(pesos trimestrales)"
+--       con último tramo "Hasta 5,000,000.00"; 113-E p4: "calcularán y pagarán el impuesto en forma
+--       mensual"; p5: "pagos mensuales" y tabla "(pesos mensuales)"; 113-G fr. VI: "Presentar el pago
+--       mensual". El decreto DOF 13-11-2026 no autoriza periodicidad trimestral ni remite a reglas
+--       para cambiarla (a diferencia del p9 agro). Pie: LISR 113-E, CFF 6, 17-A, RMF 3.13.7 (no
+--       habilitación específica). Además remite a 3.13.7 (relevo de la anual).
+--   h10: 3.13.37 "podrán permanecer tributando... efectuar el pago hasta en 12 parcialidades";
+--        113-E p3 sale si se incumple 113-G o se actualiza 113-I; 113-G fr. VI exige el pago mensual;
+--        113-I: "omitan tres o más pagos mensuales... dejarán de tributar". CFF 20 regula parcialidades
+--        de adeudos, no la permanencia en el régimen.
 def relacion-rmf-2027-con : run Π (+ h : Hallazgo) → Π (+ ley : Norma) → Relacion :=
   λ (+ h : Hallazgo) → λ (+ ley : Norma) →
     match h motive (λ _ → Relacion)
@@ -291,6 +308,8 @@ def relacion-rmf-2027-con : run Π (+ h : Hallazgo) → Π (+ ley : Norma) → R
       | h6-transitorio-15 => difiere
       | h7-regla-3-13-34 => coincide
       | h8-errata-transitorio-17 => coincide
+      | h9-regla-3-13-35 => difiere
+      | h10-regla-3-13-37 => difiere
 
 -- Veredicto por periodo. La regla del periodo es la RMF de ese ejercicio. Si la regla o la ley no
 -- rigen en todo el periodo, indeterminado.
@@ -317,7 +336,7 @@ def riesgo-de-arrastre : run Π (+ h : Hallazgo) → Bool :=
           | falta => false)
 
 data Clase : Type where
-  contradiccion-vigente : Clase   -- inconsistente en 2026, con normas que coexisten
+  contradiccion-vigente : Clase   -- inconsistente en un periodo donde ley y RMF coexisten
   solo-arrastre         : Clase   -- consistente en 2026; difiere solo de la versión 2027 de la ley
   errata                : Clase
   sin-conflicto         : Clase
@@ -333,7 +352,13 @@ def es-errata : run Π (+ h : Hallazgo) → Bool :=
       | h6-transitorio-15 => false
       | h7-regla-3-13-34 => false
       | h8-errata-transitorio-17 => true
+      | h9-regla-3-13-35 => false
+      | h10-regla-3-13-37 => false
 
+-- Clase: si 2026 es inconsistente, contradicción vigente. Si 2026 es indeterminado (regla nueva de
+-- 2027) y 2027 es inconsistente, también contradicción vigente (normas que coexisten en 2027).
+-- «Arrastre» solo nombra la diferencia RMF 2026 ↔ ley 2027 sin coexistencia; no una tensión entre
+-- dos normas vigentes al mismo tiempo.
 def clase : run Π (+ h : Hallazgo) → Clase :=
   λ (+ h : Hallazgo) →
     match (veredicto h ejercicio-2026) motive (λ _ → Clase)
@@ -345,7 +370,14 @@ def clase : run Π (+ h : Hallazgo) → Clase :=
               | true => errata
               | false => sin-conflicto))
       | inconsistente => contradiccion-vigente
-      | indeterminado => sin-conflicto
+      | indeterminado =>
+        (match (veredicto h ejercicio-2027) motive (λ _ → Clase)
+          | consistente =>
+            (match (es-errata h) motive (λ _ → Clase)
+              | true => errata
+              | false => sin-conflicto)
+          | inconsistente => contradiccion-vigente
+          | indeterminado => sin-conflicto)
 
 -- ------------------------------------------------------------------ pruebas: vigencias
 def rmf-2026-rige-2026 : evidence {rige-en rmf-2026 ejercicio-2026 ≡ true : Bool} := refl
@@ -402,3 +434,12 @@ def v26-h8-errata-t17 : evidence {veredicto h8-errata-transitorio-17 ejercicio-2
 def v27-h8-errata-t17 : evidence {veredicto h8-errata-transitorio-17 ejercicio-2027 ≡ consistente : Veredicto} := refl
 def arrastre-h8-errata-t17 : evidence {riesgo-de-arrastre h8-errata-transitorio-17 ≡ false : Bool} := refl
 def clase-h8-errata-t17 : evidence {clase h8-errata-transitorio-17 ≡ errata : Clase} := refl
+-- h9 / h10: reglas nuevas de 2027 (ausentes en RMF 2026 → indeterminado; inconsistentes en 2027).
+def v26-h9-3-13-35 : evidence {veredicto h9-regla-3-13-35 ejercicio-2026 ≡ indeterminado : Veredicto} := refl
+def v27-h9-3-13-35 : evidence {veredicto h9-regla-3-13-35 ejercicio-2027 ≡ inconsistente : Veredicto} := refl
+def arrastre-h9-3-13-35 : evidence {riesgo-de-arrastre h9-regla-3-13-35 ≡ false : Bool} := refl
+def clase-h9-3-13-35 : evidence {clase h9-regla-3-13-35 ≡ contradiccion-vigente : Clase} := refl
+def v26-h10-3-13-37 : evidence {veredicto h10-regla-3-13-37 ejercicio-2026 ≡ indeterminado : Veredicto} := refl
+def v27-h10-3-13-37 : evidence {veredicto h10-regla-3-13-37 ejercicio-2027 ≡ inconsistente : Veredicto} := refl
+def arrastre-h10-3-13-37 : evidence {riesgo-de-arrastre h10-regla-3-13-37 ≡ false : Bool} := refl
+def clase-h10-3-13-37 : evidence {clase h10-regla-3-13-37 ≡ contradiccion-vigente : Clase} := refl

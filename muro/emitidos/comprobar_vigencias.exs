@@ -20,7 +20,9 @@ for {h, v26, v27, arr, cl} <- [{:h1_topes, :consistente, :consistente, :true, :s
                          {:h5_regla_3_13_11_base, :consistente, :consistente, :false, :sin_conflicto},
                          {:h6_transitorio_15, :inconsistente, :inconsistente, :true, :contradiccion_vigente},
                          {:h7_regla_3_13_34, :consistente, :consistente, :false, :sin_conflicto},
-                         {:h8_errata_transitorio_17, :consistente, :consistente, :false, :errata}] do
+                         {:h8_errata_transitorio_17, :consistente, :consistente, :false, :errata},
+                         {:h9_regla_3_13_35, :indeterminado, :inconsistente, :false, :contradiccion_vigente},
+                         {:h10_regla_3_13_37, :indeterminado, :inconsistente, :false, :contradiccion_vigente}] do
   c.("veredicto #{h} 2026", V.veredicto(h, :ejercicio_2026), v26)
   c.("veredicto #{h} 2027", V.veredicto(h, :ejercicio_2027), v27)
   c.("arrastre #{h}", V.riesgo_de_arrastre(h), arr)

@@ -936,3 +936,27 @@ def impuesto-rmf-exenta-cero-venta : evidence {impuesto-mensual-rmf-2027 fisica-
 def impuesto-rmf-actividad : evidence {impuesto-mensual-rmf-2027 fisica (toU64 2500000) (toU64 0) ≡ valor (toU64 25000) : Resultado} := refl
 def activos-no-cubiertos-p9 : evidence {enajenacion-activos-cubierta-por-p9-3-13-24 ≡ false : Bool} := refl
 
+-- ------------------------------------------------------------------ 3.13.35 (trimestral) vs 113-E p4/p5
+-- Positiva: la ley fija forma mensual; la regla ofrece trimestral; no son la misma periodicidad.
+def period-ley-mensual : evidence {periodicidad-113E-p4 ≡ forma-mensual : PeriodicidadPago} := refl
+def period-regla-trimestral : evidence {periodicidad-opcion-3-13-35 ≡ forma-trimestral : PeriodicidadPago} := refl
+def tension-periodicidad-3-13-35 : evidence {misma-periodicidad periodicidad-113E-p4 periodicidad-opcion-3-13-35 ≡ false : Bool} := refl
+-- Negativa: afirmar que coinciden falla (mutación: true ≁ false).
+-- Tabla trimestral: 75,000.00 → 1.00% = 750.00; 5,000,000.00 → 2.50% = 125,000.00; 5,000,000.01 fuera.
+def trimestral-75000 : evidence {isr-trimestral-3-13-35 (toU64 7500000) ≡ valor (toU64 75000) : Resultado} := refl
+def trimestral-tope : evidence {isr-trimestral-3-13-35 (toU64 500000000) ≡ valor (toU64 12500000) : Resultado} := refl
+def trimestral-sobre-tope : evidence {isr-trimestral-3-13-35 (toU64 500000001) ≡ fuera : Resultado} := refl
+-- Escala: último tramo trimestral = último mensual (5M), no el triple (15M).
+def tramo-trimestral-igual-mensual : evidence {ultimo-tramo-trimestral-igual-al-mensual ≡ true : Bool} := refl
+def tramo-trimestral-no-triple : evidence {ultimo-tramo-trimestral-es-triple-mensual ≡ false : Bool} := refl
+
+-- ------------------------------------------------------------------ 3.13.37 (parcialidades) vs 113-I / 113-E p3
+-- Positiva: la ley manda salida por omisión; la regla permite permanecer con parcialidades.
+def ley-sale-por-omision : evidence {consecuencia-ley-por-omision-113I ≡ sale-por-ley-113I : PermanenciaTrasOmision} := refl
+def regla-permanece : evidence {consecuencia-regla-3-13-37 ≡ permanece-con-parcialidades-3-13-37 : PermanenciaTrasOmision} := refl
+def tension-permanencia-3-13-37 : evidence {
+  misma-permanencia consecuencia-ley-por-omision-113I consecuencia-regla-3-13-37 ≡ false : Bool} := refl
+-- Negativa estructural: sale-de-resico-113E-p3 es true cuando hay incumplimiento 113-G (fr. VI incluye
+-- el pago mensual); la regla 3.13.37 pretende anular esa salida con parcialidades.
+def sale-por-113G : evidence {sale-de-resico-113E-p3 fisica-incumple-113G ≡ true : Bool} := refl
+

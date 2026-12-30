@@ -3,7 +3,8 @@
 -- presente Decreto entrará en vigor el 1 de enero de 2027."). La RMF 2027 (DOF 29-12-2026, nota
 -- 5809324) "entrará en vigor el 1o. de enero de 2027 y estará vigente hasta el 31 de diciembre de
 -- 2027." Los veredictos ley/regla están en vigencias.muro. Este libro modela la ley y, abajo, el
--- bloque LIF 2027 + RMF 2027 (3.13.3 p1, 3.13.9, 3.13.11, 3.13.24, 3.13.25, 3.13.26). Alcance v1.3:
+-- bloque LIF 2027 + RMF 2027 (3.13.3 p1, 3.13.9, 3.13.11, 3.13.24, 3.13.25, 3.13.26; más la tabla
+-- trimestral 3.13.35 y la permanencia con parcialidades 3.13.37 frente a la ley). Alcance v1.3:
 -- DESIGN.md §9.
 --
 -- Qué cambia frente a resico_113E.muro (texto 2022–2026, decreto DOF 12-11-2021):
@@ -447,3 +448,103 @@ def impuesto-mensual-rmf-2027 : run Π (+ c : Persona) → Π (+ ingresos : U64)
     match (actividad-exenta-para-el-pago c) motive (λ _ → Resultado)
       | true => isr-mensual-sin-ajustar-2027 venta
       | false => isr-mensual-sin-ajustar-2027 ingresos
+
+-- ------------------------------------------------------------------ regla 3.13.35 (pagos trimestrales)
+-- 113-E p4: "calcularán y pagarán el impuesto en forma mensual a más tardar el día 17 del mes
+-- inmediato posterior a aquél al que corresponda el pago".
+-- 113-E p5: "determinarán los pagos mensuales" con tabla "(pesos mensuales)".
+-- 113-G fr. VI: "Presentar el pago mensual en términos de esta Sección, a más tardar el día 17 del
+-- mes inmediato posterior a aquél al que corresponda el pago."
+-- 3.13.35: "podrán optar por declarar el ISR en forma trimestral" con tabla "(pesos trimestrales)"
+-- cuyo último tramo es "Hasta 5,000,000.00" (igual al último tramo mensual, no al triple). Remite a
+-- 3.13.7 (relevo de la anual). El decreto DOF 13-11-2026 no autoriza ni remite a reglas para cambiar
+-- la periodicidad. Veredicto: vigencias.muro h9-regla-3-13-35.
+data PeriodicidadPago : Type where
+  forma-mensual    : PeriodicidadPago
+  forma-trimestral : PeriodicidadPago
+
+def periodicidad-113E-p4 : run PeriodicidadPago := forma-mensual
+def periodicidad-opcion-3-13-35 : run PeriodicidadPago := forma-trimestral
+
+def misma-periodicidad : run Π (+ a : PeriodicidadPago) → Π (+ b : PeriodicidadPago) → Bool :=
+  λ (+ a : PeriodicidadPago) → λ (+ b : PeriodicidadPago) →
+    match a motive (λ _ → Bool)
+      | forma-mensual =>
+        (match b motive (λ _ → Bool)
+          | forma-mensual => true
+          | forma-trimestral => false)
+      | forma-trimestral =>
+        (match b motive (λ _ → Bool)
+          | forma-mensual => false
+          | forma-trimestral => true)
+
+-- TABLA TRIMESTRAL 3.13.35: "Hasta 75,000.00 1.00%", "Hasta 150,000.00 1.10%",
+-- "Hasta 249,999.99 1.50%", "Hasta 624,999.99 2.00%", "Hasta 5,000,000.00 2.50%"
+def tasa-trimestral-3-13-35-pb : run Π (+ ingresos : U64) → Opt U64 :=
+  λ (+ ingresos : U64) →
+    match (lei ingresos (toU64 7500000)) motive (λ _ → Opt U64)       -- Hasta 75,000.00
+      | wtrue => wsome (toU64 100)
+      | wfalse =>
+        (match (lei ingresos (toU64 15000000)) motive (λ _ → Opt U64) -- Hasta 150,000.00
+          | wtrue => wsome (toU64 110)
+          | wfalse =>
+            (match (lei ingresos (toU64 24999999)) motive (λ _ → Opt U64) -- Hasta 249,999.99
+              | wtrue => wsome (toU64 150)
+              | wfalse =>
+                (match (lei ingresos (toU64 62499999)) motive (λ _ → Opt U64) -- Hasta 624,999.99
+                  | wtrue => wsome (toU64 200)
+                  | wfalse =>
+                    (match (lei ingresos (toU64 500000000)) motive (λ _ → Opt U64) -- Hasta 5,000,000.00
+                      | wtrue => wsome (toU64 250)
+                      | wfalse => wnone))))
+
+def isr-trimestral-3-13-35 : run Π (+ ingresos : U64) → Resultado :=
+  λ (+ ingresos : U64) →
+    match (tasa-trimestral-3-13-35-pb ingresos) motive (λ _ → Resultado)
+      | wsome pb => aplicar pb ingresos
+      | wnone => fuera
+
+-- Escala: último tramo mensual 113-E p5 = 5,000,000.00; 3× sería 15,000,000.00; la tabla trimestral
+-- corta en 5,000,000.00 (igual al mensual, no al triple de tres meses).
+def ultimo-tramo-mensual-113E-p5-centavos : run U64 := toU64 500000000
+def ultimo-tramo-trimestral-3-13-35-centavos : run U64 := toU64 500000000
+def triple-ultimo-tramo-mensual-centavos : run U64 := toU64 1500000000
+
+def ultimo-tramo-trimestral-igual-al-mensual : run Bool :=
+  match (eqi ultimo-tramo-trimestral-3-13-35-centavos ultimo-tramo-mensual-113E-p5-centavos) motive (λ _ → Bool)
+    | wtrue => true
+    | wfalse => false
+
+def ultimo-tramo-trimestral-es-triple-mensual : run Bool :=
+  match (eqi ultimo-tramo-trimestral-3-13-35-centavos triple-ultimo-tramo-mensual-centavos) motive (λ _ → Bool)
+    | wtrue => true
+    | wfalse => false
+
+-- ------------------------------------------------------------------ regla 3.13.37 (parcialidades / permanencia)
+-- 113-E p3: sale si "se incumpla con alguna de las obligaciones a que se refiere el artículo 113-G"
+-- o "se actualice el supuesto previsto en el artículo 113-I".
+-- 113-G fr. VI: "Presentar el pago mensual...".
+-- 113-I: "Los contribuyentes que omitan tres o más pagos mensuales en un año calendario consecutivos
+-- o no, o bien, no presenten su declaración anual, dejarán de tributar conforme a esta Sección".
+-- 3.13.37: "podrán permanecer tributando en el Régimen Simplificado de Confianza, siempre que
+-- presenten las declaraciones correspondientes a dichos pagos, para lo cual, podrán efectuar el pago
+-- hasta en 12 parcialidades de cada periodo adeudado". Cita 113-E p3 y 113-G fr. VI; el pie añade
+-- CFF 20 (parcialidades de adeudo), que no autoriza a permanecer en el régimen. Veredicto: h10.
+data PermanenciaTrasOmision : Type where
+  sale-por-ley-113I                    : PermanenciaTrasOmision
+  permanece-con-parcialidades-3-13-37  : PermanenciaTrasOmision
+
+def consecuencia-ley-por-omision-113I : run PermanenciaTrasOmision := sale-por-ley-113I
+def consecuencia-regla-3-13-37 : run PermanenciaTrasOmision := permanece-con-parcialidades-3-13-37
+
+def misma-permanencia : run Π (+ a : PermanenciaTrasOmision) → Π (+ b : PermanenciaTrasOmision) → Bool :=
+  λ (+ a : PermanenciaTrasOmision) → λ (+ b : PermanenciaTrasOmision) →
+    match a motive (λ _ → Bool)
+      | sale-por-ley-113I =>
+        (match b motive (λ _ → Bool)
+          | sale-por-ley-113I => true
+          | permanece-con-parcialidades-3-13-37 => false)
+      | permanece-con-parcialidades-3-13-37 =>
+        (match b motive (λ _ → Bool)
+          | sale-por-ley-113I => false
+          | permanece-con-parcialidades-3-13-37 => true)

@@ -9,7 +9,7 @@ Hice un piloto con la ley fiscal mexicana (RESICO: LISR 113-E a 113-J, CFF, LIF 
 Por qué Muro (muro-lang.dev): separa spec (qué significa), evidence (prueba) y run (lo que se ejecuta). Y tiene coinducción: una obligación mensual es un flujo infinito que se cumple este mes *y* sigue el siguiente. El modelo, junto con sus hechos de ejemplo, pasa `muro check`.
 
 **3/8**
-Solo comparo normas que rigen al mismo tiempo: veredicto por periodo (consistente, inconsistente o indeterminado si falta una norma). Si la regla vieja difiere de la ley nueva con la que no coexiste, lo anoto aparte como riesgo de arrastre.
+Solo comparo normas que rigen al mismo tiempo: veredicto por periodo (consistente, inconsistente o indeterminado si falta una norma). Si la RMF 2026 difiere de la ley 2027, con la que no coexiste, lo anoto aparte como riesgo de arrastre —no como inconsistencia.
 
 Ojo: son inconsistencias formales, no "el SAT viola la ley". Varias reglas son facilidades. El punto es la certeza jurídica.
 
@@ -28,14 +28,16 @@ RMF 3.13.7: el pago mensual "será definitivo, por lo que quedarán relevados de
 Sigue en la RMF 2027. El 113-I p1 pone en la causal de salida a quien no presenta la anual. Inconsistente en ambos periodos.
 
 **6/8**
-Los topes ya no son arrastre incumplido: la RMF 2027 (DOF 29-12-2026) actualiza la 3.13.4 a $5’000,000.00 y las 3.13.10/3.13.11 a $1’000,000.00. Veredicto 2027: consistente.
+RMF 2027 (nueva). 3.13.35: "podrán optar por declarar el ISR en forma trimestral" con tabla "(pesos trimestrales)" hasta 5,000,000.00.
 
-La 3.13.5 se reescribió y desapareció la fr. II que chocaba con los "pagos definitivos" del 113-E p3 2027. También consistente.
+La LISR exige pago "en forma mensual" (113-E p4) y tabla "(pesos mensuales)" (p5); 113-G fr. VI: "Presentar el pago mensual". Sin autorización en el decreto. Inconsistente en 2027.
 
 **7/8**
-Lo que sí se arrastró: el Décimo Octavo de la RMF 2027 sigue diferiendo e.firma y buzón "a partir del día siguiente al 31 de diciembre de 2027" frente al 113-G fr. II. Y la errata tipográfica «3,13.18.» sigue en el Vigésimo.
+También nueva: 3.13.37 permite "permanecer" en RESICO pagando adeudos "hasta en 12 parcialidades".
 
-Novedades PF: pagos trimestrales (3.13.35) y parcialidades para permanecer (3.13.37).
+113-I: quien omita tres o más pagos mensuales "dejarán de tributar"; 113-E p3 y 113-G fr. VI empujan a la salida. Inconsistente en 2027.
+
+Los topes y la 3.13.5 fr. II sí se alinearon con la ley 2027 (consistente). El Décimo Octavo sigue diferiendo e.firma/buzón.
 
 **8/8**
 Siguiente: todo el corpus federal y lintear iniciativas antes de que se aprueben.
