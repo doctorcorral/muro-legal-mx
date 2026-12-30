@@ -253,18 +253,28 @@ defmodule Vigencias do
   end)
   end
   
-  def clase(x0) do
-    (case veredicto(x0, :ejercicio_2026) do
-        :consistente -> (case riesgo_de_arrastre(x0) do
+  def clase_de(x0, x1, x2, x3) do
+    (case x0 do
+        :consistente -> (case x1 do
+        :consistente -> (case x2 do
         :true -> :solo_arrastre
-        :false -> (case es_errata(x0) do
+        :false -> (case x3 do
         :true -> :errata
         :false -> :sin_conflicto
   end)
   end)
         :inconsistente -> :contradiccion_vigente
-        :indeterminado -> (case veredicto(x0, :ejercicio_2027) do
-        :consistente -> (case es_errata(x0) do
+        :indeterminado -> (case x2 do
+        :true -> :solo_arrastre
+        :false -> (case x3 do
+        :true -> :errata
+        :false -> :sin_conflicto
+  end)
+  end)
+  end)
+        :inconsistente -> :contradiccion_vigente
+        :indeterminado -> (case x1 do
+        :consistente -> (case x3 do
         :true -> :errata
         :false -> :sin_conflicto
   end)
@@ -272,6 +282,10 @@ defmodule Vigencias do
         :indeterminado -> :sin_conflicto
   end)
   end)
+  end
+  
+  def clase(x0) do
+    clase_de(veredicto(x0, :ejercicio_2026), veredicto(x0, :ejercicio_2027), riesgo_de_arrastre(x0), es_errata(x0))
   end
   
   def muro__not(x0) do

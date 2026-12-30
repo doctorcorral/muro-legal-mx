@@ -560,12 +560,52 @@ def tension-permanencia-con-113I : run Π (+ omisiones : U64) → Bool :=
       | true => not (misma-permanencia consecuencia-ley-por-omision-113I consecuencia-regla-3-13-37)
       | false => false
 
--- Ventana de la 3.13.37 = ventana prohibida por CFF 66-A fr. VI inciso a) (año en curso / seis meses).
-def regla-3-13-37-cubre-ventana-66A : run Bool := true
-def cff-66A-no-procede-en-esa-ventana : run Bool := true
+-- CFF 66-A fr. VI inciso a): no procede la autorización respecto de contribuciones del año de
+-- calendario en curso o de los seis meses anteriores al mes de la solicitud.
+-- Índice de mes absoluto: anio*12 + (mes-1), para comparar la ventana de seis meses.
+def mes-absoluto : run Π (+ anio : U64) → Π (+ mes : U64) → Opt U64 :=
+  λ (+ anio : U64) → λ (+ mes : U64) →
+    match (mulc anio (toU64 12)) motive (λ _ → Opt U64)
+      | wsome y =>
+        (match (subc mes (toU64 1)) motive (λ _ → Opt U64)
+          | wsome m =>
+            (match (addc y m) motive (λ _ → Opt U64)
+              | wsome t => wsome t
+              | wnone => wnone)
+          | wnone => wnone)
+      | wnone => wnone
 
-def tension-3-13-37-vs-cff-66A : run Bool :=
-  and regla-3-13-37-cubre-ventana-66A cff-66A-no-procede-en-esa-ventana
+-- desde ≤ ma < ms (ventana de los seis meses anteriores al mes de la solicitud).
+-- ma y ms entran como (+) para poder usarlos más de una vez.
+def en-seis-meses-anteriores : run Π (+ ma : U64) → Π (+ ms : U64) → Bool :=
+  λ (+ ma : U64) → λ (+ ms : U64) →
+    match (subc ms (toU64 6)) motive (λ _ → Bool)
+      | wsome desde =>
+        (match (lei desde ma) motive (λ _ → Bool)
+          | wtrue =>
+            (match (lei ms ma) motive (λ _ → Bool)
+              | wtrue => false
+              | wfalse => true)
+          | wfalse => false)
+      | wnone => false
+
+-- Verdadero si, para esa fecha de adeudo y de solicitud, el 66-A fr. VI inciso a) dice que no procede.
+def cff-66A-VI-a-no-procede : run Π (+ anio-adeudo : U64) → Π (+ mes-adeudo : U64) → Π (+ anio-sol : U64) → Π (+ mes-sol : U64) → Bool :=
+  λ (+ anio-adeudo : U64) → λ (+ mes-adeudo : U64) → λ (+ anio-sol : U64) → λ (+ mes-sol : U64) →
+    match (eqi anio-adeudo anio-sol) motive (λ _ → Bool)
+      | wtrue => true
+      | wfalse =>
+        (match (mes-absoluto anio-adeudo mes-adeudo) motive (λ _ → Bool)
+          | wsome ma =>
+            (match (mes-absoluto anio-sol mes-sol) motive (λ _ → Bool)
+              | wsome ms => en-seis-meses-anteriores ma ms
+              | wnone => false)
+          | wnone => false)
+
+-- Tensión con un hecho concreto: la 3.13.37 cubre esa misma ventana; si el 66-A no procede, hay tensión.
+def tension-3-13-37-vs-cff-66A : run Π (+ anio-adeudo : U64) → Π (+ mes-adeudo : U64) → Π (+ anio-sol : U64) → Π (+ mes-sol : U64) → Bool :=
+  λ (+ anio-adeudo : U64) → λ (+ mes-adeudo : U64) → λ (+ anio-sol : U64) → λ (+ mes-sol : U64) →
+    cff-66A-VI-a-no-procede anio-adeudo mes-adeudo anio-sol mes-sol
 
 -- Tasa de la regla 3.13.37 p2: "1.42%"; LIF 2027 art. 11 fr. II punto 1: "1.42 por ciento mensual"
 -- para parcialidades de hasta 12 meses (condicionada a autorización conforme al CFF).

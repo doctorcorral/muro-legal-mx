@@ -251,6 +251,8 @@ def ley-de : run Π (+ h : Hallazgo) → Π (+ p : Periodo) → Norma :=
 --   h7: informativo; no hay contradicción con ninguna versión.
 --   h8: errata interna de la RMF; no se compara con la ley.
 --   h9, h10, h11: reglas nuevas de 2027; no hay texto en la RMF 2026 (falta → indeterminado en 2026).
+-- Salvo h1 (cifras), relacion-rmf-2026-con / relacion-rmf-2027-con guardan una lectura humana
+-- justificada en el corpus; el verificador no las descubre, las reproduce por periodo.
 def relacion-rmf-2026-con : run Π (+ h : Hallazgo) → Π (+ ley : Norma) → Relacion :=
   λ (+ h : Hallazgo) → λ (+ ley : Norma) →
     match h motive (λ _ → Relacion)
@@ -382,29 +384,44 @@ def es-errata : run Π (+ h : Hallazgo) → Bool :=
       | h10-regla-3-13-37 => false
       | h11-regla-3-13-37-cff => false
 
--- Clase: si 2026 es inconsistente, contradicción vigente. Si 2026 es indeterminado (regla nueva de
--- 2027) y 2027 es inconsistente, también contradicción vigente (normas que coexisten en 2027).
--- «Arrastre» solo nombra la diferencia RMF 2026 ↔ ley 2027 sin coexistencia; no una tensión entre
--- dos normas vigentes al mismo tiempo.
-def clase : run Π (+ h : Hallazgo) → Clase :=
-  λ (+ h : Hallazgo) →
-    match (veredicto h ejercicio-2026) motive (λ _ → Clase)
+-- Clase: si cualquiera de los dos periodos es inconsistente, contradicción vigente.
+-- Si 2026 es consistente y 2027 también, se mira arrastre/errata. Si 2026 es indeterminado
+-- (regla ausente en la RMF 2026 → `falta` → indeterminado) y 2027 es inconsistente, también
+-- contradicción vigente. «Arrastre» solo nombra la diferencia RMF 2026 ↔ ley 2027 sin
+-- coexistencia; no una tensión entre dos normas vigentes al mismo tiempo.
+def clase-de : run Π (+ v26 : Veredicto) → Π (+ v27 : Veredicto) → Π (+ arrastre : Bool) → Π (+ es-err : Bool) → Clase :=
+  λ (+ v26 : Veredicto) → λ (+ v27 : Veredicto) → λ (+ arrastre : Bool) → λ (+ es-err : Bool) →
+    match v26 motive (λ _ → Clase)
       | consistente =>
-        (match (riesgo-de-arrastre h) motive (λ _ → Clase)
-          | true => solo-arrastre
-          | false =>
-            (match (es-errata h) motive (λ _ → Clase)
-              | true => errata
-              | false => sin-conflicto))
+        (match v27 motive (λ _ → Clase)
+          | consistente =>
+            (match arrastre motive (λ _ → Clase)
+              | true => solo-arrastre
+              | false =>
+                (match es-err motive (λ _ → Clase)
+                  | true => errata
+                  | false => sin-conflicto))
+          | inconsistente => contradiccion-vigente
+          | indeterminado =>
+            (match arrastre motive (λ _ → Clase)
+              | true => solo-arrastre
+              | false =>
+                (match es-err motive (λ _ → Clase)
+                  | true => errata
+                  | false => sin-conflicto)))
       | inconsistente => contradiccion-vigente
       | indeterminado =>
-        (match (veredicto h ejercicio-2027) motive (λ _ → Clase)
+        (match v27 motive (λ _ → Clase)
           | consistente =>
-            (match (es-errata h) motive (λ _ → Clase)
+            (match es-err motive (λ _ → Clase)
               | true => errata
               | false => sin-conflicto)
           | inconsistente => contradiccion-vigente
           | indeterminado => sin-conflicto)
+
+def clase : run Π (+ h : Hallazgo) → Clase :=
+  λ (+ h : Hallazgo) →
+    clase-de (veredicto h ejercicio-2026) (veredicto h ejercicio-2027) (riesgo-de-arrastre h) (es-errata h)
 
 -- ------------------------------------------------------------------ pruebas: vigencias
 def rmf-2026-rige-2026 : evidence {rige-en rmf-2026 ejercicio-2026 ≡ true : Bool} := refl
@@ -474,5 +491,10 @@ def v26-h11-3-13-37-cff : evidence {veredicto h11-regla-3-13-37-cff ejercicio-20
 def v27-h11-3-13-37-cff : evidence {veredicto h11-regla-3-13-37-cff ejercicio-2027 ≡ inconsistente : Veredicto} := refl
 def arrastre-h11-3-13-37-cff : evidence {riesgo-de-arrastre h11-regla-3-13-37-cff ≡ false : Bool} := refl
 def clase-h11-3-13-37-cff : evidence {clase h11-regla-3-13-37-cff ≡ contradiccion-vigente : Clase} := refl
+-- Regresión: si 2026 es consistente y 2027 inconsistente, clase debe ser contradicción vigente
+-- (antes, con arrastre=true, caía erróneamente en solo-arrastre).
+def clase-regresion-2027-inconsistente : evidence {
+  clase-de consistente inconsistente true false ≡ contradiccion-vigente : Clase
+} := refl
 def cff-rige-2026 : evidence {rige-en cff ejercicio-2026 ≡ true : Bool} := refl
 def cff-rige-2027 : evidence {rige-en cff ejercicio-2027 ≡ true : Bool} := refl

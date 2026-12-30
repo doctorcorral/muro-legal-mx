@@ -31,4 +31,6 @@ for {h, v26, v27, arr, cl} <- [{:h1_topes, :consistente, :consistente, :true, :s
 end
 c.("rige_en cff 2026", V.rige_en(:cff, :ejercicio_2026), :true)
 c.("rige_en cff 2027", V.rige_en(:cff, :ejercicio_2027), :true)
+# Regresión B2: 2026 consistente + 2027 inconsistente + arrastre → contradicción vigente (no solo-arrastre).
+c.("clase_de regresion 2027 inconsistente", V.clase_de(:consistente, :inconsistente, :true, :false), :contradiccion_vigente)
 IO.puts("todo bien")
