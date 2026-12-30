@@ -71,6 +71,13 @@ HECHOS = [
   {'fisica-agro-exenta': u(100000000), 'fisica-agro-sobre': u(100000001), 'fisica-agro-entre': u(95000000)}),
  ('ingresos-agropecuarios-ejercicio-centavos', 'U64', u(0),
   {'fisica-agro-exenta': u(100000000), 'fisica-agro-sobre': u(100000001), 'fisica-agro-entre': u(95000000)}),
+ # RMF 2027
+ ('en-supuesto-regla-3-13-9', 'Bool', F_, {}),
+ ('presento-aclaracion-SOC-ACC-3-13-9', 'Bool', F_, {}),
+ ('opta-por-totalidad-actividades-3-13-3', 'Bool', T, {'moral': F_}),
+ ('ingresos-enajenacion-activos-fijos-afectos-centavos', 'U64', u(0), {}),
+ ('ingresos-art-93-fr-IV-centavos', 'U64', u(0), {}),
+ ('cfdi-senala-exencion-113E-p9', 'Bool', T, {'fisica-agro-exenta': T, 'fisica-agro-entre': T}),
 ]
 
 def block():

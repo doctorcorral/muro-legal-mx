@@ -1,11 +1,18 @@
 -- vigencias.muro — vigencia de cada norma (y de cada versión de un texto) y veredicto por periodo
 -- de los hallazgos ley/regla del piloto. Fechas como U64 AAAAMMDD (Muro no tiene tipo fecha; su
--- «temporal» es de protocolos, no de vigencia jurídica). Diseño: DESIGN.md §9.
+-- «temporal» es de protocolos, no de vigencia jurídica). Diseño: DESIGN.md §9. Modelo temporal v1.3.
 --
 -- Regla del linter: dos normas solo se comparan en un periodo en que las dos rigen. Si en el periodo
 -- falta una de ellas (no publicada, o sin vigor en todo el periodo), el veredicto es «indeterminado».
 -- Si la regla vigente difiere de una versión de la ley con la que nunca coexiste, eso no es
 -- inconsistencia: es una nota aparte, «riesgo de arrastre» a la siguiente versión de la regla.
+--
+-- RMF 2027 (DOF 29-12-2026, nota 5809324): "La presente Resolución entrará en vigor el 1o. de enero
+-- de 2027 y estará vigente hasta el 31 de diciembre de 2027." Hallazgos mapeados por contenido
+-- (corpus/rmf/MAPEO_3_13_2026_2027.md): topes actualizados; 3.13.5 reescrita (sin fr. II); 3.13.29 y
+-- 3.13.7 se repiten; Décimo Quinto 2026 → Décimo Octavo 2027; devolución 3.13.34 → 3.13.33; errata
+-- «3,13.18.» persiste en el Vigésimo. Novedades PF (no hallazgo numerado): 3.13.35 (trimestral),
+-- 3.13.37 (parcialidades).
 import "std:bool.muro"
 
 -- ------------------------------------------------------------------ normas y versiones
@@ -14,9 +21,9 @@ data Norma : Type where
   lisr-seccion-IV-2027    : Norma   -- texto del decreto DOF 13-11-2026
   lif-2026                : Norma   -- LIF para el Ejercicio Fiscal de 2026, DOF 07-11-2025
   lif-2027                : Norma   -- LIF para el Ejercicio Fiscal de 2027, DOF 13-11-2026
-  rmf-2026                : Norma   -- RMF para 2026, DOF 28-12-2025 (con sus cuatro modificaciones del DOF)
-  rmf-2026-quinta-anticipada : Norma   -- 5a RM a la RMF 2026: solo versión anticipada del SAT (3-dic-2026), no publicada en el DOF
-  rmf-2027                : Norma   -- RMF para 2027: no publicada a la fecha de este libro
+  rmf-2026                : Norma   -- RMF para 2026, DOF 28-12-2025 (con sus modificaciones del DOF)
+  rmf-2026-quinta         : Norma   -- 5a RM a la RMF 2026, DOF 17-12-2026 (nota 5807946); reforma 3.13.1
+  rmf-2027                : Norma   -- RMF para 2027, DOF 29-12-2026 (nota 5809324, edición vespertina)
 
 -- Publicación en el DOF. Lo que no está en el DOF no rige en este libro (la regla 1.3 de la RMF da
 -- efectos a beneficios anticipados; el piloto no los modela).
@@ -28,8 +35,8 @@ def publicada-en-dof : run Π (+ n : Norma) → Bool :=
       | lif-2026 => true
       | lif-2027 => true
       | rmf-2026 => true
-      | rmf-2026-quinta-anticipada => false
-      | rmf-2027 => false
+      | rmf-2026-quinta => true
+      | rmf-2027 => true
 
 -- Inicio de vigencia, citado del corpus:
 --   decreto 2021: "Único. El presente Decreto entrará en vigor el 1 de enero de 2022."
@@ -37,7 +44,8 @@ def publicada-en-dof : run Π (+ n : Norma) → Bool :=
 --   LIF 2026: "Primero.- La presente Ley entrará en vigor el 1 de enero de 2026"
 --   LIF 2027: "Primero.- La presente Ley entrará en vigor el 1 de enero de 2027"
 --   RMF 2026: "La presente Resolución entrará en vigor el 1o. de enero de 2026 y estará vigente hasta el 31 de diciembre de 2026."
--- Las normas no publicadas llevan 0 (sin fecha) y no rigen por `publicada-en-dof`.
+--   5a RM 2026: "La presente resolución entrará en vigor a partir del día siguiente al de su publicación en el DOF." (publicada 17-12-2026 → 18-12-2026)
+--   RMF 2027: "La presente Resolución entrará en vigor el 1o. de enero de 2027 y estará vigente hasta el 31 de diciembre de 2027."
 def inicio : run Π (+ n : Norma) → U64 :=
   λ (+ n : Norma) →
     match n motive (λ _ → U64)
@@ -46,12 +54,12 @@ def inicio : run Π (+ n : Norma) → U64 :=
       | lif-2026 => toU64 20260101
       | lif-2027 => toU64 20270101
       | rmf-2026 => toU64 20260101
-      | rmf-2026-quinta-anticipada => toU64 0
-      | rmf-2027 => toU64 0
+      | rmf-2026-quinta => toU64 20261218
+      | rmf-2027 => toU64 20270101
 
 -- Fin de vigencia. La versión 2022 de la Sección IV deja de regir el día anterior al decreto 2026.
--- La LIF es ley del ejercicio fiscal que nombra. La RMF 2026, por su Transitorio Primero. La versión
--- 2027 de la Sección IV no tiene fin conocido: 99991231.
+-- La LIF es ley del ejercicio fiscal que nombra. La RMF 2026 y la 5a RM, hasta el 31-dic-2026.
+-- La RMF 2027, por su Transitorio Primero, hasta el 31-dic-2027. La Sección IV 2027: 99991231.
 def fin : run Π (+ n : Norma) → U64 :=
   λ (+ n : Norma) →
     match n motive (λ _ → U64)
@@ -60,8 +68,8 @@ def fin : run Π (+ n : Norma) → U64 :=
       | lif-2026 => toU64 20261231
       | lif-2027 => toU64 20271231
       | rmf-2026 => toU64 20261231
-      | rmf-2026-quinta-anticipada => toU64 0
-      | rmf-2027 => toU64 0
+      | rmf-2026-quinta => toU64 20261231
+      | rmf-2027 => toU64 20271231
 
 def caber : run Π (+ a : U64) → Π (+ b : U64) → Bool :=
   λ (+ a : U64) → λ (+ b : U64) →
@@ -126,6 +134,7 @@ data Cifra : Type where
 -- Límite general. LISR 2022: "no hubieran excedido de la cantidad de tres millones quinientos mil pesos".
 -- LISR 2027: "no hubieran excedido de la cantidad de cinco millones de pesos".
 -- RMF 2026, regla 3.13.4: "no se considerarán para el monto de los $3’500,000.00 (tres millones quinientos mil pesos".
+-- RMF 2027, regla 3.13.4: "no se considerarán para el monto de los $5´000,000.00 (cinco millones de pesos 00/100 M.N.)".
 def limite-general : run Π (+ n : Norma) → Cifra :=
   λ (+ n : Norma) →
     match n motive (λ _ → Cifra)
@@ -134,14 +143,15 @@ def limite-general : run Π (+ n : Norma) → Cifra :=
       | lif-2026 => sin-texto
       | lif-2027 => sin-texto
       | rmf-2026 => cifra (toU64 350000000)
-      | rmf-2026-quinta-anticipada => sin-texto
-      | rmf-2027 => sin-texto
+      | rmf-2026-quinta => sin-texto
+      | rmf-2027 => cifra (toU64 500000000)
 
 -- Exento agropecuario. LISR 2022: "no excedan de novecientos mil pesos efectivamente cobrados".
 -- LISR 2027: "no excedan de un millón de pesos efectivamente cobrados".
 -- LIF 2026: "cuyos ingresos en el ejercicio excedan de 900 mil pesos efectivamente cobrados".
 -- LIF 2027: "cuyos ingresos en el ejercicio excedan de un millón de pesos efectivamente cobrados".
 -- RMF 2026, reglas 3.13.10 y 3.13.11: "las personas físicas cuyos ingresos en el ejercicio excedan de $900,000.00".
+-- RMF 2027, reglas 3.13.10 y 3.13.11: "excedan de $1´000,000.00 (un millón de pesos 00/100 M.N.)".
 def limite-agropecuario : run Π (+ n : Norma) → Cifra :=
   λ (+ n : Norma) →
     match n motive (λ _ → Cifra)
@@ -150,8 +160,8 @@ def limite-agropecuario : run Π (+ n : Norma) → Cifra :=
       | lif-2026 => cifra (toU64 90000000)
       | lif-2027 => cifra (toU64 100000000)
       | rmf-2026 => cifra (toU64 90000000)
-      | rmf-2026-quinta-anticipada => sin-texto
-      | rmf-2027 => sin-texto
+      | rmf-2026-quinta => sin-texto
+      | rmf-2027 => cifra (toU64 100000000)
 
 -- ------------------------------------------------------------------ veredicto de tres valores
 data Veredicto : Type where
@@ -196,15 +206,16 @@ def veredicto-de : run Π (+ r : Relacion) → Veredicto :=
 
 -- ------------------------------------------------------------------ hallazgos (tabla IV del escrito)
 -- Numeración del escrito a PRODECON (difusion/escrito_prodecon.md) y bandera de graph/flags.json.
+-- Mapeo 2027 por contenido (no por número fijo): ver corpus/rmf/MAPEO_3_13_2026_2027.md.
 data Hallazgo : Type where
-  h1-topes               : Hallazgo   -- reglas 3.13.4, 3.13.10, 3.13.11 vs 113-E p1 y p9 (banderas 1 y 2)
-  h2-regla-3-13-5-fr-II  : Hallazgo   -- regla 3.13.5 fr. II vs 113-E p3, pagos definitivos (bandera 6)
+  h1-topes               : Hallazgo   -- 3.13.4 / 3.13.10 / 3.13.11 vs 113-E p1 y p9 (banderas 1 y 2)
+  h2-regla-3-13-5-fr-II  : Hallazgo   -- 3.13.5 fr. II (2026) vs 113-E p3; en 2027 la fr. II ya no existe
   h3-regla-3-13-29       : Hallazgo   -- cancelación del CFDI global vs 113-G fr. V p2 (bandera 3)
   h4-regla-3-13-7        : Hallazgo   -- relevo de la anual vs 113-F, 113-G fr. VII, 113-I p1 (bandera 4)
   h5-regla-3-13-11-base  : Hallazgo   -- base del excedente agropecuario vs LIF art. 25 fr. II (bandera 5)
-  h6-transitorio-15      : Hallazgo   -- Décimo Quinto transitorio vs 113-G fr. II (bandera 7)
-  h7-regla-3-13-34       : Hallazgo   -- devolución del saldo por la retención del 113-J (bandera 8)
-  h8-errata-transitorio-17 : Hallazgo -- «3,13.18.» (bandera 11)
+  h6-transitorio-15      : Hallazgo   -- Décimo Quinto (2026) / Décimo Octavo (2027) vs 113-G fr. II
+  h7-regla-3-13-34       : Hallazgo   -- devolución del saldo (2026: 3.13.34; 2027: 3.13.33) (bandera 8)
+  h8-errata-transitorio-17 : Hallazgo -- «3,13.18.» (2026: Décimo Séptimo; 2027: Vigésimo) (bandera 11)
 
 -- La ley contra la que se compara cada hallazgo, en el periodo.
 def ley-de : run Π (+ h : Hallazgo) → Π (+ p : Periodo) → Norma :=
@@ -221,7 +232,7 @@ def ley-de : run Π (+ h : Hallazgo) → Π (+ p : Periodo) → Norma :=
 
 -- Relación del texto de la RMF 2026 con una versión de la ley. Para h1 se calcula con las cifras.
 -- Para los demás es el resultado de la lectura humana (DESIGN.md §9 y banderas), escrito como dato:
---   h2: el p3 2022 no trae «pagos definitivos» (coincide); el p3 2027 sí (difiere).
+--   h2: el p3 2022 no trae «pagos definitivos» (coincide); el p3 2027 sí (difiere con la fr. II 2026).
 --   h3, h4, h6: los textos de la ley no cambian en 2027; la tensión es con las dos versiones.
 --   h5: la LIF 2026 y la LIF 2027 fijan la misma base, «únicamente por el monto que exceda».
 --   h7: informativo; no hay contradicción con ninguna versión.
@@ -238,7 +249,41 @@ def relacion-rmf-2026-con : run Π (+ h : Hallazgo) → Π (+ ley : Norma) → R
           | lif-2026 => falta
           | lif-2027 => falta
           | rmf-2026 => falta
-          | rmf-2026-quinta-anticipada => falta
+          | rmf-2026-quinta => falta
+          | rmf-2027 => falta)
+      | h3-regla-3-13-29 => difiere
+      | h4-regla-3-13-7 => difiere
+      | h5-regla-3-13-11-base => coincide
+      | h6-transitorio-15 => difiere
+      | h7-regla-3-13-34 => coincide
+      | h8-errata-transitorio-17 => coincide
+
+-- Relación del texto de la RMF 2027 con la ley del periodo 2027 (lectura humana + cifras):
+--   h1: topes $5’000,000.00 y $1’000,000.00 coinciden con LISR/LIF 2027.
+--   h2: la 3.13.5 2027 ya no tiene fr. I/II; manda "pagos provisionales únicamente por los meses que
+--       restan"; no ofrece tratar como no definitivos los pagos RESICO. Coincide con el p3 2027
+--       ("los pagos efectuados en los meses transcurridos se considerarán pagos definitivos").
+--   h3: 3.13.29 sigue: "a más tardar el último día del mes de abril correspondiente al ejercicio fiscal
+--       siguiente"; 113-G fr. V p2: "sólo podrá ser cancelado en el mes en que se emitió".
+--   h4: 3.13.7 sigue: "quedarán relevados de presentar la declaración anual"; 113-F/113-G fr. VII/113-I.
+--   h5: 3.13.11: "únicamente por los ingresos obtenidos que excedan de dicho límite" = LIF 25 fr. II.
+--   h6: Décimo Octavo: "serán aplicables a partir del día siguiente al 31 de diciembre de 2027" frente a
+--       113-G fr. II "Contar con firma electrónica avanzada y buzón tributario activo."
+--   h7: devolución (ahora 3.13.33) sin contradicción con la ley.
+--   h8: persiste «3,13.18.» en el Vigésimo; errata interna.
+def relacion-rmf-2027-con : run Π (+ h : Hallazgo) → Π (+ ley : Norma) → Relacion :=
+  λ (+ h : Hallazgo) → λ (+ ley : Norma) →
+    match h motive (λ _ → Relacion)
+      | h1-topes => y-relacion (comparar-cifras (limite-general rmf-2027) (limite-general ley))
+                               (comparar-cifras (limite-agropecuario rmf-2027) (limite-agropecuario ley))
+      | h2-regla-3-13-5-fr-II =>
+        (match ley motive (λ _ → Relacion)
+          | lisr-seccion-IV-2022 => falta
+          | lisr-seccion-IV-2027 => coincide
+          | lif-2026 => falta
+          | lif-2027 => falta
+          | rmf-2026 => falta
+          | rmf-2026-quinta => falta
           | rmf-2027 => falta)
       | h3-regla-3-13-29 => difiere
       | h4-regla-3-13-7 => difiere
@@ -248,19 +293,19 @@ def relacion-rmf-2026-con : run Π (+ h : Hallazgo) → Π (+ ley : Norma) → R
       | h8-errata-transitorio-17 => coincide
 
 -- Veredicto por periodo. La regla del periodo es la RMF de ese ejercicio. Si la regla o la ley no
--- rigen en todo el periodo, indeterminado. En 2026 la regla es la RMF 2026; en 2027 sería la RMF
--- 2027, que no está publicada: todo hallazgo ley/regla queda indeterminado en 2027.
+-- rigen en todo el periodo, indeterminado.
 def veredicto : run Π (+ h : Hallazgo) → Π (+ p : Periodo) → Veredicto :=
   λ (+ h : Hallazgo) → λ (+ p : Periodo) →
     match (and (rige-en (rmf-del-periodo p) p) (rige-en (ley-de h p) p)) motive (λ _ → Veredicto)
       | true =>
         (match p motive (λ _ → Veredicto)
           | ejercicio-2026 => veredicto-de (relacion-rmf-2026-con h (ley-de h p))
-          | ejercicio-2027 => indeterminado)   -- no hay texto de la RMF 2027 que comparar
+          | ejercicio-2027 => veredicto-de (relacion-rmf-2027-con h (ley-de h p)))
       | false => indeterminado
 
 -- Riesgo de arrastre: la RMF 2026 difiere de la versión de la ley del periodo siguiente, con la que
--- no coexiste. Es una nota, no un veredicto.
+-- no coexiste. Es una nota, no un veredicto. (No se recalcula contra la RMF 2027: el arrastre nombra
+-- el riesgo que existía al cerrar 2026.)
 def riesgo-de-arrastre : run Π (+ h : Hallazgo) → Bool :=
   λ (+ h : Hallazgo) →
     match (coexisten rmf-2026 (ley-de h ejercicio-2027)) motive (λ _ → Bool)
@@ -305,51 +350,55 @@ def clase : run Π (+ h : Hallazgo) → Clase :=
 -- ------------------------------------------------------------------ pruebas: vigencias
 def rmf-2026-rige-2026 : evidence {rige-en rmf-2026 ejercicio-2026 ≡ true : Bool} := refl
 def rmf-2026-no-rige-2027 : evidence {rige-en rmf-2026 ejercicio-2027 ≡ false : Bool} := refl
-def rmf-2027-no-rige : evidence {rige-en rmf-2027 ejercicio-2027 ≡ false : Bool} := refl
-def quinta-anticipada-no-rige : evidence {rige-en rmf-2026-quinta-anticipada ejercicio-2026 ≡ false : Bool} := refl
+def rmf-2027-rige-2027 : evidence {rige-en rmf-2027 ejercicio-2027 ≡ true : Bool} := refl
+def rmf-2027-no-rige-2026 : evidence {rige-en rmf-2027 ejercicio-2026 ≡ false : Bool} := refl
+-- La 5a RM rige desde el 18-12-2026; no cubre todo el ejercicio 2026, así que rige-en es falso.
+def quinta-no-cubre-todo-2026 : evidence {rige-en rmf-2026-quinta ejercicio-2026 ≡ false : Bool} := refl
+def quinta-publicada : evidence {publicada-en-dof rmf-2026-quinta ≡ true : Bool} := refl
 def lisr-2022-rige-2026 : evidence {rige-en lisr-seccion-IV-2022 ejercicio-2026 ≡ true : Bool} := refl
 def lisr-2027-no-rige-2026 : evidence {rige-en lisr-seccion-IV-2027 ejercicio-2026 ≡ false : Bool} := refl
 def lisr-2027-rige-2027 : evidence {rige-en lisr-seccion-IV-2027 ejercicio-2027 ≡ true : Bool} := refl
 def lif-2027-rige-2027 : evidence {rige-en lif-2027 ejercicio-2027 ≡ true : Bool} := refl
--- La comparación del piloto v1.2.1 (RMF 2026 contra el texto 2027) es entre normas que nunca coexisten.
 def rmf-2026-y-lisr-2027-no-coexisten : evidence {coexisten rmf-2026 lisr-seccion-IV-2027 ≡ false : Bool} := refl
 def rmf-2026-y-lisr-2022-coexisten : evidence {coexisten rmf-2026 lisr-seccion-IV-2022 ≡ true : Bool} := refl
+def rmf-2027-y-lisr-2027-coexisten : evidence {coexisten rmf-2027 lisr-seccion-IV-2027 ≡ true : Bool} := refl
 def rmf-2026-y-lif-2027-no-coexisten : evidence {coexisten rmf-2026 lif-2027 ≡ false : Bool} := refl
--- Las cifras de los topes: iguales con la ley de su periodo, distintas con la de 2027.
+-- Topes: RMF 2026 coincide con LISR 2022 y difiere de LISR 2027; RMF 2027 coincide con LISR 2027.
 def topes-2026 : evidence {relacion-rmf-2026-con h1-topes lisr-seccion-IV-2022 ≡ coincide : Relacion} := refl
 def topes-contra-2027 : evidence {relacion-rmf-2026-con h1-topes lisr-seccion-IV-2027 ≡ difiere : Relacion} := refl
-def topes-contra-rmf-2027 : evidence {comparar-cifras (limite-general rmf-2027) (limite-general lisr-seccion-IV-2027) ≡ falta : Relacion} := refl
+def topes-rmf-2027 : evidence {relacion-rmf-2027-con h1-topes lisr-seccion-IV-2027 ≡ coincide : Relacion} := refl
+def topes-cifras-rmf-2027 : evidence {comparar-cifras (limite-general rmf-2027) (limite-general lisr-seccion-IV-2027) ≡ coincide : Relacion} := refl
 
 -- ------------------------------------------------------------------ pruebas: veredicto por hallazgo y periodo
 def v26-h1-topes : evidence {veredicto h1-topes ejercicio-2026 ≡ consistente : Veredicto} := refl
-def v27-h1-topes : evidence {veredicto h1-topes ejercicio-2027 ≡ indeterminado : Veredicto} := refl
+def v27-h1-topes : evidence {veredicto h1-topes ejercicio-2027 ≡ consistente : Veredicto} := refl
 def arrastre-h1-topes : evidence {riesgo-de-arrastre h1-topes ≡ true : Bool} := refl
 def clase-h1-topes : evidence {clase h1-topes ≡ solo-arrastre : Clase} := refl
 def v26-h2-3-13-5-fr-II : evidence {veredicto h2-regla-3-13-5-fr-II ejercicio-2026 ≡ consistente : Veredicto} := refl
-def v27-h2-3-13-5-fr-II : evidence {veredicto h2-regla-3-13-5-fr-II ejercicio-2027 ≡ indeterminado : Veredicto} := refl
+def v27-h2-3-13-5-fr-II : evidence {veredicto h2-regla-3-13-5-fr-II ejercicio-2027 ≡ consistente : Veredicto} := refl
 def arrastre-h2-3-13-5-fr-II : evidence {riesgo-de-arrastre h2-regla-3-13-5-fr-II ≡ true : Bool} := refl
 def clase-h2-3-13-5-fr-II : evidence {clase h2-regla-3-13-5-fr-II ≡ solo-arrastre : Clase} := refl
 def v26-h3-3-13-29 : evidence {veredicto h3-regla-3-13-29 ejercicio-2026 ≡ inconsistente : Veredicto} := refl
-def v27-h3-3-13-29 : evidence {veredicto h3-regla-3-13-29 ejercicio-2027 ≡ indeterminado : Veredicto} := refl
+def v27-h3-3-13-29 : evidence {veredicto h3-regla-3-13-29 ejercicio-2027 ≡ inconsistente : Veredicto} := refl
 def arrastre-h3-3-13-29 : evidence {riesgo-de-arrastre h3-regla-3-13-29 ≡ true : Bool} := refl
 def clase-h3-3-13-29 : evidence {clase h3-regla-3-13-29 ≡ contradiccion-vigente : Clase} := refl
 def v26-h4-3-13-7 : evidence {veredicto h4-regla-3-13-7 ejercicio-2026 ≡ inconsistente : Veredicto} := refl
-def v27-h4-3-13-7 : evidence {veredicto h4-regla-3-13-7 ejercicio-2027 ≡ indeterminado : Veredicto} := refl
+def v27-h4-3-13-7 : evidence {veredicto h4-regla-3-13-7 ejercicio-2027 ≡ inconsistente : Veredicto} := refl
 def arrastre-h4-3-13-7 : evidence {riesgo-de-arrastre h4-regla-3-13-7 ≡ true : Bool} := refl
 def clase-h4-3-13-7 : evidence {clase h4-regla-3-13-7 ≡ contradiccion-vigente : Clase} := refl
 def v26-h5-3-13-11-base : evidence {veredicto h5-regla-3-13-11-base ejercicio-2026 ≡ consistente : Veredicto} := refl
-def v27-h5-3-13-11-base : evidence {veredicto h5-regla-3-13-11-base ejercicio-2027 ≡ indeterminado : Veredicto} := refl
+def v27-h5-3-13-11-base : evidence {veredicto h5-regla-3-13-11-base ejercicio-2027 ≡ consistente : Veredicto} := refl
 def arrastre-h5-3-13-11-base : evidence {riesgo-de-arrastre h5-regla-3-13-11-base ≡ false : Bool} := refl
 def clase-h5-3-13-11-base : evidence {clase h5-regla-3-13-11-base ≡ sin-conflicto : Clase} := refl
 def v26-h6-t15 : evidence {veredicto h6-transitorio-15 ejercicio-2026 ≡ inconsistente : Veredicto} := refl
-def v27-h6-t15 : evidence {veredicto h6-transitorio-15 ejercicio-2027 ≡ indeterminado : Veredicto} := refl
+def v27-h6-t15 : evidence {veredicto h6-transitorio-15 ejercicio-2027 ≡ inconsistente : Veredicto} := refl
 def arrastre-h6-t15 : evidence {riesgo-de-arrastre h6-transitorio-15 ≡ true : Bool} := refl
 def clase-h6-t15 : evidence {clase h6-transitorio-15 ≡ contradiccion-vigente : Clase} := refl
 def v26-h7-3-13-34 : evidence {veredicto h7-regla-3-13-34 ejercicio-2026 ≡ consistente : Veredicto} := refl
-def v27-h7-3-13-34 : evidence {veredicto h7-regla-3-13-34 ejercicio-2027 ≡ indeterminado : Veredicto} := refl
+def v27-h7-3-13-34 : evidence {veredicto h7-regla-3-13-34 ejercicio-2027 ≡ consistente : Veredicto} := refl
 def arrastre-h7-3-13-34 : evidence {riesgo-de-arrastre h7-regla-3-13-34 ≡ false : Bool} := refl
 def clase-h7-3-13-34 : evidence {clase h7-regla-3-13-34 ≡ sin-conflicto : Clase} := refl
 def v26-h8-errata-t17 : evidence {veredicto h8-errata-transitorio-17 ejercicio-2026 ≡ consistente : Veredicto} := refl
-def v27-h8-errata-t17 : evidence {veredicto h8-errata-transitorio-17 ejercicio-2027 ≡ indeterminado : Veredicto} := refl
+def v27-h8-errata-t17 : evidence {veredicto h8-errata-transitorio-17 ejercicio-2027 ≡ consistente : Veredicto} := refl
 def arrastre-h8-errata-t17 : evidence {riesgo-de-arrastre h8-errata-transitorio-17 ≡ false : Bool} := refl
 def clase-h8-errata-t17 : evidence {clase h8-errata-transitorio-17 ≡ errata : Clase} := refl

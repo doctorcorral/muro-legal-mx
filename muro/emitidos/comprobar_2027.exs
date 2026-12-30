@@ -26,4 +26,9 @@ for {i, w} <- [{30000000, {:valor, 300000}}, {30000001, {:valor, 330000}}, {1000
                {250000000, {:valor, 5000000}}, {500000000, {:valor, 12500000}}, {500000001, :fuera}] do
   c.("anual 2027 #{i}", H.isr_anual_sin_ajustar_2027(i), w)
 end
+c.("rmf puede_optar fisica", H.puede_optar_113E_rmf_2027(:fisica), :true)
+c.("rmf puede_optar socia", H.puede_optar_113E_rmf_2027(:fisica_socia), :false)
+c.("base 3.13.11 cruza millon", H.base_mensual_agropecuaria_3_13_11(99000000, 2000000), {:valor, 1000000})
+c.("releva agro exenta", H.releva_retencion_actividad_3_13_26(:fisica_agro_exenta), :true)
+c.("no releva fisica", H.releva_retencion_actividad_3_13_26(:fisica), :false)
 IO.puts("todo bien")
