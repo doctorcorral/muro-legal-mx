@@ -941,22 +941,26 @@ def activos-no-cubiertos-p9 : evidence {enajenacion-activos-cubierta-por-p9-3-13
 def period-ley-mensual : evidence {periodicidad-113E-p4 ≡ forma-mensual : PeriodicidadPago} := refl
 def period-regla-trimestral : evidence {periodicidad-opcion-3-13-35 ≡ forma-trimestral : PeriodicidadPago} := refl
 def tension-periodicidad-3-13-35 : evidence {misma-periodicidad periodicidad-113E-p4 periodicidad-opcion-3-13-35 ≡ false : Bool} := refl
--- Negativa: afirmar que coinciden falla (mutación: true ≁ false).
 -- Tabla trimestral: 75,000.00 → 1.00% = 750.00; 5,000,000.00 → 2.50% = 125,000.00; 5,000,000.01 fuera.
 def trimestral-75000 : evidence {isr-trimestral-3-13-35 (toU64 7500000) ≡ valor (toU64 75000) : Resultado} := refl
 def trimestral-tope : evidence {isr-trimestral-3-13-35 (toU64 500000000) ≡ valor (toU64 12500000) : Resultado} := refl
 def trimestral-sobre-tope : evidence {isr-trimestral-3-13-35 (toU64 500000001) ≡ fuera : Resultado} := refl
--- Escala: último tramo trimestral = último mensual (5M), no el triple (15M).
-def tramo-trimestral-igual-mensual : evidence {ultimo-tramo-trimestral-igual-al-mensual ≡ true : Bool} := refl
-def tramo-trimestral-no-triple : evidence {ultimo-tramo-trimestral-es-triple-mensual ≡ false : Bool} := refl
+def tramo-trimestral-5m : evidence {ultimo-tramo-trimestral-3-13-35-centavos ≡ toU64 500000000 : U64} := refl
 
--- ------------------------------------------------------------------ 3.13.37 (parcialidades) vs 113-I / 113-E p3
--- Positiva: la ley manda salida por omisión; la regla permite permanecer con parcialidades.
+-- ------------------------------------------------------------------ 3.13.37 vs LISR (h10) y vs CFF 66-A (h11)
+-- 113-I: tres o más omisiones activan la causal; con dos, no.
+def omisiones-3-activan-113I : evidence {omisiones-activan-113I (toU64 3) ≡ true : Bool} := refl
+def omisiones-2-no-activan-113I : evidence {omisiones-activan-113I (toU64 2) ≡ false : Bool} := refl
+-- Con ≥ 3 omisiones: ley (sale) ≠ regla (permanece).
+def tension-113I-con-3 : evidence {tension-permanencia-con-113I (toU64 3) ≡ true : Bool} := refl
+-- Con 2 omisiones: no hay tensión por la causal 113-I (sí puede haberla por 113-G fr. VI / 113-E p3).
+def sin-tension-113I-con-2 : evidence {tension-permanencia-con-113I (toU64 2) ≡ false : Bool} := refl
 def ley-sale-por-omision : evidence {consecuencia-ley-por-omision-113I ≡ sale-por-ley-113I : PermanenciaTrasOmision} := refl
 def regla-permanece : evidence {consecuencia-regla-3-13-37 ≡ permanece-con-parcialidades-3-13-37 : PermanenciaTrasOmision} := refl
-def tension-permanencia-3-13-37 : evidence {
-  misma-permanencia consecuencia-ley-por-omision-113I consecuencia-regla-3-13-37 ≡ false : Bool} := refl
--- Negativa estructural: sale-de-resico-113E-p3 es true cuando hay incumplimiento 113-G (fr. VI incluye
--- el pago mensual); la regla 3.13.37 pretende anular esa salida con parcialidades.
+-- Incumplimiento 113-G (p. ej. fr. VI, pago mensual): sale por 113-E p3; la regla ofrece permanecer.
 def sale-por-113G : evidence {sale-de-resico-113E-p3 fisica-incumple-113G ≡ true : Bool} := refl
+-- Ventana 3.13.37 = ventana en la que CFF 66-A fr. VI inciso a) dice que no procede la autorización.
+def tension-vs-66A : evidence {tension-3-13-37-vs-cff-66A ≡ true : Bool} := refl
+-- La tasa 1.42% de la regla coincide con LIF 2027 art. 11 fr. II punto 1 (≤ 12 meses).
+def tasa-coincide-lif : evidence {tasa-3-13-37-coincide-lif-art11 ≡ true : Bool} := refl
 

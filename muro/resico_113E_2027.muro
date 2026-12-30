@@ -456,9 +456,11 @@ def impuesto-mensual-rmf-2027 : run Π (+ c : Persona) → Π (+ ingresos : U64)
 -- 113-G fr. VI: "Presentar el pago mensual en términos de esta Sección, a más tardar el día 17 del
 -- mes inmediato posterior a aquél al que corresponda el pago."
 -- 3.13.35: "podrán optar por declarar el ISR en forma trimestral" con tabla "(pesos trimestrales)"
--- cuyo último tramo es "Hasta 5,000,000.00" (igual al último tramo mensual, no al triple). Remite a
--- 3.13.7 (relevo de la anual). El decreto DOF 13-11-2026 no autoriza ni remite a reglas para cambiar
--- la periodicidad. Veredicto: vigencias.muro h9-regla-3-13-35.
+-- (último tramo descriptivo: "Hasta 5,000,000.00"). Remite a 3.13.7. Pie: LISR 113-E, CFF 6, 17-A,
+-- RMF 3.13.7. Veredicto: vigencias.muro h9-regla-3-13-35. Búsqueda de habilitación: CFF 6o. (plazos
+-- genéricos), 17-A (actualización INPC), 33 fr. I inciso g) (publicar RMF; "no generarán
+-- obligaciones o cargas adicionales a las establecidas en las propias leyes fiscales"); LIF 2027
+-- art. 25 (agro/tope) y art. 11 (recargos) — ninguno abre periodicidad trimestral de ISR RESICO PF.
 data PeriodicidadPago : Type where
   forma-mensual    : PeriodicidadPago
   forma-trimestral : PeriodicidadPago
@@ -504,36 +506,38 @@ def isr-trimestral-3-13-35 : run Π (+ ingresos : U64) → Resultado :=
       | wsome pb => aplicar pb ingresos
       | wnone => fuera
 
--- Escala: último tramo mensual 113-E p5 = 5,000,000.00; 3× sería 15,000,000.00; la tabla trimestral
--- corta en 5,000,000.00 (igual al mensual, no al triple de tres meses).
-def ultimo-tramo-mensual-113E-p5-centavos : run U64 := toU64 500000000
+-- Último tramo de la tabla trimestral (descriptivo; mismo tope numérico que el mensual y que el
+-- límite anual del 113-E p1): "Hasta 5,000,000.00".
 def ultimo-tramo-trimestral-3-13-35-centavos : run U64 := toU64 500000000
-def triple-ultimo-tramo-mensual-centavos : run U64 := toU64 1500000000
-
-def ultimo-tramo-trimestral-igual-al-mensual : run Bool :=
-  match (eqi ultimo-tramo-trimestral-3-13-35-centavos ultimo-tramo-mensual-113E-p5-centavos) motive (λ _ → Bool)
-    | wtrue => true
-    | wfalse => false
-
-def ultimo-tramo-trimestral-es-triple-mensual : run Bool :=
-  match (eqi ultimo-tramo-trimestral-3-13-35-centavos triple-ultimo-tramo-mensual-centavos) motive (λ _ → Bool)
-    | wtrue => true
-    | wfalse => false
 
 -- ------------------------------------------------------------------ regla 3.13.37 (parcialidades / permanencia)
 -- 113-E p3: sale si "se incumpla con alguna de las obligaciones a que se refiere el artículo 113-G"
 -- o "se actualice el supuesto previsto en el artículo 113-I".
 -- 113-G fr. VI: "Presentar el pago mensual...".
 -- 113-I: "Los contribuyentes que omitan tres o más pagos mensuales en un año calendario consecutivos
--- o no, o bien, no presenten su declaración anual, dejarán de tributar conforme a esta Sección".
--- 3.13.37: "podrán permanecer tributando en el Régimen Simplificado de Confianza, siempre que
--- presenten las declaraciones correspondientes a dichos pagos, para lo cual, podrán efectuar el pago
--- hasta en 12 parcialidades de cada periodo adeudado". Cita 113-E p3 y 113-G fr. VI; el pie añade
--- CFF 20 (parcialidades de adeudo), que no autoriza a permanecer en el régimen. Veredicto: h10.
+-- o no, o bien, no presenten su declaración anual, dejarán de tributar conforme a esta Sección"
+-- (la causal por omisión de pagos exige tres o más en el año calendario).
+-- 3.13.37: permite permanecer y pagar "hasta en 12 parcialidades" por pagos "que debieron pagarse
+-- en el año de calendario en curso o en los seis meses anteriores". Pie de la regla: "CFF 20"
+-- (ese artículo trata moneda nacional, INPC y medios de pago; no el pago a plazos).
+-- CFF 66 y 66-A regulan el pago a plazos. 66-A fr. VI inciso a): "No procederá la autorización...
+-- Contribuciones que debieron pagarse en el año de calendario en curso o las que debieron pagarse
+-- en los seis meses anteriores al mes en el que se solicite la autorización". LIF 2027 art. 11
+-- fr. II punto 1: tasa 1.42% mensual para parcialidades de hasta 12 meses, "Cuando de conformidad
+-- con el Código Fiscal de la Federación, se autorice el pago a plazos". Veredictos: h10 (LISR) y
+-- h11 (CFF 66-A).
+-- 113-I: n ≥ 3 omisiones de pago mensual en el año calendario (lei 3 n ≡ 3 ≤ n).
+def omisiones-activan-113I : run Π (+ n : U64) → Bool :=
+  λ (+ n : U64) →
+    match (lei (toU64 3) n) motive (λ _ → Bool)
+      | wtrue => true
+      | wfalse => false
+
 data PermanenciaTrasOmision : Type where
   sale-por-ley-113I                    : PermanenciaTrasOmision
   permanece-con-parcialidades-3-13-37  : PermanenciaTrasOmision
 
+-- Solo cuando las omisiones activan el 113-I (≥ 3): la ley manda salir; la regla ofrece permanecer.
 def consecuencia-ley-por-omision-113I : run PermanenciaTrasOmision := sale-por-ley-113I
 def consecuencia-regla-3-13-37 : run PermanenciaTrasOmision := permanece-con-parcialidades-3-13-37
 
@@ -548,3 +552,27 @@ def misma-permanencia : run Π (+ a : PermanenciaTrasOmision) → Π (+ b : Perm
         (match b motive (λ _ → Bool)
           | sale-por-ley-113I => false
           | permanece-con-parcialidades-3-13-37 => true)
+
+-- Tensión con 113-I solo si hay tres o más omisiones: entonces ley (sale) ≠ regla (permanece).
+def tension-permanencia-con-113I : run Π (+ omisiones : U64) → Bool :=
+  λ (+ omisiones : U64) →
+    match (omisiones-activan-113I omisiones) motive (λ _ → Bool)
+      | true => not (misma-permanencia consecuencia-ley-por-omision-113I consecuencia-regla-3-13-37)
+      | false => false
+
+-- Ventana de la 3.13.37 = ventana prohibida por CFF 66-A fr. VI inciso a) (año en curso / seis meses).
+def regla-3-13-37-cubre-ventana-66A : run Bool := true
+def cff-66A-no-procede-en-esa-ventana : run Bool := true
+
+def tension-3-13-37-vs-cff-66A : run Bool :=
+  and regla-3-13-37-cubre-ventana-66A cff-66A-no-procede-en-esa-ventana
+
+-- Tasa de la regla 3.13.37 p2: "1.42%"; LIF 2027 art. 11 fr. II punto 1: "1.42 por ciento mensual"
+-- para parcialidades de hasta 12 meses (condicionada a autorización conforme al CFF).
+def tasa-recargos-3-13-37-pb : run U64 := toU64 142
+def tasa-recargos-lif-2027-art11-hasta-12-pb : run U64 := toU64 142
+
+def tasa-3-13-37-coincide-lif-art11 : run Bool :=
+  match (eqi tasa-recargos-3-13-37-pb tasa-recargos-lif-2027-art11-hasta-12-pb) motive (λ _ → Bool)
+    | wtrue => true
+    | wfalse => false

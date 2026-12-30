@@ -25,19 +25,17 @@ Declaración anual. LISR 113-F y 113-G fr. VII la exigen en abril.
 
 RMF 3.13.7: el pago mensual "será definitivo, por lo que quedarán relevados de presentar la declaración anual", únicamente por los ingresos del RESICO.
 
-Sigue en la RMF 2027. El 113-I p1 pone en la causal de salida a quien no presenta la anual. Inconsistente en ambos periodos.
+Sigue en la RMF 2027. El 113-I pone en la causal de salida a quien no presente la anual. Inconsistente en ambos periodos.
 
 **6/8**
-RMF 2027 (nueva). 3.13.35: "podrán optar por declarar el ISR en forma trimestral" con tabla "(pesos trimestrales)" hasta 5,000,000.00.
+RMF 2027 (nueva). 3.13.35: "podrán optar por declarar el ISR en forma trimestral".
 
-La LISR exige pago "en forma mensual" (113-E p4) y tabla "(pesos mensuales)" (p5); 113-G fr. VI: "Presentar el pago mensual". Sin autorización en el decreto. Inconsistente en 2027.
+La LISR exige pago "en forma mensual" (113-E p4) y "Presentar el pago mensual" (113-G fr. VI). El pie cita CFF 6o. y 17-A (plazos genéricos / INPC); no cambian esa periodicidad. Inconsistente en 2027.
 
 **7/8**
-También nueva: 3.13.37 permite "permanecer" en RESICO pagando adeudos "hasta en 12 parcialidades".
+También nueva: 3.13.37 permite "permanecer" en RESICO con hasta 12 parcialidades por adeudos del año en curso o de los seis meses anteriores.
 
-113-I: quien omita tres o más pagos mensuales "dejarán de tributar"; 113-E p3 y 113-G fr. VI empujan a la salida. Inconsistente en 2027.
-
-Los topes y la 3.13.5 fr. II sí se alinearon con la ley 2027 (consistente). El Décimo Octavo sigue diferiendo e.firma/buzón.
+Con tres o más pagos mensuales omitidos, el 113-I dice que esos contribuyentes "dejarán de tributar". Y el CFF 66-A fr. VI inciso a) dice que "No procederá la autorización" de pago a plazos justo en esa ventana. Dos inconsistencias (LISR y CFF).
 
 **8/8**
 Siguiente: todo el corpus federal y lintear iniciativas antes de que se aprueben.

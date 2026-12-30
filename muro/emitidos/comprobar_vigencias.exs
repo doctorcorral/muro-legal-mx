@@ -22,10 +22,13 @@ for {h, v26, v27, arr, cl} <- [{:h1_topes, :consistente, :consistente, :true, :s
                          {:h7_regla_3_13_34, :consistente, :consistente, :false, :sin_conflicto},
                          {:h8_errata_transitorio_17, :consistente, :consistente, :false, :errata},
                          {:h9_regla_3_13_35, :indeterminado, :inconsistente, :false, :contradiccion_vigente},
-                         {:h10_regla_3_13_37, :indeterminado, :inconsistente, :false, :contradiccion_vigente}] do
+                         {:h10_regla_3_13_37, :indeterminado, :inconsistente, :false, :contradiccion_vigente},
+                         {:h11_regla_3_13_37_cff, :indeterminado, :inconsistente, :false, :contradiccion_vigente}] do
   c.("veredicto #{h} 2026", V.veredicto(h, :ejercicio_2026), v26)
   c.("veredicto #{h} 2027", V.veredicto(h, :ejercicio_2027), v27)
   c.("arrastre #{h}", V.riesgo_de_arrastre(h), arr)
   c.("clase #{h}", V.clase(h), cl)
 end
+c.("rige_en cff 2026", V.rige_en(:cff, :ejercicio_2026), :true)
+c.("rige_en cff 2027", V.rige_en(:cff, :ejercicio_2027), :true)
 IO.puts("todo bien")
