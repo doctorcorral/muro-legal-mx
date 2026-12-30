@@ -2,6 +2,8 @@
 
 Chihuahua, Chihuahua, a [fecha].
 
+> **Nota de corte:** este escrito es una plantilla histórica del inventario 2026 (antes de la publicación de la RMF 2027 y de la Quinta RM a la RMF 2026 en el DOF). No actualizar aquí el veredicto 2027; ese análisis vive en `DESIGN.md` §9 y en `difusion/articulo.md`.
+
 **PROCURADURÍA DE LA DEFENSA DEL CONTRIBUYENTE**
 **[Titular de la Procuraduría / Unidad administrativa competente]**
 **P R E S E N T E**

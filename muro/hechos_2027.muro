@@ -1,6 +1,6 @@
 -- hechos_2027.muro — suministra los param de resico_113E_2027.muro (texto de la LISR que rige desde
 -- el 1-ene-2027) con personas de juguete, y fija con pruebas `refl` lo que cambia frente a 2026.
--- No hay bloque RMF: la RMF 2027 no se ha publicado (vigencias.muro).
+-- Incluye params del bloque RMF 2027 (3.13.3, 3.13.9, 3.13.11, 3.13.24–26).
 import "std:bool.muro"
 import "resico_113E_2027.muro"
 
@@ -25,9 +25,17 @@ data Persona : Type where
   fisica-exceso                      : Persona   -- p3: ingresos del ejercicio 5,000,000.01: sale; pagos transcurridos definitivos
   fisica-incumple-113G               : Persona   -- p3: incumple el 113-G; sale, mes no fijado por el p3
   fisica-exceso-y-113G               : Persona   -- p3: excede y además incumple el 113-G
-  fisica-agro-exenta                 : Persona   -- p9: 100 % agropecuaria, 1,000,000.00 (exacto)
+  fisica-agro-exenta                 : Persona   -- p9: 100 % agropecuaria, 1,000,000.00 (exacto); CFDI con leyenda
   fisica-agro-sobre                  : Persona   -- p9: 100 % agropecuaria, 1,000,000.01
   fisica-agro-entre                  : Persona   -- p9: 100 % agropecuaria, 950,000.00: exenta en 2027 (en 2026 excedía 900,000)
+  fisica-socia-3139                  : Persona   -- socia en un supuesto de la regla 3.13.9 y presentó la aclaración SOC_ACC_3.13.9
+  fisica-socia-3139-sin-aclaracion   : Persona   -- socia en un supuesto de la regla 3.13.9, sin aclaración
+  fisica-parcial-3133                : Persona   -- regla 3.13.3 p1: no opta por la totalidad de sus actividades
+  fisica-agro-activo                 : Persona   -- regla 3.13.24: 800,000.00 agropecuarios y 100,000.00 de activo fijo afecto; total 900,000.00
+  fisica-agro-activo-no              : Persona   -- regla 3.13.24, negativa: hay otro ingreso además del activo fijo; no cierra el 100 %
+  fisica-agro-pension                : Persona   -- regla 3.13.25: 800,000.00 agropecuarios y 100,000.00 del art. 93 fr. IV
+  fisica-agro-pension-no             : Persona   -- regla 3.13.25, negativa: la pensión no explica todo lo que no es agropecuario
+  fisica-agro-exenta-sin-leyenda     : Persona   -- p9: 100 % agropecuaria, 1,000,000.00; CFDI sin la leyenda de la 3.13.26
 
 def es-persona-fisica : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -54,6 +62,14 @@ def es-persona-fisica : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => true
       | fisica-agro-sobre => true
       | fisica-agro-entre => true
+      | fisica-socia-3139 => true
+      | fisica-socia-3139-sin-aclaracion => true
+      | fisica-parcial-3133 => true
+      | fisica-agro-activo => true
+      | fisica-agro-activo-no => true
+      | fisica-agro-pension => true
+      | fisica-agro-pension-no => true
+      | fisica-agro-exenta-sin-leyenda => true
 
 def realiza-unicamente-actividades-113E-p1 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -80,6 +96,14 @@ def realiza-unicamente-actividades-113E-p1 : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => true
       | fisica-agro-sobre => true
       | fisica-agro-entre => true
+      | fisica-socia-3139 => true
+      | fisica-socia-3139-sin-aclaracion => true
+      | fisica-parcial-3133 => true
+      | fisica-agro-activo => true
+      | fisica-agro-activo-no => true
+      | fisica-agro-pension => true
+      | fisica-agro-pension-no => true
+      | fisica-agro-exenta-sin-leyenda => true
 
 def realiza-unicamente-actividades-113E-aparte-de-cap-I-VI : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -106,6 +130,14 @@ def realiza-unicamente-actividades-113E-aparte-de-cap-I-VI : run Π (+ c : Perso
       | fisica-agro-exenta => true
       | fisica-agro-sobre => true
       | fisica-agro-entre => true
+      | fisica-socia-3139 => true
+      | fisica-socia-3139-sin-aclaracion => true
+      | fisica-parcial-3133 => true
+      | fisica-agro-activo => true
+      | fisica-agro-activo-no => true
+      | fisica-agro-pension => true
+      | fisica-agro-pension-no => true
+      | fisica-agro-exenta-sin-leyenda => true
 
 def ingresos-propios-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64 :=
   λ (+ c : Persona) →
@@ -132,6 +164,14 @@ def ingresos-propios-ejercicio-anterior-centavos : run Π (+ c : Persona) → U6
       | fisica-agro-exenta => toU64 120000000
       | fisica-agro-sobre => toU64 120000000
       | fisica-agro-entre => toU64 120000000
+      | fisica-socia-3139 => toU64 120000000
+      | fisica-socia-3139-sin-aclaracion => toU64 120000000
+      | fisica-parcial-3133 => toU64 120000000
+      | fisica-agro-activo => toU64 120000000
+      | fisica-agro-activo-no => toU64 120000000
+      | fisica-agro-pension => toU64 120000000
+      | fisica-agro-pension-no => toU64 120000000
+      | fisica-agro-exenta-sin-leyenda => toU64 120000000
 
 def inicia-actividades : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -158,6 +198,14 @@ def inicia-actividades : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => false
       | fisica-agro-sobre => false
       | fisica-agro-entre => false
+      | fisica-socia-3139 => false
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
 
 def ingresos-estimados-anualizados-centavos : run Π (+ c : Persona) → U64 :=
   λ (+ c : Persona) →
@@ -184,6 +232,14 @@ def ingresos-estimados-anualizados-centavos : run Π (+ c : Persona) → U64 :=
       | fisica-agro-exenta => toU64 0
       | fisica-agro-sobre => toU64 0
       | fisica-agro-entre => toU64 0
+      | fisica-socia-3139 => toU64 0
+      | fisica-socia-3139-sin-aclaracion => toU64 0
+      | fisica-parcial-3133 => toU64 0
+      | fisica-agro-activo => toU64 0
+      | fisica-agro-activo-no => toU64 0
+      | fisica-agro-pension => toU64 0
+      | fisica-agro-pension-no => toU64 0
+      | fisica-agro-exenta-sin-leyenda => toU64 0
 
 def ingresos-capitulos-I-VI-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64 :=
   λ (+ c : Persona) →
@@ -210,6 +266,14 @@ def ingresos-capitulos-I-VI-ejercicio-anterior-centavos : run Π (+ c : Persona)
       | fisica-agro-exenta => toU64 0
       | fisica-agro-sobre => toU64 0
       | fisica-agro-entre => toU64 0
+      | fisica-socia-3139 => toU64 0
+      | fisica-socia-3139-sin-aclaracion => toU64 0
+      | fisica-parcial-3133 => toU64 0
+      | fisica-agro-activo => toU64 0
+      | fisica-agro-activo-no => toU64 0
+      | fisica-agro-pension => toU64 0
+      | fisica-agro-pension-no => toU64 0
+      | fisica-agro-exenta-sin-leyenda => toU64 0
 
 def es-socio-accionista-o-integrante-de-persona-moral : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -236,6 +300,14 @@ def es-socio-accionista-o-integrante-de-persona-moral : run Π (+ c : Persona) �
       | fisica-agro-exenta => false
       | fisica-agro-sobre => false
       | fisica-agro-entre => false
+      | fisica-socia-3139 => true
+      | fisica-socia-3139-sin-aclaracion => true
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
 
 def es-parte-relacionada-art-90 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -262,6 +334,14 @@ def es-parte-relacionada-art-90 : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => false
       | fisica-agro-sobre => false
       | fisica-agro-entre => false
+      | fisica-socia-3139 => false
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
 
 def residente-extranjero-con-establecimiento-permanente : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -288,6 +368,14 @@ def residente-extranjero-con-establecimiento-permanente : run Π (+ c : Persona)
       | fisica-agro-exenta => false
       | fisica-agro-sobre => false
       | fisica-agro-entre => false
+      | fisica-socia-3139 => false
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
 
 def ingresos-regimenes-fiscales-preferentes : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -314,6 +402,14 @@ def ingresos-regimenes-fiscales-preferentes : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => false
       | fisica-agro-sobre => false
       | fisica-agro-entre => false
+      | fisica-socia-3139 => false
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
 
 def percibe-ingresos-art-94-fr-III-IV-V-VI : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -340,6 +436,14 @@ def percibe-ingresos-art-94-fr-III-IV-V-VI : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => false
       | fisica-agro-sobre => false
       | fisica-agro-entre => false
+      | fisica-socia-3139 => false
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
 
 def ingresos-resico-ejercicio-centavos : run Π (+ c : Persona) → U64 :=
   λ (+ c : Persona) →
@@ -366,6 +470,14 @@ def ingresos-resico-ejercicio-centavos : run Π (+ c : Persona) → U64 :=
       | fisica-agro-exenta => toU64 0
       | fisica-agro-sobre => toU64 0
       | fisica-agro-entre => toU64 0
+      | fisica-socia-3139 => toU64 0
+      | fisica-socia-3139-sin-aclaracion => toU64 0
+      | fisica-parcial-3133 => toU64 0
+      | fisica-agro-activo => toU64 0
+      | fisica-agro-activo-no => toU64 0
+      | fisica-agro-pension => toU64 0
+      | fisica-agro-pension-no => toU64 0
+      | fisica-agro-exenta-sin-leyenda => toU64 0
 
 def incumple-obligaciones-113G : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -392,6 +504,14 @@ def incumple-obligaciones-113G : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => false
       | fisica-agro-sobre => false
       | fisica-agro-entre => false
+      | fisica-socia-3139 => false
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
 
 def supuesto-113I-p1 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -418,6 +538,14 @@ def supuesto-113I-p1 : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => false
       | fisica-agro-sobre => false
       | fisica-agro-entre => false
+      | fisica-socia-3139 => false
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
 
 def dejo-de-tributar-antes : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -444,6 +572,14 @@ def dejo-de-tributar-antes : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => false
       | fisica-agro-sobre => false
       | fisica-agro-entre => false
+      | fisica-socia-3139 => false
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
 
 def ejercicio-posterior-al-de-la-salida : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -470,6 +606,14 @@ def ejercicio-posterior-al-de-la-salida : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => false
       | fisica-agro-sobre => false
       | fisica-agro-entre => false
+      | fisica-socia-3139 => false
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
 
 def ingresos-obtenidos-ejercicio-anterior-p7-centavos : run Π (+ c : Persona) → U64 :=
   λ (+ c : Persona) →
@@ -496,6 +640,14 @@ def ingresos-obtenidos-ejercicio-anterior-p7-centavos : run Π (+ c : Persona) �
       | fisica-agro-exenta => toU64 120000000
       | fisica-agro-sobre => toU64 120000000
       | fisica-agro-entre => toU64 120000000
+      | fisica-socia-3139 => toU64 120000000
+      | fisica-socia-3139-sin-aclaracion => toU64 120000000
+      | fisica-parcial-3133 => toU64 120000000
+      | fisica-agro-activo => toU64 120000000
+      | fisica-agro-activo-no => toU64 120000000
+      | fisica-agro-pension => toU64 120000000
+      | fisica-agro-pension-no => toU64 120000000
+      | fisica-agro-exenta-sin-leyenda => toU64 120000000
 
 def se-encuentra-al-corriente-p7 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -522,6 +674,14 @@ def se-encuentra-al-corriente-p7 : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => true
       | fisica-agro-sobre => true
       | fisica-agro-entre => true
+      | fisica-socia-3139 => true
+      | fisica-socia-3139-sin-aclaracion => true
+      | fisica-parcial-3133 => true
+      | fisica-agro-activo => true
+      | fisica-agro-activo-no => true
+      | fisica-agro-pension => true
+      | fisica-agro-pension-no => true
+      | fisica-agro-exenta-sin-leyenda => true
 
 def activo-en-rfc : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -548,6 +708,14 @@ def activo-en-rfc : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => true
       | fisica-agro-sobre => true
       | fisica-agro-entre => true
+      | fisica-socia-3139 => true
+      | fisica-socia-3139-sin-aclaracion => true
+      | fisica-parcial-3133 => true
+      | fisica-agro-activo => true
+      | fisica-agro-activo-no => true
+      | fisica-agro-pension => true
+      | fisica-agro-pension-no => true
+      | fisica-agro-exenta-sin-leyenda => true
 
 def reanuda-actividades : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -574,6 +742,14 @@ def reanuda-actividades : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => false
       | fisica-agro-sobre => false
       | fisica-agro-entre => false
+      | fisica-socia-3139 => false
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
 
 def ingresos-cfdi-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64 :=
   λ (+ c : Persona) →
@@ -600,6 +776,14 @@ def ingresos-cfdi-ejercicio-anterior-centavos : run Π (+ c : Persona) → U64 :
       | fisica-agro-exenta => toU64 120000000
       | fisica-agro-sobre => toU64 120000000
       | fisica-agro-entre => toU64 120000000
+      | fisica-socia-3139 => toU64 120000000
+      | fisica-socia-3139-sin-aclaracion => toU64 120000000
+      | fisica-parcial-3133 => toU64 120000000
+      | fisica-agro-activo => toU64 120000000
+      | fisica-agro-activo-no => toU64 120000000
+      | fisica-agro-pension => toU64 120000000
+      | fisica-agro-pension-no => toU64 120000000
+      | fisica-agro-exenta-sin-leyenda => toU64 120000000
 
 def al-corriente-32D : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -626,6 +810,14 @@ def al-corriente-32D : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => true
       | fisica-agro-sobre => true
       | fisica-agro-entre => true
+      | fisica-socia-3139 => true
+      | fisica-socia-3139-sin-aclaracion => true
+      | fisica-parcial-3133 => true
+      | fisica-agro-activo => true
+      | fisica-agro-activo-no => true
+      | fisica-agro-pension => true
+      | fisica-agro-pension-no => true
+      | fisica-agro-exenta-sin-leyenda => true
 
 def en-listado-69B-p4 : run Π (+ c : Persona) → Bool :=
   λ (+ c : Persona) →
@@ -652,6 +844,14 @@ def en-listado-69B-p4 : run Π (+ c : Persona) → Bool :=
       | fisica-agro-exenta => false
       | fisica-agro-sobre => false
       | fisica-agro-entre => false
+      | fisica-socia-3139 => false
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
 
 def ingresos-totales-ejercicio-centavos : run Π (+ c : Persona) → U64 :=
   λ (+ c : Persona) →
@@ -678,6 +878,14 @@ def ingresos-totales-ejercicio-centavos : run Π (+ c : Persona) → U64 :=
       | fisica-agro-exenta => toU64 100000000
       | fisica-agro-sobre => toU64 100000001
       | fisica-agro-entre => toU64 95000000
+      | fisica-socia-3139 => toU64 120000000
+      | fisica-socia-3139-sin-aclaracion => toU64 120000000
+      | fisica-parcial-3133 => toU64 120000000
+      | fisica-agro-activo => toU64 90000000
+      | fisica-agro-activo-no => toU64 90000000
+      | fisica-agro-pension => toU64 90000000
+      | fisica-agro-pension-no => toU64 90000000
+      | fisica-agro-exenta-sin-leyenda => toU64 100000000
 
 def ingresos-agropecuarios-ejercicio-centavos : run Π (+ c : Persona) → U64 :=
   λ (+ c : Persona) →
@@ -704,6 +912,218 @@ def ingresos-agropecuarios-ejercicio-centavos : run Π (+ c : Persona) → U64 :
       | fisica-agro-exenta => toU64 100000000
       | fisica-agro-sobre => toU64 100000001
       | fisica-agro-entre => toU64 95000000
+      | fisica-socia-3139 => toU64 0
+      | fisica-socia-3139-sin-aclaracion => toU64 0
+      | fisica-parcial-3133 => toU64 0
+      | fisica-agro-activo => toU64 80000000
+      | fisica-agro-activo-no => toU64 80000000
+      | fisica-agro-pension => toU64 80000000
+      | fisica-agro-pension-no => toU64 70000000
+      | fisica-agro-exenta-sin-leyenda => toU64 100000000
+
+def en-supuesto-regla-3-13-9 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => false
+      | moral => false
+      | fisica-entre-topes => false
+      | fisica-tope => false
+      | fisica-sobre-tope => false
+      | fisica-inicia-tope => false
+      | fisica-inicia-sobre => false
+      | fisica-salario-tope => false
+      | fisica-salario-sobre => false
+      | fisica-socia => false
+      | fisica-reanuda-tope => false
+      | fisica-reanuda-sobre => false
+      | fisica-salio-incumplimiento-vuelve => false
+      | fisica-salio-mismo-ejercicio => false
+      | fisica-salio-sin-corriente => false
+      | fisica-salio-sobre => false
+      | fisica-exceso => false
+      | fisica-incumple-113G => false
+      | fisica-exceso-y-113G => false
+      | fisica-agro-exenta => false
+      | fisica-agro-sobre => false
+      | fisica-agro-entre => false
+      | fisica-socia-3139 => true
+      | fisica-socia-3139-sin-aclaracion => true
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
+
+def presento-aclaracion-SOC-ACC-3-13-9 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => false
+      | moral => false
+      | fisica-entre-topes => false
+      | fisica-tope => false
+      | fisica-sobre-tope => false
+      | fisica-inicia-tope => false
+      | fisica-inicia-sobre => false
+      | fisica-salario-tope => false
+      | fisica-salario-sobre => false
+      | fisica-socia => false
+      | fisica-reanuda-tope => false
+      | fisica-reanuda-sobre => false
+      | fisica-salio-incumplimiento-vuelve => false
+      | fisica-salio-mismo-ejercicio => false
+      | fisica-salio-sin-corriente => false
+      | fisica-salio-sobre => false
+      | fisica-exceso => false
+      | fisica-incumple-113G => false
+      | fisica-exceso-y-113G => false
+      | fisica-agro-exenta => false
+      | fisica-agro-sobre => false
+      | fisica-agro-entre => false
+      | fisica-socia-3139 => true
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => false
+      | fisica-agro-activo-no => false
+      | fisica-agro-pension => false
+      | fisica-agro-pension-no => false
+      | fisica-agro-exenta-sin-leyenda => false
+
+def opta-por-totalidad-actividades-3-13-3 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => true
+      | moral => false
+      | fisica-entre-topes => true
+      | fisica-tope => true
+      | fisica-sobre-tope => true
+      | fisica-inicia-tope => true
+      | fisica-inicia-sobre => true
+      | fisica-salario-tope => true
+      | fisica-salario-sobre => true
+      | fisica-socia => true
+      | fisica-reanuda-tope => true
+      | fisica-reanuda-sobre => true
+      | fisica-salio-incumplimiento-vuelve => true
+      | fisica-salio-mismo-ejercicio => true
+      | fisica-salio-sin-corriente => true
+      | fisica-salio-sobre => true
+      | fisica-exceso => true
+      | fisica-incumple-113G => true
+      | fisica-exceso-y-113G => true
+      | fisica-agro-exenta => true
+      | fisica-agro-sobre => true
+      | fisica-agro-entre => true
+      | fisica-socia-3139 => true
+      | fisica-socia-3139-sin-aclaracion => true
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => true
+      | fisica-agro-activo-no => true
+      | fisica-agro-pension => true
+      | fisica-agro-pension-no => true
+      | fisica-agro-exenta-sin-leyenda => true
+
+def ingresos-enajenacion-activos-fijos-afectos-centavos : run Π (+ c : Persona) → U64 :=
+  λ (+ c : Persona) →
+    match c motive (λ _ → U64)
+      | fisica => toU64 0
+      | moral => toU64 0
+      | fisica-entre-topes => toU64 0
+      | fisica-tope => toU64 0
+      | fisica-sobre-tope => toU64 0
+      | fisica-inicia-tope => toU64 0
+      | fisica-inicia-sobre => toU64 0
+      | fisica-salario-tope => toU64 0
+      | fisica-salario-sobre => toU64 0
+      | fisica-socia => toU64 0
+      | fisica-reanuda-tope => toU64 0
+      | fisica-reanuda-sobre => toU64 0
+      | fisica-salio-incumplimiento-vuelve => toU64 0
+      | fisica-salio-mismo-ejercicio => toU64 0
+      | fisica-salio-sin-corriente => toU64 0
+      | fisica-salio-sobre => toU64 0
+      | fisica-exceso => toU64 0
+      | fisica-incumple-113G => toU64 0
+      | fisica-exceso-y-113G => toU64 0
+      | fisica-agro-exenta => toU64 0
+      | fisica-agro-sobre => toU64 0
+      | fisica-agro-entre => toU64 0
+      | fisica-socia-3139 => toU64 0
+      | fisica-socia-3139-sin-aclaracion => toU64 0
+      | fisica-parcial-3133 => toU64 0
+      | fisica-agro-activo => toU64 10000000
+      | fisica-agro-activo-no => toU64 5000000
+      | fisica-agro-pension => toU64 0
+      | fisica-agro-pension-no => toU64 0
+      | fisica-agro-exenta-sin-leyenda => toU64 0
+
+def ingresos-art-93-fr-IV-centavos : run Π (+ c : Persona) → U64 :=
+  λ (+ c : Persona) →
+    match c motive (λ _ → U64)
+      | fisica => toU64 0
+      | moral => toU64 0
+      | fisica-entre-topes => toU64 0
+      | fisica-tope => toU64 0
+      | fisica-sobre-tope => toU64 0
+      | fisica-inicia-tope => toU64 0
+      | fisica-inicia-sobre => toU64 0
+      | fisica-salario-tope => toU64 0
+      | fisica-salario-sobre => toU64 0
+      | fisica-socia => toU64 0
+      | fisica-reanuda-tope => toU64 0
+      | fisica-reanuda-sobre => toU64 0
+      | fisica-salio-incumplimiento-vuelve => toU64 0
+      | fisica-salio-mismo-ejercicio => toU64 0
+      | fisica-salio-sin-corriente => toU64 0
+      | fisica-salio-sobre => toU64 0
+      | fisica-exceso => toU64 0
+      | fisica-incumple-113G => toU64 0
+      | fisica-exceso-y-113G => toU64 0
+      | fisica-agro-exenta => toU64 0
+      | fisica-agro-sobre => toU64 0
+      | fisica-agro-entre => toU64 0
+      | fisica-socia-3139 => toU64 0
+      | fisica-socia-3139-sin-aclaracion => toU64 0
+      | fisica-parcial-3133 => toU64 0
+      | fisica-agro-activo => toU64 0
+      | fisica-agro-activo-no => toU64 0
+      | fisica-agro-pension => toU64 10000000
+      | fisica-agro-pension-no => toU64 10000000
+      | fisica-agro-exenta-sin-leyenda => toU64 0
+
+def cfdi-senala-exencion-113E-p9 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match c motive (λ _ → Bool)
+      | fisica => false
+      | moral => false
+      | fisica-entre-topes => false
+      | fisica-tope => false
+      | fisica-sobre-tope => false
+      | fisica-inicia-tope => false
+      | fisica-inicia-sobre => false
+      | fisica-salario-tope => false
+      | fisica-salario-sobre => false
+      | fisica-socia => false
+      | fisica-reanuda-tope => false
+      | fisica-reanuda-sobre => false
+      | fisica-salio-incumplimiento-vuelve => false
+      | fisica-salio-mismo-ejercicio => false
+      | fisica-salio-sin-corriente => false
+      | fisica-salio-sobre => false
+      | fisica-exceso => false
+      | fisica-incumple-113G => false
+      | fisica-exceso-y-113G => false
+      | fisica-agro-exenta => true
+      | fisica-agro-sobre => true
+      | fisica-agro-entre => true
+      | fisica-socia-3139 => false
+      | fisica-socia-3139-sin-aclaracion => false
+      | fisica-parcial-3133 => false
+      | fisica-agro-activo => true
+      | fisica-agro-activo-no => true
+      | fisica-agro-pension => true
+      | fisica-agro-pension-no => true
+      | fisica-agro-exenta-sin-leyenda => false
 -- END personas 2027
 
 -- ------------------------------------------------------------------ elegibilidad 2027 (p1, p2, p6, p8, 113-H, p7)
@@ -763,3 +1183,76 @@ def anual-1000000 : evidence {isr-anual-sin-ajustar-2027 (toU64 100000000) ≡ v
 def anual-2500000 : evidence {isr-anual-sin-ajustar-2027 (toU64 250000000) ≡ valor (toU64 5000000) : Resultado} := refl
 def anual-tope : evidence {isr-anual-sin-ajustar-2027 (toU64 500000000) ≡ valor (toU64 12500000) : Resultado} := refl
 def anual-sobre-tope : evidence {isr-anual-sin-ajustar-2027 (toU64 500000001) ≡ fuera : Resultado} := refl
+
+-- ------------------------------------------------------------------ RMF 2027 (ley + reglas)
+def rmf-opta-fisica : evidence {puede-optar-113E-rmf-2027 fisica ≡ true : Bool} := refl
+def rmf-opta-socia-sin-excepcion : evidence {puede-optar-113E-rmf-2027 fisica-socia ≡ false : Bool} := refl
+def rmf-elegible-fisica : evidence Elegible-113E-RMF-2027 fisica := refl
+-- 3.13.9: con aclaración SOC_ACC puede optar; sin aclaración, no.
+def rmf-3139-regla-si : evidence {puede-optar-113E-rmf-2027 fisica-socia-3139 ≡ true : Bool} := refl
+def rmf-3139-sin-aclaracion : evidence {puede-optar-113E-rmf-2027 fisica-socia-3139-sin-aclaracion ≡ false : Bool} := refl
+-- 3.13.3 p1: sin optar por la totalidad, la ruta RMF no deja optar.
+def rmf-3133-regla-no : evidence {puede-optar-113E-rmf-2027 fisica-parcial-3133 ≡ false : Bool} := refl
+-- 3.13.11 con tope de un millón: previo 990,000.00 + mes 20,000.00 → base 10,000.00; ISR 1.00% = 100.00
+def base-cruza-millon : evidence {base-mensual-agropecuaria-3-13-11 (toU64 99000000) (toU64 2000000) ≡ valor (toU64 1000000) : Resultado} := refl
+def isr-cruza-millon : evidence {isr-mensual-agropecuario-3-13-11 (toU64 99000000) (toU64 2000000) ≡ valor (toU64 10000) : Resultado} := refl
+def base-bajo-millon : evidence {base-mensual-agropecuaria-3-13-11 (toU64 80000000) (toU64 10000000) ≡ valor (toU64 0) : Resultado} := refl
+def agro-exenta-exclusiva-24 : evidence {se-dedica-exclusivamente-3-13-24 fisica-agro-exenta ≡ true : Bool} := refl
+def agro-exenta-actividad-24 : evidence {exento-actividad-3-13-24 fisica-agro-exenta ≡ true : Bool} := refl
+-- 3.13.24: venta de activo fijo afecto no impide la exclusividad de la regla.
+def rmf-31324-regla-si : evidence {se-dedica-exclusivamente-3-13-24 fisica-agro-activo ≡ true : Bool} := refl
+def rmf-31324-exenta : evidence {exento-actividad-3-13-24 fisica-agro-activo ≡ true : Bool} := refl
+def rmf-31324-no : evidence {se-dedica-exclusivamente-3-13-24 fisica-agro-activo-no ≡ false : Bool} := refl
+-- 3.13.25: pensión del art. 93 fr. IV.
+def rmf-31325-regla-si : evidence {puede-aplicar-p9-p10-3-13-25 fisica-agro-pension ≡ true : Bool} := refl
+def rmf-31325-exenta : evidence {exento-actividad-3-13-25 fisica-agro-pension ≡ true : Bool} := refl
+def rmf-31325-no : evidence {puede-aplicar-p9-p10-3-13-25 fisica-agro-pension-no ≡ false : Bool} := refl
+def releva-agro-exenta : evidence {releva-retencion-actividad-3-13-26 fisica-agro-exenta ≡ true : Bool} := refl
+def no-releva-fisica : evidence {releva-retencion-actividad-3-13-26 fisica ≡ false : Bool} := refl
+def rmf-31326-sin-leyenda : evidence {releva-retencion-actividad-3-13-26 fisica-agro-exenta-sin-leyenda ≡ false : Bool} := refl
+def impuesto-rmf-exenta-cero-venta : evidence {impuesto-mensual-rmf-2027 fisica-agro-exenta (toU64 100000000) (toU64 0) ≡ valor (toU64 0) : Resultado} := refl
+def impuesto-rmf-actividad : evidence {impuesto-mensual-rmf-2027 fisica (toU64 2500000) (toU64 0) ≡ valor (toU64 25000) : Resultado} := refl
+def activos-no-cubiertos-p9 : evidence {enajenacion-activos-cubierta-por-p9-3-13-24 ≡ false : Bool} := refl
+
+-- ------------------------------------------------------------------ 3.13.35 (trimestral) vs 113-E p4/p5
+-- Positiva: la ley fija forma mensual; la regla ofrece trimestral; no son la misma periodicidad.
+def period-ley-mensual : evidence {periodicidad-113E-p4 ≡ forma-mensual : PeriodicidadPago} := refl
+def period-regla-trimestral : evidence {periodicidad-opcion-3-13-35 ≡ forma-trimestral : PeriodicidadPago} := refl
+def tension-periodicidad-3-13-35 : evidence {misma-periodicidad periodicidad-113E-p4 periodicidad-opcion-3-13-35 ≡ false : Bool} := refl
+-- Tabla trimestral: fronteras de cada tramo (tasas) y montos en los extremos.
+def trimestral-75000 : evidence {isr-trimestral-3-13-35 (toU64 7500000) ≡ valor (toU64 75000) : Resultado} := refl
+def trimestral-75000-01-tasa : evidence {tasa-trimestral-3-13-35-pb (toU64 7500001) ≡ wsome (toU64 110) : Opt U64} := refl
+def trimestral-150000-tasa : evidence {tasa-trimestral-3-13-35-pb (toU64 15000000) ≡ wsome (toU64 110) : Opt U64} := refl
+def trimestral-249999-99-tasa : evidence {tasa-trimestral-3-13-35-pb (toU64 24999999) ≡ wsome (toU64 150) : Opt U64} := refl
+def trimestral-624999-99-tasa : evidence {tasa-trimestral-3-13-35-pb (toU64 62499999) ≡ wsome (toU64 200) : Opt U64} := refl
+def trimestral-625000-tasa : evidence {tasa-trimestral-3-13-35-pb (toU64 62500000) ≡ wsome (toU64 250) : Opt U64} := refl
+def trimestral-tope : evidence {isr-trimestral-3-13-35 (toU64 500000000) ≡ valor (toU64 12500000) : Resultado} := refl
+def trimestral-sobre-tope : evidence {isr-trimestral-3-13-35 (toU64 500000001) ≡ fuera : Resultado} := refl
+def tramo-trimestral-5m : evidence {ultimo-tramo-trimestral-3-13-35-centavos ≡ toU64 500000000 : U64} := refl
+-- Bordes de la tabla mensual 2027 (tramos intermedios).
+def mensual-50000-tasa : evidence {tasa-mensual-pb (toU64 5000000) ≡ wsome (toU64 110) : Opt U64} := refl
+def mensual-83333-33-tasa : evidence {tasa-mensual-pb (toU64 8333333) ≡ wsome (toU64 150) : Opt U64} := refl
+def mensual-208333-33-tasa : evidence {tasa-mensual-pb (toU64 20833333) ≡ wsome (toU64 200) : Opt U64} := refl
+
+-- ------------------------------------------------------------------ 3.13.37 vs LISR (h10) y vs CFF 66-A (h11)
+-- 113-I: tres o más omisiones activan la causal; con dos, no.
+def omisiones-3-activan-113I : evidence {omisiones-activan-113I (toU64 3) ≡ true : Bool} := refl
+def omisiones-2-no-activan-113I : evidence {omisiones-activan-113I (toU64 2) ≡ false : Bool} := refl
+-- Con ≥ 3 omisiones: ley (sale) ≠ regla (permanece).
+def tension-113I-con-3 : evidence {tension-permanencia-con-113I (toU64 3) ≡ true : Bool} := refl
+-- Con 2 omisiones: no hay tensión por la causal 113-I (sí puede haberla por 113-G fr. VI / 113-E p3).
+def sin-tension-113I-con-2 : evidence {tension-permanencia-con-113I (toU64 2) ≡ false : Bool} := refl
+def ley-sale-por-omision : evidence {consecuencia-ley-por-omision-113I ≡ sale-por-ley-113I : PermanenciaTrasOmision} := refl
+def regla-permanece : evidence {consecuencia-regla-3-13-37 ≡ permanece-con-parcialidades-3-13-37 : PermanenciaTrasOmision} := refl
+-- Incumplimiento 113-G (p. ej. fr. VI, pago mensual): sale por 113-E p3; la regla ofrece permanecer.
+def sale-por-113G : evidence {sale-de-resico-113E-p3 fisica-incumple-113G ≡ true : Bool} := refl
+-- Ventana CFF 66-A fr. VI inciso a): adeudo febrero 2027 / solicitud mayo 2027 → dentro; marzo 2026 / febrero 2027 → fuera.
+def tension-vs-66A-dentro : evidence {
+  tension-3-13-37-vs-cff-66A (toU64 2027) (toU64 2) (toU64 2027) (toU64 5) ≡ true : Bool
+} := refl
+def tension-vs-66A-fuera : evidence {
+  tension-3-13-37-vs-cff-66A (toU64 2026) (toU64 3) (toU64 2027) (toU64 2) ≡ false : Bool
+} := refl
+-- La tasa 1.42% de la regla coincide con LIF 2027 art. 11 fr. II punto 1 (≤ 12 meses).
+def tasa-coincide-lif : evidence {tasa-3-13-37-coincide-lif-art11 ≡ true : Bool} := refl
+

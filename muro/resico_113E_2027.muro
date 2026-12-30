@@ -1,8 +1,11 @@
 -- resico_113E_2027.muro — LISR arts. 113-E, 113-F (tabla anual), 113-H e 113-I (RESICO personas
 -- físicas), texto que rige desde el 1-ene-2027 (decreto DOF 13-11-2026, Transitorio: "Único. El
--- presente Decreto entrará en vigor el 1 de enero de 2027."). Libro de la ley sola: la RMF 2027 no
--- se ha publicado, así que no hay bloque de reglas (ver vigencias.muro: el veredicto 2027 de cada
--- hallazgo ley/regla es «indeterminado»). Alcance v1.3: DESIGN.md §9.
+-- presente Decreto entrará en vigor el 1 de enero de 2027."). La RMF 2027 (DOF 29-12-2026, nota
+-- 5809324) "entrará en vigor el 1o. de enero de 2027 y estará vigente hasta el 31 de diciembre de
+-- 2027." Los veredictos ley/regla están en vigencias.muro. Este libro modela la ley y, abajo, el
+-- bloque LIF 2027 + RMF 2027 (3.13.3 p1, 3.13.9, 3.13.11, 3.13.24, 3.13.25, 3.13.26; más la tabla
+-- trimestral 3.13.35 y la permanencia con parcialidades 3.13.37 frente a la ley). Alcance v1.3:
+-- DESIGN.md §9.
 --
 -- Qué cambia frente a resico_113E.muro (texto 2022–2026, decreto DOF 12-11-2021):
 --   p1, p3, p7 y 113-H fr. II: el límite pasa de tres millones quinientos mil a cinco millones de pesos.
@@ -51,6 +54,13 @@ param al-corriente-32D : run Π (+ c : Persona) → Bool
 param en-listado-69B-p4 : run Π (+ c : Persona) → Bool
 param ingresos-totales-ejercicio-centavos : run Π (+ c : Persona) → U64
 param ingresos-agropecuarios-ejercicio-centavos : run Π (+ c : Persona) → U64
+-- RMF 2027 (cap. 3.13): hechos que solo usan las reglas (bloque aparte de la ley sola).
+param en-supuesto-regla-3-13-9 : run Π (+ c : Persona) → Bool
+param presento-aclaracion-SOC-ACC-3-13-9 : run Π (+ c : Persona) → Bool
+param opta-por-totalidad-actividades-3-13-3 : run Π (+ c : Persona) → Bool
+param ingresos-enajenacion-activos-fijos-afectos-centavos : run Π (+ c : Persona) → U64
+param ingresos-art-93-fr-IV-centavos : run Π (+ c : Persona) → U64
+param cfdi-senala-exencion-113E-p9 : run Π (+ c : Persona) → Bool
 
 data Resultado : Type where
   valor    : Π (+ x : U64) → Resultado
@@ -226,8 +236,8 @@ def paga-excedente-113E-p9 : run Π (+ c : Persona) → Bool :=
     and (se-dedica-exclusivamente-113E-p10 c)
         (not (caber (ingresos-agropecuarios-ejercicio-centavos c) limite-exencion-agropecuaria-centavos))
 
--- Base del excedente de la LIF 2027 (ley del ejercicio 2027, sin el corte por mes, que sería de la
--- RMF 2027, no publicada): solo el monto anual que pasa del millón.
+-- Base del excedente de la LIF 2027 (ley del ejercicio): solo el monto anual que pasa del millón.
+-- El corte por mes y CFDI de la regla 3.13.11 está en el bloque RMF más abajo.
 def excedente-agropecuario-lif-2027 : run Π (+ c : Persona) → U64 :=
   λ (+ c : Persona) →
     match (paga-excedente-113E-p9 c) motive (λ _ → U64)
@@ -299,3 +309,310 @@ def isr-anual-sin-ajustar-2027 : run Π (+ ingresos : U64) → Resultado :=
     match (tasa-anual-pb ingresos) motive (λ _ → Resultado)
       | wsome pb => aplicar pb ingresos
       | wnone => fuera
+
+-- ================================================================== LIF 2027 y RMF 2027
+-- Bloque aparte. `Elegible-113E-2027` no llama a estas reglas. `Elegible-113E-RMF-2027` es la ley más
+-- las reglas de elegibilidad 3.13.3 p1 y 3.13.9. La base «únicamente por el monto que exceda» está en
+-- la LIF 2027, art. 25, fracción II; la regla 3.13.11 añade el mes y el CFDI. Las reglas 3.13.24,
+-- 3.13.25 y 3.13.26 ajustan la exclusividad y el relevo de la retención. La devolución del saldo a
+-- favor (contenido de la 3.13.34 de 2026) es la regla 3.13.33 de 2027.
+
+-- Regla 3.13.9: "Para los efectos del artículo 113-E, octavo párrafo, fracción I de la Ley del ISR,
+-- quedan exceptuados de lo señalado en dicha fracción, los contribuyentes que se ubiquen en alguno de
+-- los siguientes supuestos:" (y el caso de aclaración SOC_ACC_3.13.9.).
+def socio-exceptuado-regla-3-13-9 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) → and (en-supuesto-regla-3-13-9 c) (presento-aclaracion-SOC-ACC-3-13-9 c)
+
+def no-excluido-113E-p8-con-regla-3-13-9 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (or (not (es-socio-accionista-o-integrante-de-persona-moral c)) (socio-exceptuado-regla-3-13-9 c))
+      (and (not (es-parte-relacionada-art-90 c))
+        (and (not (residente-extranjero-con-establecimiento-permanente c))
+          (and (not (ingresos-regimenes-fiscales-preferentes c))
+               (not (percibe-ingresos-art-94-fr-III-IV-V-VI c)))))
+
+def ruta-113E-p1-rmf : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (es-persona-fisica c)
+      (and (realiza-unicamente-actividades-113E-p1 c)
+        (and (cumple-limite-113E-p1 c) (no-excluido-113E-p8-con-regla-3-13-9 c)))
+
+def ruta-113E-p6-rmf : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (es-persona-fisica c)
+      (and (realiza-unicamente-actividades-113E-aparte-de-cap-I-VI c)
+        (and (cumple-limite-113E-p6 c) (no-excluido-113E-p8-con-regla-3-13-9 c)))
+
+-- Regla 3.13.3 p1: "deberán hacerlo por la totalidad de sus actividades empresariales, profesionales
+-- u otorgamiento del uso o goce temporal de bienes."
+def puede-optar-113E-rmf-2027 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (or (ruta-113E-p1-rmf c) (ruta-113E-p6-rmf c))
+      (and (cumple-113H c)
+        (and (cumple-reingreso-113E-p7 c) (opta-por-totalidad-actividades-3-13-3 c)))
+
+def Elegible-113E-RMF-2027 : spec Π (c : Persona) → Type :=
+  λ (c : Persona) → {puede-optar-113E-rmf-2027 c ≡ true : Bool}
+
+-- LIF 2027 art. 25 fr. II + regla 3.13.11: "deberán pagar el ISR a partir del mes en que esto suceda,
+-- únicamente por los ingresos obtenidos que excedan de dicho límite, que estén amparados por los CFDI
+-- efectivamente cobrados en el mes de que se trate." Tope inclusivo de un millón.
+def base-mensual-agropecuaria-3-13-11 : run Π (+ previo : U64) → Π (+ mes : U64) → Resultado :=
+  λ (+ previo : U64) → λ (+ mes : U64) →
+    match (sumar previo mes) motive (λ _ → Resultado)
+      | suma t =>
+        (match (caber t limite-exencion-agropecuaria-centavos) motive (λ _ → Resultado)
+          | true => valor (toU64 0)
+          | false =>
+            (match (caber limite-exencion-agropecuaria-centavos previo) motive (λ _ → Resultado)
+              | true => valor mes
+              | false =>
+                (match (subc t limite-exencion-agropecuaria-centavos) motive (λ _ → Resultado)
+                  | wsome e => valor e
+                  | wnone => desborde)))
+      | desborde-suma => desborde
+
+def isr-mensual-agropecuario-3-13-11 : run Π (+ previo : U64) → Π (+ mes : U64) → Resultado :=
+  λ (+ previo : U64) → λ (+ mes : U64) →
+    match (base-mensual-agropecuaria-3-13-11 previo mes) motive (λ _ → Resultado)
+      | valor b => isr-mensual-sin-ajustar-2027 b
+      | fuera => fuera
+      | desborde => desborde
+
+-- Regla 3.13.24: "sin incluir los ingresos por las enajenaciones de activos fijos..."; segundo párrafo:
+-- "no les será aplicable lo establecido en el artículo 113-E, noveno párrafo".
+def restar-centavos : run Π (+ a : U64) → Π (+ b : U64) → Resultado :=
+  λ (+ a : U64) → λ (+ b : U64) →
+    match (subc a b) motive (λ _ → Resultado)
+      | wsome d => valor d
+      | wnone => desborde
+
+def exclusivo-3-13-24-montos : run Π (+ agro : U64) → Π (+ total : U64) → Π (+ activos : U64) → Bool :=
+  λ (+ agro : U64) → λ (+ total : U64) → λ (+ activos : U64) →
+    match (restar-centavos total activos) motive (λ _ → Bool)
+      | valor d => (match (eqi agro d) motive (λ _ → Bool) | wtrue => true | wfalse => false)
+      | fuera => false
+      | desborde => false
+
+def se-dedica-exclusivamente-3-13-24 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    exclusivo-3-13-24-montos (ingresos-agropecuarios-ejercicio-centavos c)
+                             (ingresos-totales-ejercicio-centavos c)
+                             (ingresos-enajenacion-activos-fijos-afectos-centavos c)
+
+def exento-actividad-3-13-24 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (se-dedica-exclusivamente-3-13-24 c)
+        (caber (ingresos-agropecuarios-ejercicio-centavos c) limite-exencion-agropecuaria-centavos)
+
+def enajenacion-activos-cubierta-por-p9-3-13-24 : run Bool := false
+
+-- Regla 3.13.25: pensiones del art. 93 fr. IV además de la actividad agropecuaria.
+def obtiene-ingresos-art-93-fr-IV : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match (eqi (ingresos-art-93-fr-IV-centavos c) (toU64 0)) motive (λ _ → Bool)
+      | wtrue => false
+      | wfalse => true
+
+def exclusivo-aparte-de-93-IV-3-13-25 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    match (restar-centavos (ingresos-totales-ejercicio-centavos c) (ingresos-art-93-fr-IV-centavos c)) motive (λ _ → Bool)
+      | valor d => (match (eqi (ingresos-agropecuarios-ejercicio-centavos c) d) motive (λ _ → Bool) | wtrue => true | wfalse => false)
+      | fuera => false
+      | desborde => false
+
+def puede-aplicar-p9-p10-3-13-25 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (obtiene-ingresos-art-93-fr-IV c) (exclusivo-aparte-de-93-IV-3-13-25 c)
+
+def exento-actividad-3-13-25 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (puede-aplicar-p9-p10-3-13-25 c)
+        (caber (ingresos-agropecuarios-ejercicio-centavos c) limite-exencion-agropecuaria-centavos)
+
+-- Regla 3.13.26: relevo de la retención del 1.25% "siempre que dichos ingresos se encuentren exentos"
+-- y el CFDI señale la leyenda en "Descripcion".
+def actividad-exenta-para-el-pago : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    or (exento-113E-p9 c)
+       (or (exento-actividad-3-13-24 c) (exento-actividad-3-13-25 c))
+
+def releva-retencion-actividad-3-13-26 : run Π (+ c : Persona) → Bool :=
+  λ (+ c : Persona) →
+    and (actividad-exenta-para-el-pago c) (cfdi-senala-exencion-113E-p9 c)
+
+-- Pago de ley más RMF 2027 (sin retención ni CFF 20: el libro 2027 no modela esos en la ley sola).
+-- Si la actividad está exenta, la tabla del p5 se aplica solo a la venta del activo afecto.
+def impuesto-mensual-rmf-2027 : run Π (+ c : Persona) → Π (+ ingresos : U64) → Π (+ venta : U64) → Resultado :=
+  λ (+ c : Persona) → λ (+ ingresos : U64) → λ (+ venta : U64) →
+    match (actividad-exenta-para-el-pago c) motive (λ _ → Resultado)
+      | true => isr-mensual-sin-ajustar-2027 venta
+      | false => isr-mensual-sin-ajustar-2027 ingresos
+
+-- ------------------------------------------------------------------ regla 3.13.35 (pagos trimestrales)
+-- 113-E p4: "calcularán y pagarán el impuesto en forma mensual a más tardar el día 17 del mes
+-- inmediato posterior a aquél al que corresponda el pago".
+-- 113-E p5: "determinarán los pagos mensuales" con tabla "(pesos mensuales)".
+-- 113-G fr. VI: "Presentar el pago mensual en términos de esta Sección, a más tardar el día 17 del
+-- mes inmediato posterior a aquél al que corresponda el pago."
+-- 3.13.35: "podrán optar por declarar el ISR en forma trimestral" con tabla "(pesos trimestrales)"
+-- (último tramo descriptivo: "Hasta 5,000,000.00"). Remite a 3.13.7. Pie: LISR 113-E, CFF 6, 17-A,
+-- RMF 3.13.7. Veredicto: vigencias.muro h9-regla-3-13-35. Búsqueda de habilitación: CFF 6o. (plazos
+-- genéricos), 17-A (actualización INPC), 33 fr. I inciso g) (publicar RMF; "no generarán
+-- obligaciones o cargas adicionales a las establecidas en las propias leyes fiscales"); LIF 2027
+-- art. 25 (agro/tope) y art. 11 (recargos) — ninguno abre periodicidad trimestral de ISR RESICO PF.
+data PeriodicidadPago : Type where
+  forma-mensual    : PeriodicidadPago
+  forma-trimestral : PeriodicidadPago
+
+def periodicidad-113E-p4 : run PeriodicidadPago := forma-mensual
+def periodicidad-opcion-3-13-35 : run PeriodicidadPago := forma-trimestral
+
+def misma-periodicidad : run Π (+ a : PeriodicidadPago) → Π (+ b : PeriodicidadPago) → Bool :=
+  λ (+ a : PeriodicidadPago) → λ (+ b : PeriodicidadPago) →
+    match a motive (λ _ → Bool)
+      | forma-mensual =>
+        (match b motive (λ _ → Bool)
+          | forma-mensual => true
+          | forma-trimestral => false)
+      | forma-trimestral =>
+        (match b motive (λ _ → Bool)
+          | forma-mensual => false
+          | forma-trimestral => true)
+
+-- TABLA TRIMESTRAL 3.13.35: "Hasta 75,000.00 1.00%", "Hasta 150,000.00 1.10%",
+-- "Hasta 249,999.99 1.50%", "Hasta 624,999.99 2.00%", "Hasta 5,000,000.00 2.50%"
+def tasa-trimestral-3-13-35-pb : run Π (+ ingresos : U64) → Opt U64 :=
+  λ (+ ingresos : U64) →
+    match (lei ingresos (toU64 7500000)) motive (λ _ → Opt U64)       -- Hasta 75,000.00
+      | wtrue => wsome (toU64 100)
+      | wfalse =>
+        (match (lei ingresos (toU64 15000000)) motive (λ _ → Opt U64) -- Hasta 150,000.00
+          | wtrue => wsome (toU64 110)
+          | wfalse =>
+            (match (lei ingresos (toU64 24999999)) motive (λ _ → Opt U64) -- Hasta 249,999.99
+              | wtrue => wsome (toU64 150)
+              | wfalse =>
+                (match (lei ingresos (toU64 62499999)) motive (λ _ → Opt U64) -- Hasta 624,999.99
+                  | wtrue => wsome (toU64 200)
+                  | wfalse =>
+                    (match (lei ingresos (toU64 500000000)) motive (λ _ → Opt U64) -- Hasta 5,000,000.00
+                      | wtrue => wsome (toU64 250)
+                      | wfalse => wnone))))
+
+def isr-trimestral-3-13-35 : run Π (+ ingresos : U64) → Resultado :=
+  λ (+ ingresos : U64) →
+    match (tasa-trimestral-3-13-35-pb ingresos) motive (λ _ → Resultado)
+      | wsome pb => aplicar pb ingresos
+      | wnone => fuera
+
+-- Último tramo de la tabla trimestral (descriptivo; mismo tope numérico que el mensual y que el
+-- límite anual del 113-E p1): "Hasta 5,000,000.00".
+def ultimo-tramo-trimestral-3-13-35-centavos : run U64 := toU64 500000000
+
+-- ------------------------------------------------------------------ regla 3.13.37 (parcialidades / permanencia)
+-- 113-E p3: sale si "se incumpla con alguna de las obligaciones a que se refiere el artículo 113-G"
+-- o "se actualice el supuesto previsto en el artículo 113-I".
+-- 113-G fr. VI: "Presentar el pago mensual...".
+-- 113-I: "Los contribuyentes que omitan tres o más pagos mensuales en un año calendario consecutivos
+-- o no, o bien, no presenten su declaración anual, dejarán de tributar conforme a esta Sección"
+-- (la causal por omisión de pagos exige tres o más en el año calendario).
+-- 3.13.37: permite permanecer y pagar "hasta en 12 parcialidades" por pagos "que debieron pagarse
+-- en el año de calendario en curso o en los seis meses anteriores". Pie de la regla: "CFF 20"
+-- (ese artículo trata moneda nacional, INPC y medios de pago; no el pago a plazos).
+-- CFF 66 y 66-A regulan el pago a plazos. 66-A fr. VI inciso a): "No procederá la autorización...
+-- Contribuciones que debieron pagarse en el año de calendario en curso o las que debieron pagarse
+-- en los seis meses anteriores al mes en el que se solicite la autorización". LIF 2027 art. 11
+-- fr. II punto 1: tasa 1.42% mensual para parcialidades de hasta 12 meses, "Cuando de conformidad
+-- con el Código Fiscal de la Federación, se autorice el pago a plazos". Veredictos: h10 (LISR) y
+-- h11 (CFF 66-A).
+-- 113-I: n ≥ 3 omisiones de pago mensual en el año calendario (lei 3 n ≡ 3 ≤ n).
+def omisiones-activan-113I : run Π (+ n : U64) → Bool :=
+  λ (+ n : U64) →
+    match (lei (toU64 3) n) motive (λ _ → Bool)
+      | wtrue => true
+      | wfalse => false
+
+data PermanenciaTrasOmision : Type where
+  sale-por-ley-113I                    : PermanenciaTrasOmision
+  permanece-con-parcialidades-3-13-37  : PermanenciaTrasOmision
+
+-- Solo cuando las omisiones activan el 113-I (≥ 3): la ley manda salir; la regla ofrece permanecer.
+def consecuencia-ley-por-omision-113I : run PermanenciaTrasOmision := sale-por-ley-113I
+def consecuencia-regla-3-13-37 : run PermanenciaTrasOmision := permanece-con-parcialidades-3-13-37
+
+def misma-permanencia : run Π (+ a : PermanenciaTrasOmision) → Π (+ b : PermanenciaTrasOmision) → Bool :=
+  λ (+ a : PermanenciaTrasOmision) → λ (+ b : PermanenciaTrasOmision) →
+    match a motive (λ _ → Bool)
+      | sale-por-ley-113I =>
+        (match b motive (λ _ → Bool)
+          | sale-por-ley-113I => true
+          | permanece-con-parcialidades-3-13-37 => false)
+      | permanece-con-parcialidades-3-13-37 =>
+        (match b motive (λ _ → Bool)
+          | sale-por-ley-113I => false
+          | permanece-con-parcialidades-3-13-37 => true)
+
+-- Tensión con 113-I solo si hay tres o más omisiones: entonces ley (sale) ≠ regla (permanece).
+def tension-permanencia-con-113I : run Π (+ omisiones : U64) → Bool :=
+  λ (+ omisiones : U64) →
+    match (omisiones-activan-113I omisiones) motive (λ _ → Bool)
+      | true => not (misma-permanencia consecuencia-ley-por-omision-113I consecuencia-regla-3-13-37)
+      | false => false
+
+-- CFF 66-A fr. VI inciso a): no procede la autorización respecto de contribuciones del año de
+-- calendario en curso o de los seis meses anteriores al mes de la solicitud.
+-- Índice de mes absoluto: anio*12 + (mes-1), para comparar la ventana de seis meses.
+def mes-absoluto : run Π (+ anio : U64) → Π (+ mes : U64) → Opt U64 :=
+  λ (+ anio : U64) → λ (+ mes : U64) →
+    match (mulc anio (toU64 12)) motive (λ _ → Opt U64)
+      | wsome y =>
+        (match (subc mes (toU64 1)) motive (λ _ → Opt U64)
+          | wsome m =>
+            (match (addc y m) motive (λ _ → Opt U64)
+              | wsome t => wsome t
+              | wnone => wnone)
+          | wnone => wnone)
+      | wnone => wnone
+
+-- desde ≤ ma < ms (ventana de los seis meses anteriores al mes de la solicitud).
+-- ma y ms entran como (+) para poder usarlos más de una vez.
+def en-seis-meses-anteriores : run Π (+ ma : U64) → Π (+ ms : U64) → Bool :=
+  λ (+ ma : U64) → λ (+ ms : U64) →
+    match (subc ms (toU64 6)) motive (λ _ → Bool)
+      | wsome desde =>
+        (match (lei desde ma) motive (λ _ → Bool)
+          | wtrue =>
+            (match (lei ms ma) motive (λ _ → Bool)
+              | wtrue => false
+              | wfalse => true)
+          | wfalse => false)
+      | wnone => false
+
+-- Verdadero si, para esa fecha de adeudo y de solicitud, el 66-A fr. VI inciso a) dice que no procede.
+def cff-66A-VI-a-no-procede : run Π (+ anio-adeudo : U64) → Π (+ mes-adeudo : U64) → Π (+ anio-sol : U64) → Π (+ mes-sol : U64) → Bool :=
+  λ (+ anio-adeudo : U64) → λ (+ mes-adeudo : U64) → λ (+ anio-sol : U64) → λ (+ mes-sol : U64) →
+    match (eqi anio-adeudo anio-sol) motive (λ _ → Bool)
+      | wtrue => true
+      | wfalse =>
+        (match (mes-absoluto anio-adeudo mes-adeudo) motive (λ _ → Bool)
+          | wsome ma =>
+            (match (mes-absoluto anio-sol mes-sol) motive (λ _ → Bool)
+              | wsome ms => en-seis-meses-anteriores ma ms
+              | wnone => false)
+          | wnone => false)
+
+-- Tensión con un hecho concreto: la 3.13.37 cubre esa misma ventana; si el 66-A no procede, hay tensión.
+def tension-3-13-37-vs-cff-66A : run Π (+ anio-adeudo : U64) → Π (+ mes-adeudo : U64) → Π (+ anio-sol : U64) → Π (+ mes-sol : U64) → Bool :=
+  λ (+ anio-adeudo : U64) → λ (+ mes-adeudo : U64) → λ (+ anio-sol : U64) → λ (+ mes-sol : U64) →
+    cff-66A-VI-a-no-procede anio-adeudo mes-adeudo anio-sol mes-sol
+
+-- Tasa de la regla 3.13.37 p2: "1.42%"; LIF 2027 art. 11 fr. II punto 1: "1.42 por ciento mensual"
+-- para parcialidades de hasta 12 meses (condicionada a autorización conforme al CFF).
+def tasa-recargos-3-13-37-pb : run U64 := toU64 142
+def tasa-recargos-lif-2027-art11-hasta-12-pb : run U64 := toU64 142
+
+def tasa-3-13-37-coincide-lif-art11 : run Bool :=
+  match (eqi tasa-recargos-3-13-37-pb tasa-recargos-lif-2027-art11-hasta-12-pb) motive (λ _ → Bool)
+    | wtrue => true
+    | wfalse => false

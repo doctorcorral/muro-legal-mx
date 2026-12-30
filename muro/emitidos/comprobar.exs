@@ -1,4 +1,4 @@
-# Ejecuta el Elixir emitido por `muro emit muro/hechos.muro --backend elixir` (Muro 0.27.8) y compara
+# Ejecuta el Elixir emitido por `muro emit muro/hechos.muro --backend elixir` (Muro 0.28.7) y compara
 # con lo que fijan las pruebas `refl` de hechos.muro. Uso:
 #   elixir -r <repo de muro>/lib/muro/word.ex -r muro/emitidos/hechos.ex muro/emitidos/comprobar.exs
 alias Hechos, as: H
