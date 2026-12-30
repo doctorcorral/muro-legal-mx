@@ -1,4 +1,4 @@
-# Un linter para la ley fiscal mexicana: lo que encontramos al formalizar el RESICO
+# Formalicé el RESICO en código: seis tensiones en la Miscelánea Fiscal 2027
 
 *Ricardo Corral-Corral · Chihuahua, diciembre de 2026*
 
