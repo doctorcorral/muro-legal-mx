@@ -11,7 +11,7 @@ Por qué Muro (muro-lang.dev): separa spec (qué significa), evidence (prueba) y
 **3/9**
 Solo comparo normas que rigen al mismo tiempo: veredicto por periodo (consistente, inconsistente o indeterminado si falta una norma). Si la RMF 2026 difiere de la ley 2027, con la que no coexiste, lo anoto aparte como riesgo de arrastre —no como inconsistencia.
 
-Ojo: son inconsistencias formales del inventario revisado más las reglas nuevas, no un censo del capítulo. Hay otras tensiones identificadas (p. ej. 3.13.9, 3.13.24–26) sin codificar aún como veredictos. Varias reglas son facilidades. El punto es la certeza jurídica.
+Ojo: son inconsistencias formales de un conjunto acotado de tensiones que revisamos más las reglas nuevas, no un censo del capítulo. Hay otras tensiones identificadas (p. ej. 3.13.9, 3.13.24–26) sin codificar aún como veredictos. Varias reglas son facilidades. El punto es la certeza jurídica.
 
 **4/9**
 CFDI global. LISR 113-G fr. V: "sólo podrá ser cancelado en el mes en que se emitió".
@@ -30,7 +30,7 @@ Sigue en la RMF 2027. El 113-I, en una lectura literal, pone en la causal de sal
 **6/9**
 e.firma y buzón. LISR 113-G fr. II exige firma electrónica avanzada y buzón activo.
 
-La RMF 2026 (Décimo Quinto) y la RMF 2027 (Décimo Octavo) difieren ese cumplimiento "a partir del día siguiente al 31 de diciembre de 2027" (en 2027). Inconsistente en ambos periodos.
+El Décimo Quinto de la RMF 2026 difería ese cumplimiento a partir del 1 de enero de 2027. El Décimo Octavo de la RMF 2027 lo vuelve a diferir a partir del día siguiente al 31 de diciembre de 2027. Inconsistente en ambos periodos.
 
 **7/9**
 RMF 2027 (nueva). 3.13.35: "podrán optar por declarar el ISR en forma trimestral".

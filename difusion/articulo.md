@@ -1,14 +1,43 @@
-# ¿Puede un programa encontrar contradicciones en la ley fiscal mexicana?
+# Un linter para la ley fiscal mexicana: lo que encontramos al formalizar el RESICO
 
-Lexifina anunció que formalizó el derecho federal de Estados Unidos en Lean y lo usó como *linter*: un programa que señala errores lógicos, referencias rotas y contradicciones entre normas. El anuncio habla de decenas de miles de secciones y de cientos de miles de referencias. La idea es atractiva: si la ley es un texto con estructura, un verificador debería poder decir cuándo dos disposiciones no caben a la vez.
+*Ricardo Corral-Corral · Chihuahua, diciembre de 2026*
 
-¿Se puede hacer lo mismo con la ley fiscal mexicana? Este texto describe un piloto: formalizar un régimen concreto —el Régimen Simplificado de Confianza (RESICO) de personas físicas— en [Muro](https://muro-lang.dev), un lenguaje de verificación con tres modos (especificación, evidencia y ejecución) y coinducción. El repositorio está en [github.com/doctorcorral/muro-legal-mx](https://github.com/doctorcorral/muro-legal-mx).
+La Ley del ISR dice que el CFDI global de un contribuyente del RESICO "sólo podrá ser cancelado en el mes en que se emitió". La Resolución Miscelánea Fiscal 2026 dice que se puede cancelar hasta el último día de abril del año siguiente. Las dos normas están vigentes en 2026 y regulan lo mismo. Una herramienta de referencias cruzadas ayudó a ubicar esta diferencia entre la ley y las reglas; las citas se extrajeron por script de los textos oficiales y las verifiqué leyendo ambos.
+
+Esto no quiere decir que el SAT viole la ley. Muchas reglas de la RMF son facilidades administrativas que benefician al contribuyente, y esta es una de ellas. Lo que muestra es otra cosa: el derecho fiscal mexicano es un sistema de normas que se citan entre sí, y una herramienta puede detectar inconsistencias formales mucho antes de que se vuelvan un problema de certeza jurídica.
+
+## Lo que hizo Lexifina
+
+El 6 de diciembre de 2026, Lexifina [anunció](https://x.com/lexifinadotcom/status/2129733723381706938) que formalizó el derecho federal de Estados Unidos en Lean. Según ese anuncio (cifras que cito de él, que no verifiqué y que no forman parte de mi piloto), fueron 302,443 secciones de la Constitución, el US Code y el Code of Federal Regulations, con 1.2 millones de referencias cruzadas y 2.2 millones de reglas para identificar errores lógicos, y cada uno se rastreó hasta la ley que lo introdujo. También mostraron cómo "lintear" una iniciativa antes de que llegue al Congreso, para atrapar esos errores antes de que se vuelvan ley.
+
+Como un linter de código, no sustituye al abogado, pero señala con precisión dónde mirar.
+
+## Un antecedente: Catala
+
+No es la primera vez que formalizar la ley destapa errores en el software que la aplica. [Catala](https://catala-lang.org), un lenguaje creado en Inria por Denis Merigoux y colaboradores para traducir ley tributaria y de prestaciones sociales a código, lo mostró en Francia. Al formalizar las asignaciones familiares, Merigoux encontró que OpenFisca, el motor de código abierto detrás del simulador oficial mes-droits-sociaux.gouv.fr, pagaba el complemento degresivo a hogares de ultramar con un solo hijo, aunque el artículo L755-12 del Código de la Seguridad Social los excluye. Lo reportó y [se corrigió en 2020](https://github.com/openfisca/openfisca-france/pull/1428) ([artículo de Catala](https://dl.acm.org/doi/10.1145/3473582)). Después, al replicar el cálculo de las ayudas a la vivienda de la CNAF, el equipo encontró errores en los casos de prueba oficiales, entre ellos montos mal escritos en una tabla de parámetros, como 59.47 en lugar de 459.47 ([reporte](https://hal.inria.fr/hal-03869335)).
 
 ## Por qué Muro
 
-Muro separa lo que una norma *significa* (`spec`), lo que se *demuestra* (`evidence`) y lo que se *ejecuta* (`run`). Esa separación encaja con el derecho: la elegibilidad es una especificación; una prueba `refl` fija un caso; el cálculo del impuesto es un programa. Además trae coinducción: una obligación mensual se modela como un flujo infinito que se cumple este mes *y* sigue el siguiente.
+Quise intentar lo mismo con el derecho fiscal mexicano usando [Muro](https://muro-lang.dev) ([código](https://github.com/murolang/muro)), el lenguaje que desarrollo. Dos de sus características le quedan bien a una ley fiscal.
+
+**Spec, evidence y run por separado.** Cada definición de un archivo `.muro` es de uno de tres tipos: `spec` (qué significa algo), `evidence` (una prueba sobre un programa) o `run` (el programa que se ejecuta). En derecho la separación es natural: "es elegible para el RESICO" es una especificación, la tabla de tasas es un cálculo y la demostración de que alguien cumple es evidencia. `muro check` acepta el archivo o nombra cada definición que falla. Las pruebas se revisan al compilar y no llegan a ejecución: solo se compila lo que es `run`, por ejemplo a Elixir. Un fragmento del núcleo del verificador está demostrado en Agda.
+
+**Coinducción de primera clase.** Las obligaciones fiscales son periódicas y no tienen fin: después de cada mes viene otro. Lo natural es modelarlas como un flujo infinito, un tipo coinductivo (`ν`), y no como una lista finita. En Muro, "cumplir con el pago mensual" se escribe como una obligación que se cumple este mes *y* sigue vigente los meses siguientes.
+
+El extracto es literal del libro de 2026. `PagoMensualConforme` es el pago de ley más RMF 2026 (`impuesto-mensual-rmf-2026`). El pago de la ley sola es `PagoMensualConforme-Ley`.
 
 ```
+-- p1: "no hubieran excedido de la cantidad de tres millones quinientos mil pesos"
+def limite-ingresos-centavos : run U64 := toU64 350000000
+```
+
+```
+def PagoMensualConforme : spec Π (c : Persona) → Π (h : HechosMes) → Type :=
+  λ (c : Persona) → λ (h : HechosMes) →
+    {estatus-mes h ≡ pagado : Estatus}
+    × ({declarado-mes h ≡ impuesto-mensual-rmf-2026 c (ingresos-mes h) (venta-mes h) (retenido-mes h) : Resultado}
+       × {cumple-plazo-113E-p4 h ≡ true : Bool})
+
 -- Coinducción: una historia de meses es un flujo (el siguiente mes siempre llega).
 ν Historia (s : Stream HechosMes) : Type where
   uncons : Historia s → HechosMes × Historia (tail s)
@@ -19,7 +48,7 @@ Muro separa lo que una norma *significa* (`spec`), lo que se *demuestra* (`evide
   uncons : CumplimientoMensual c s → PagoMensualConforme c (head s) × CumplimientoMensual c (tail s)
 ```
 
-El modelo declara como parámetros los hechos del contribuyente, así que se verifica a través de un libro de hechos de ejemplo: `muro check muro/hechos.muro` con Muro v0.28.7 responde "All terms check." (el archivo de la norma, solo, no pasa porque cada parámetro lo suministra un archivo que lo importa). Desde la versión `v1.3` hay un libro por versión del texto: uno para el que rige en 2026 y otro para el que rige desde el 1 de enero de 2027, más un libro de vigencias que fecha cada norma y da el veredicto por periodo.
+El modelo (`resico_113E.muro`) declara como parámetros los hechos del contribuyente, así que se verifica a través de `hechos.muro`, que los suministra con datos de ejemplo: `muro check muro/hechos.muro` con Muro v0.28.7 responde "All terms check." (el archivo de la norma, solo, no pasa porque cada `param` lo suministra un archivo que lo importa). Desde la versión `v1.3` hay un libro por versión del texto: `resico_113E.muro` para el que rige en 2026 y `resico_113E_2027.muro` para el que rige desde el 1 de enero de 2027, más `vigencias.muro`, que fecha cada norma y da el veredicto por periodo.
 
 ## El piloto
 
@@ -30,7 +59,7 @@ Empecé por el RESICO de personas físicas, que es acotado y muy usado. El corpu
 - RMF 2026 (DOF 28-12-2025) y RMF 2027 (DOF 29-12-2026, nota 5809324), capítulo 3.13.
 - LIF para el Ejercicio Fiscal de 2026 (DOF 07-11-2025) y LIF para el Ejercicio Fiscal de 2027 (DOF 13-11-2026), artículos 11 y 25.
 
-Con eso se construyó, en la primera etapa del piloto, un grafo de 210 nodos y 469 referencias. Sobre él, un script de búsqueda dirigida arma observaciones con cita textual: 14 activas, de 15 entradas (una retirada). No es un inventario cerrado del capítulo. No todas son contradicciones: varias son notas de vigencia o de estructura. Los veredictos por periodo viven en el libro de vigencias (incluidas las reglas nuevas de la RMF 2027). Ese inventario cubre las tensiones del escrito revisado más las reglas nuevas; no es un censo exhaustivo del capítulo 3.13. Hay otras tensiones ya identificadas (entre ellas las de las reglas 3.13.9, 3.13.24, 3.13.25 y 3.13.26) que siguen sin codificarse como veredictos por periodo.
+Con eso se construyó, en la primera etapa del piloto, un grafo de 210 nodos y 469 referencias. Sobre él, un script de búsqueda dirigida (`scripts/flags_manual.py`) arma las banderas: 14 observaciones activas, de 15 entradas (la 10 está retirada), cada una con cita textual y línea de la fuente oficial. No es un inventario cerrado. No todas son contradicciones: varias son notas de vigencia o de estructura. Los veredictos por periodo viven ahora en `vigencias.muro` (incluidas las reglas nuevas de la RMF 2027). Ese inventario cubre un conjunto acotado de tensiones que revisamos más las reglas nuevas; no es un censo exhaustivo del capítulo 3.13. Hay otras tensiones ya identificadas (entre ellas las de las reglas 3.13.9, 3.13.24, 3.13.25 y 3.13.26) que siguen sin codificarse como veredictos por periodo.
 
 ## Comparar solo lo que rige al mismo tiempo
 
@@ -48,17 +77,17 @@ Salvo en los topes (donde se comparan cifras), esos veredictos reproducen una le
 
 **1. Cancelación del CFDI global.** El artículo 113-G, fracción V, segundo párrafo, de la LISR dice que el comprobante global "sólo podrá ser cancelado en el mes en que se emitió". La regla 3.13.29 (RMF 2026 y RMF 2027) permite cancelarlo "a más tardar el último día del mes de abril correspondiente al ejercicio fiscal siguiente". La regla favorece al contribuyente y se funda además en el cuarto párrafo del artículo 29-A del CFF; pero se aparta del «sólo» que fija la LISR. Inconsistente en 2026 y en 2027.
 
-**2. La declaración anual.** El artículo 113-F dice que los contribuyentes del RESICO "están obligados a presentar su declaración anual en el mes de abril del año siguiente", y el 113-G, fracción VII, lo repite. La regla 3.13.7 considera definitivo el pago mensual, "por lo que quedarán relevados de presentar la declaración anual", solo "por los ingresos que correspondan al Régimen Simplificado de Confianza". El 113-I, primer párrafo, en una lectura literal, pone en la causal de salida a quien "no presenten su declaración anual"; si el relevo impide contar esa omisión como incumplimiento es lo que hay que resolver. La RMF 2027 conserva el relevo. Inconsistente en ambos periodos.
+**2. La declaración anual.** El artículo 113-F dice que los contribuyentes del RESICO "están obligados a presentar su declaración anual en el mes de abril del año siguiente", y el 113-G, fracción VII, lo repite. La regla 3.13.7 considera definitivo el pago mensual, "por lo que quedarán relevados de presentar la declaración anual", solo "por los ingresos que correspondan al Régimen Simplificado de Confianza". El 113-I, primer párrafo, en una lectura literal, pone en la causal de salida a quien "no presente su declaración anual"; si el relevo impide contar esa omisión como incumplimiento es lo que hay que resolver. La RMF 2027 conserva el relevo. Inconsistente en ambos periodos.
 
 **3. Agropecuarios que rebasan el monto exento.** No hay contradicción: la LIF (art. 25, fr. II) ordena pagar únicamente por el excedente, y la regla 3.13.11 detalla el mes y el CFDI. En 2027 el monto es "un millón de pesos efectivamente cobrados".
 
 **4. Las cantidades de 2027 (riesgo de arrastre resuelto).** El decreto del 13-11-2026 sube el tope a "cinco millones de pesos" y el exento agropecuario a "un millón de pesos". La RMF 2026 traía "$3’500,000.00" y "$900,000.00": riesgo de arrastre (RMF 2026 frente a ley 2027 sin coexistencia), no inconsistencia en 2026. La RMF 2027 actualiza la 3.13.4 a "$5´000,000.00 (cinco millones de pesos 00/100 M.N.)" y las 3.13.10/3.13.11 a "$1´000,000.00". Veredicto 2027: consistente.
 
-**5. ¿Pagos definitivos o no? (riesgo de arrastre resuelto)** Desde el 1-ene-2027, el 113-E p3 añade que "los pagos efectuados en los meses transcurridos se considerarán pagos definitivos". La fr. II de la 3.13.5 de 2026 regulaba a quien "no consideren como definitivos" esos pagos. La RMF 2027 reescribe la 3.13.5 sin fracciones y manda presentar "los pagos provisionales únicamente por los meses que restan": desaparece la opción conflictiva. Veredicto 2027: consistente.
+**5. ¿Pagos definitivos o no? (riesgo de arrastre resuelto)** Desde el 1-ene-2027, el 113-E p3 añade que "los pagos efectuados en los meses transcurridos se considerarán pagos definitivos". La fr. II de la 3.13.5 de 2026 regulaba a quien "no considere como definitivos" esos pagos. La RMF 2027 reescribe la 3.13.5 sin fracciones y manda presentar "los pagos provisionales únicamente por los meses que restan": desaparece la opción conflictiva. Veredicto 2027: consistente.
 
 **6. Diferimiento de e.firma y buzón.** El artículo 113-G, fracción II, exige "Contar con firma electrónica avanzada y buzón tributario activo". El Décimo Quinto de la RMF 2026 difería ese cumplimiento "a partir del 1o. de enero de 2027"; el Décimo Octavo de la RMF 2027 lo vuelve a diferir "a partir del día siguiente al 31 de diciembre de 2027". Inconsistente en 2026 y en 2027.
 
-**7. Pagos trimestrales (regla 3.13.35, nueva en 2027).** La LISR dice que los contribuyentes "calcularán y pagarán el impuesto en forma mensual" (113-E p4) y determinarán "los pagos mensuales" con tabla en "(pesos mensuales)" (p5); el 113-G, fracción VI, exige "Presentar el pago mensual". La 3.13.35 permite "optar por declarar el ISR en forma trimestral" con tabla "(pesos trimestrales)" (último tramo: "Hasta 5,000,000.00"). Remite a la 3.13.7. El pie cita el CFF 6o. (causación, determinación y plazos genéricos) y el 17-A (actualización por INPC): ninguno cambia la periodicidad mensual del 113-E. El CFF 33, fracción I, inciso g), habilita publicar la RMF y señala: "Las resoluciones que se emitan conforme a este inciso y que se refieran a sujeto, objeto, base, tasa o tarifa, no generarán obligaciones o cargas adicionales a las establecidas en las propias leyes fiscales." La LIF 2027 (art. 25 y art. 11) no abre una opción trimestral de ISR para RESICO PF. Facilidad a favor del contribuyente; misma clase de tensión formal que la 3.13.7. Inconsistente en 2027.
+**7. Pagos trimestrales (regla 3.13.35, nueva en 2027).** La LISR dice que los contribuyentes "calcularán y pagarán el impuesto en forma mensual" (113-E p4) y determinarán "los pagos mensuales" con tabla en "(pesos mensuales)" (p5); el 113-G, fracción VI, exige "Presentar el pago mensual". La 3.13.35 permite "optar por declarar el ISR en forma trimestral" con tabla "(pesos trimestrales)" (último tramo: "Hasta 5,000,000.00"). Remite a la 3.13.7. El pie cita el CFF 6o. (causación, determinación y plazos genéricos) y el 17-A (actualización por INPC): ninguno cambia la periodicidad mensual del 113-E. El CFF 33, fracción I, inciso g), habilita publicar la RMF y señala: "Las resoluciones que se emitan conforme a este inciso y que se refieran a sujeto, objeto, base, tasa o tarifa, no generarán obligaciones o cargas adicionales a las establecidas en las propias leyes fiscales." La LIF 2027 (art. 25 y art. 11) no abre una opción trimestral de ISR para el RESICO de personas físicas. Facilidad a favor del contribuyente; misma clase de tensión formal que la 3.13.7. Inconsistente en 2027.
 
 **8. Permanecer con parcialidades (regla 3.13.37, nueva en 2027): una regla, dos tensiones.** La regla permite "permanecer tributando" y pagar "hasta en 12 parcialidades" por pagos mensuales o trimestrales "que debieron pagarse en el año de calendario en curso o en los seis meses anteriores". La ficha de trámite 171/CFF del Anexo 2 no se revisó: ese anexo no venía en la publicación del 29-12-2026.
 
@@ -67,7 +96,7 @@ Salvo en los topes (donde se comparan cifras), esos veredictos reproducen una le
 
 Inconsistente en 2027 en ambas lecturas.
 
-La herramienta también señala lo que *no* es contradicción de ISR PF en este inventario: la devolución del saldo (contenido de la 3.13.34 de 2026, renumerada como 3.13.33 en 2027). Fuera del piloto por ser IVA (no porque dejen de aplicar a personas físicas): 3.13.38–39 (IVA al 7%, LIF 25 fr. XVIII). Fuera por ser de personas morales: 3.13.36. La errata tipográfica «3,13.18.» del Vigésimo no es inconsistencia ley/regla.
+La herramienta también señala lo que *no* es contradicción de ISR de personas físicas en el alcance del piloto: la retención del 1.25% del 113-J frente a las tasas bajas de la tabla mensual, y la devolución del saldo (contenido de la 3.13.34 de 2026, renumerada como 3.13.33 en 2027). Fuera del piloto por ser IVA (no porque dejen de aplicar a personas físicas): 3.13.38–39 (IVA al 7%, LIF 25 fr. XVIII). Fuera por ser de personas morales: 3.13.36. La errata tipográfica «3,13.18.» del Vigésimo es clase errata, no inconsistencia ley/regla.
 
 ## Lo que cambió al publicarse la RMF 2027
 
@@ -80,7 +109,7 @@ Correr el linter con la miscelánea ya publicada cierra el veredicto de 2027. Lo
 
 ## Una invitación
 
-Este es un piloto. Busco fiscalistas, contadores, académicos y desarrolladores que quieran revisar los hallazgos, corregir interpretaciones o formalizar otros capítulos. Los textos de origen, el grafo y los archivos Muro están disponibles: [github.com/doctorcorral/muro-legal-mx](https://github.com/doctorcorral/muro-legal-mx) (versión `v1.3`). Si trabajas en esto, escríbeme.
+Este es un piloto. Busco fiscalistas, contadores, académicos y desarrolladores que quieran revisar los hallazgos, corregir interpretaciones o formalizar otros capítulos. Los textos de origen, el grafo y los archivos Muro están disponibles: [github.com/doctorcorral/muro-legal-mx](https://github.com/doctorcorral/muro-legal-mx). Si trabajas en esto, escríbeme.
 
 El objetivo no es exhibir a nadie. Es que la ley y sus reglas digan lo mismo, para que quien paga impuestos sepa a qué atenerse.
 
