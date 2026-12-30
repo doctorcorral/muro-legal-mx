@@ -38,6 +38,12 @@ s = [i for i, l in enumerate(rmf_raw) if l.strip() == 'Capítulo 3.13. Del Régi
 e = [i for i, l in enumerate(rmf_raw) if l.strip().startswith('Capítulo 3.14. De los ingresos por arrendamiento')][-1]
 RMF, _ = L.parse_rmf(rmf_raw, s, e)
 ALL_RULES = set(re.findall(r'(?m)^\s*(\d+\.\d+(?:\.\d+)+\.)\s*$', '\n'.join(rmf_raw)))
+rmf2027_raw = L.read(L.C('rmf', 'RMF2027_raw.txt')).split('\n')
+s27 = [i for i, l in enumerate(rmf2027_raw) if l.strip() == 'Capítulo 3.13. Del Régimen Simplificado de Confianza'][-1]
+e27 = [i for i, l in enumerate(rmf2027_raw) if l.strip().startswith('Capítulo 3.14. De los ingresos por arrendamiento')][-1]
+RMF2027, clean2027 = L.parse_rmf(rmf2027_raw, s27, e27)
+open(L.C('rmf', 'rmf_3_13_2027_clean.txt'), 'w', encoding='utf-8').write('\n'.join(clean2027) + '\n')
+
 
 RESICO = ['113-E', '113-F', '113-G', '113-H', '113-I', '113-J']
 PF_RULES = [r for r in RMF if r not in ('3.13.15.', '3.13.16.', '3.13.27.', '3.13.28.', '3.13.31.', '3.13.35.')]
@@ -67,6 +73,13 @@ for aid in RESICO:
 for r in RMF.values():
     W(f'articles/RMF2026/{r["rule"].rstrip(".")}.json', {'id': f'RMF2026:{r["rule"]}', 'level': 0, 'scope': 'PF' if r['rule'] in PF_RULES else 'PM/otro',
        'source': SRC['RMF2026'], **r})
+
+SRC['RMF2027'] = 'corpus/rmf/RMF2027_raw.txt (de corpus/rmf/RMF2027_DOF_29122026.doc, SIDOF getDoc/5809324)'
+PM2027 = {'3.13.15.', '3.13.16.', '3.13.27.', '3.13.28.', '3.13.34.', '3.13.36.'}
+for r in RMF2027.values():
+    rr = dict(r); rr['law'] = 'RMF2027'
+    W(f'articles/RMF2027/{rr["rule"].rstrip(".")}.json', {'id': f'RMF2027:{rr["rule"]}', 'level': 0,
+       'scope': 'PM/otro' if rr['rule'] in PM2027 else 'PF', 'source': SRC['RMF2027'], **rr})
 
 # ------------------------------------------------------------- grafo
 nodes = {}; edges = []; flags = []

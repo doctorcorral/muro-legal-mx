@@ -8,7 +8,7 @@ Cada libro se verifica contra el corpus de su versión (v1.3):
   (que publica completa la Sección IV), no en el consolidado ni en el decreto de 2026, que traen el texto
   que rige desde el 1-ene-2027. Así una cita del texto de 2027 no pasa por del de 2026.
 - *_2027.muro (texto que rige desde el 1-ene-2027): decreto DOF 13-11-2026, LISR consolidada (que ya trae
-  ese texto), CFF y LIF 2027. Así una cita del texto de 2026 no pasa por del de 2027.
+  ese texto), CFF, LIF 2027 y RMF 2027 (cap. 3.13 y transitorios). Así una cita del texto de 2026 no pasa por del de 2027.
 - vigencias.muro cita transitorios y cifras de las dos versiones: se busca en todo el corpus.
 `--md` verifica además las citas entre «» de DESIGN.md (fragmentos de 25 caracteres o más, partidos
 en «[...]»), contra todo el corpus, porque DESIGN cita también el texto de 2027."""
@@ -20,8 +20,10 @@ V2026 = ['corpus/reformas/LISR_ref07_12nov21.txt',
          'corpus/doc_txt/CFF.txt', 'corpus/doc_txt/LIF2026.txt',
          'corpus/rmf/rmf_3_13_clean.txt', 'corpus/rmf/RMF2026_raw.txt']
 V2027 = ['corpus/reformas/LISR_ref09_13nov26.txt', 'corpus/doc_txt/LISR.txt',
-         'corpus/doc_txt/CFF.txt', 'corpus/doc_txt/LIF2027.txt']
-TODO = V2026 + V2027 + ['corpus/rmf/RMF2026_DOF_281225.txt']
+         'corpus/doc_txt/CFF.txt', 'corpus/doc_txt/LIF2027.txt',
+         'corpus/rmf/rmf_3_13_2027_clean.txt', 'corpus/rmf/RMF2027_raw.txt',
+         'corpus/rmf/RMF2027_transitorios.txt']
+TODO = V2026 + V2027 + ['corpus/rmf/RMF2026_DOF_281225.txt', 'corpus/rmf/5aRM_RMF2026_DOF_17122026.txt']
 CORPUS = {'2026': leer(V2026), '2027': leer(V2027), 'todo': leer(TODO)}
 def version(f):
     b = os.path.basename(f)

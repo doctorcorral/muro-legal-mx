@@ -1,0 +1,36 @@
+{
+  "id": "RMF2027:3.13.5.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2027_raw.txt (de corpus/rmf/RMF2027_DOF_29122026.doc, SIDOF getDoc/5809324; cotejado con DOF nota 5809324)",
+  "law": "RMF2027",
+  "rule": "3.13.5.",
+  "title": "Actualización de obligaciones cuando los contribuyentes dejen de tributar conforme al Régimen Simplificado de Confianza",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 113-E, párrafo tercero de la Ley del ISR, no serán aplicables a los contribuyentes las disposiciones del Régimen Simplificado de Confianza, cuando se dé cualquiera de los supuestos establecidos en el propio precepto, para lo cual, deberán presentar el aviso de actualización de actividades económicas y obligaciones de conformidad con lo establecido en la ficha de trámite 28/CFF \"Aviso de actualización de actividades económicas y obligaciones\", contenida en el Anexo 2, con la finalidad de tributar en el régimen fiscal que les corresponda."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "En el ejercicio fiscal en el que se actualice cualquiera de los supuestos a que se refiere el párrafo anterior, los contribuyentes deberán cumplir con sus obligaciones de conformidad con las disposiciones del Título IV, Capítulo II, Sección I o Capítulo III de la Ley del ISR, según corresponda, a partir del mes siguiente a aquel en que se dé el supuesto que no le permita continuar tributando en el Régimen Simplificado de Confianza. Para esos efectos, los contribuyentes deberán presentar los pagos provisionales únicamente por los meses que restan del ejercicio fiscal de que se trate, así como presentar la declaración del ejercicio, considerando los ingresos obtenidos en dichos meses, así como los demás que, conforme a las disposiciones fiscales, les corresponda."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-E, 113-G, 113-I",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-E"
+    },
+    {
+      "law": "LISR",
+      "article": "113-G"
+    },
+    {
+      "law": "LISR",
+      "article": "113-I"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "RMF2027:3.13.38.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2027_raw.txt (de corpus/rmf/RMF2027_DOF_29122026.doc, SIDOF getDoc/5809324; cotejado con DOF nota 5809324)",
+  "law": "RMF2027",
+  "rule": "3.13.38.",
+  "title": "Contribuyentes del Régimen Simplificado de Confianza que opten por pagar el IVA aplicando la tasa del 7%",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos de los artículos 113-E, quinto párrafo y 211 de la Ley del ISR, 5o.-D, segundo párrafo de la Ley del IVA, así como 25, fracción XVIII de la LIF, los contribuyentes personas físicas y morales que tributen en términos del Título IV, Capítulo II, Sección IV o del Título VII, Capítulo XII de la Ley del ISR y que opten por pagar el IVA aplicando la tasa del 7%, al monto total de las contraprestaciones gravadas con el IVA efectivamente cobradas por los actos o actividades a que se refiere el artículo 1o., primer párrafo de la Ley del IVA, deberán realizar el pago definitivo del IVA a través de la presentación de sus declaraciones en conjunto con la declaración del ISR, en el formulario \"Régimen Simplificado de Confianza. Personas Físicas\" o \"Régimen Simplificado de Confianza. Personas Morales\", según corresponda, a más tardar el día 17 del mes inmediato siguiente al que corresponda el pago, conforme a lo establecido en la regla 2.8.3.1."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Los contribuyentes que opten por este beneficio, deberán seleccionar \"SI\" en la pregunta \"¿Deseas aplicar la opción de declarar el IVA al 7%?\" que mostrarán ambos formularios al momento de que ingresen a la declaración del ISR en el Sistema de Declaraciones y Pagos, una vez elegida tal opción, no podrá variarse en el ejercicio seleccionado."
+    }
+  ],
+  "footer_refs_raw": "LIF 25, LIVA 1o, 5o.-D, LISR 113-E, 211, RMF 2.8.3.1.",
+  "footer_refs": [
+    {
+      "law": "LIF",
+      "article": "25"
+    },
+    {
+      "law": "LIVA",
+      "article": "1"
+    },
+    {
+      "law": "LIVA",
+      "article": "5-D"
+    },
+    {
+      "law": "LISR",
+      "article": "113-E"
+    },
+    {
+      "law": "LISR",
+      "article": "211"
+    },
+    {
+      "law": "RMF",
+      "article": "2.8.3.1."
+    }
+  ]
+}

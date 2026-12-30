@@ -1,0 +1,40 @@
+{
+  "id": "RMF2027:3.13.2.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2027_raw.txt (de corpus/rmf/RMF2027_DOF_29122026.doc, SIDOF getDoc/5809324; cotejado con DOF nota 5809324)",
+  "law": "RMF2027",
+  "rule": "3.13.2.",
+  "title": "Reanudación y actualización para tributar en el Régimen Simplificado de Confianza",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos de los artículos 113-E, 113-H, fracción II y 206 de la Ley del ISR y 29, fracción VI del Reglamento del CFF, los contribuyentes que reanuden actividades, podrán optar por tributar en el Régimen Simplificado de Confianza, siempre que cumplan con lo establecido en los artículos antes referidos y presenten el aviso a que se refiere la ficha de trámite 32/CFF \"Aviso de reanudación de actividades\", contenida en el Anexo 2. Las personas morales que reanuden actividades y que se encontraban tributando en el Título II, deberán presentar el citado aviso en caso de que opten por tributar en términos del Régimen Simplificado de Confianza de personas morales."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Los contribuyentes que tributen en un régimen fiscal distinto al señalado en los artículos 113-E y 206 de la Ley del ISR, podrán optar por tributar en el Régimen Simplificado de Confianza siempre y cuando cumplan con los requisitos establecidos en dichos artículos y presenten el aviso de actualización de actividades económicas y obligaciones a que se refiere la ficha de trámite 28/CFF \"Aviso de actualización de actividades económicas y obligaciones\", contenida en el Anexo 2; una vez elegida dicha opción no podrán variarla en el mismo ejercicio."
+    }
+  ],
+  "footer_refs_raw": "LISR 113-E, 113-H, 206, RCFF 29",
+  "footer_refs": [
+    {
+      "law": "LISR",
+      "article": "113-E"
+    },
+    {
+      "law": "LISR",
+      "article": "113-H"
+    },
+    {
+      "law": "LISR",
+      "article": "206"
+    },
+    {
+      "law": "RCFF",
+      "article": "29"
+    }
+  ]
+}

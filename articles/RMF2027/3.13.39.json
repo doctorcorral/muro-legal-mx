@@ -1,0 +1,36 @@
+{
+  "id": "RMF2027:3.13.39.",
+  "level": 0,
+  "scope": "PF",
+  "source": "corpus/rmf/RMF2027_raw.txt (de corpus/rmf/RMF2027_DOF_29122026.doc, SIDOF getDoc/5809324; cotejado con DOF nota 5809324)",
+  "law": "RMF2027",
+  "rule": "3.13.39.",
+  "title": "Base gravable para los contribuyentes del Régimen Simplificado de Confianza que opten por realizar el pago del IVA a la tasa del 7%",
+  "units": [
+    {
+      "id": "p1",
+      "kind": "parrafo",
+      "text": "Para los efectos del artículo 25, fracción XVIII de la LIF y la regla 3.13.38., las personas físicas y morales que tributen en términos del Título IV, Capítulo II, Sección IV o del Título VII, Capítulo XII de la Ley del ISR, que opten por lo establecido en dichas disposiciones, en el formulario \"ISR e IVA 7% RESICO Personas Físicas\" o \"ISR e IVA 7% RESICO Personas Morales\", según corresponda, del mes de que se trate, podrán disminuir dentro de la precarga contenida en el campo \"Valor de los actos o actividades\", el importe correspondiente al valor de actos o actividades exentos o no objeto del IVA que, en su caso, hubieran realizado y cobrado; debiendo considerar únicamente para efectos de la determinación del impuesto a la tasa del 7%, el monto de las contraprestaciones efectivamente cobradas por los actos o actividades gravados en términos de la Ley del IVA."
+    },
+    {
+      "id": "p2",
+      "kind": "parrafo",
+      "text": "Con independencia de lo anterior, en todos los casos deberán contar con el registro contable correspondiente y la documentación comprobatoria de las operaciones que respalden y permitan identificar cada uno de los actos o actividades realizados."
+    }
+  ],
+  "footer_refs_raw": "LIF 25, LIVA 1o, RMF 3.13.38.",
+  "footer_refs": [
+    {
+      "law": "LIF",
+      "article": "25"
+    },
+    {
+      "law": "LIVA",
+      "article": "1"
+    },
+    {
+      "law": "RMF",
+      "article": "3.13.38."
+    }
+  ]
+}
